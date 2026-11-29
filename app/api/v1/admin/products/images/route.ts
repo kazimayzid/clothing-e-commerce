@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ProductImageAssetStatus } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/dal";
 import { getAdminAccessContext, hasPermission } from "@/lib/admin-access";
@@ -28,10 +29,18 @@ export async function POST(request: Request) {
     uploaded = await uploadProductImage(file, authorization.access.userId);
     const image = await prisma.productImage.create({
       data: {
-        uploadedById: authorization.access.userId,
+        uploadedBy: { connect: { id: authorization.access.userId } },
         publicId: uploaded.publicId,
         secureUrl: uploaded.secureUrl,
         format: uploaded.format,
+        asset: {
+          create: {
+            uploadedById: authorization.access.userId,
+            publicId: uploaded.publicId,
+            status: ProductImageAssetStatus.AVAILABLE,
+            uploadedAt: new Date(),
+          },
+        },
       },
       select: { id: true, secureUrl: true, format: true },
     });

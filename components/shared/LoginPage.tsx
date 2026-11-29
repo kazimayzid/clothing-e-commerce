@@ -17,6 +17,7 @@ import {
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
+import GoogleSignInButton from "@/components/shared/GoogleSignInButton";
 
 type Props = {
   children?: ReactNode;
@@ -40,6 +41,7 @@ export default function LoginPage({
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [googleError, setGoogleError] = useState("");
 
   const {
     register,
@@ -310,6 +312,12 @@ export default function LoginPage({
             )}
           </button>
         </form>
+
+        {audience === "customer" && <div className="mt-5 space-y-3">
+          <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-neutral-400"><span className="h-px flex-1 bg-neutral-200" />or<span className="h-px flex-1 bg-neutral-200" /></div>
+          {googleError && <p role="alert" className="rounded border border-red-200 bg-red-50 p-3 text-xs text-red-700">{googleError}</p>}
+          <GoogleSignInButton callbackURL={callbackURL} onError={setGoogleError} />
+        </div>}
 
         {/* Reusable footer */}
         {children && (

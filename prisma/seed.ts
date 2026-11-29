@@ -1,13 +1,15 @@
 import "dotenv/config";
 
-import { PrismaClient } from "../generated/prisma/client";
+import { Prisma, PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { ADMIN_PERMISSION_CATALOG } from "../lib/admin-permission-catalog";
+import { resolveSafeProtectedSuperAdminTarget } from "../lib/seed-protection-policy";
 
 const connectionString = process.env.DATABASE_URL;
 const initialAdminEmail = process.env.INITIAL_ADMIN_EMAIL
   ?.trim()
   .toLowerCase();
+const initialSuperAdminConfirmation = process.env.INITIAL_SUPER_ADMIN_CONFIRMATION;
 
 if (!connectionString) {
   throw new Error("DATABASE_URL is missing");
@@ -21,19 +23,29 @@ const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  // আগে /sign-up দিয়ে এই account তৈরি থাকতে হবে।
-  const adminUser = await prisma.user.findUnique({
-    where: { email: initialAdminEmail },
-    select: { id: true },
-  });
-
-  if (!adminUser) {
-    throw new Error(
-      `No account found for ${initialAdminEmail}. Create it through /sign-up first.`,
-    );
+  const configuredAdminEmail = initialAdminEmail;
+  if (!configuredAdminEmail) {
+    throw new Error("INITIAL_ADMIN_EMAIL is missing");
   }
+  let bootstrapAdminUserId: string | undefined;
 
   await prisma.$transaction(async (tx) => {
+    const matchingAccounts = await tx.user.findMany({
+      where: { email: { equals: configuredAdminEmail, mode: "insensitive" } },
+      select: { id: true, email: true, emailVerified: true },
+      take: 2,
+    });
+    const protectedUsers = await tx.user.findMany({
+      where: { isProtectedSuperAdmin: true },
+      select: { id: true },
+    });
+    const adminUser = resolveSafeProtectedSuperAdminTarget({
+      configuredEmail: configuredAdminEmail,
+      matchingAccounts,
+      currentlyProtectedUserIds: protectedUsers.map(({ id }) => id),
+      confirmation: initialSuperAdminConfirmation,
+    });
+    bootstrapAdminUserId = adminUser.id;
     await tx.user.updateMany({
       where: { isProtectedSuperAdmin: true, id: { not: adminUser.id } },
       data: { isProtectedSuperAdmin: false },
@@ -42,7 +54,11 @@ async function main() {
       where: { id: adminUser.id },
       data: { isProtectedSuperAdmin: true },
     });
-  });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+  if (!bootstrapAdminUserId) {
+    throw new Error("The verified bootstrap account could not be resolved.");
+  }
 
   const roleDefinitions = [
     { slug: "user", name: "User", description: "Regular customer account", scope: "CUSTOMER" as const, isSuperAdmin: false },
@@ -136,18 +152,18 @@ async function main() {
   await prisma.userRole.upsert({
     where: {
       userId_roleId: {
-        userId: adminUser.id,
+        userId: bootstrapAdminUserId,
         roleId: adminRole.id,
       },
     },
     update: {},
     create: {
-      userId: adminUser.id,
+      userId: bootstrapAdminUserId,
       roleId: adminRole.id,
     },
   });
 
-  console.log(`Admin role assigned to ${initialAdminEmail}`);
+  console.log("Bootstrap Admin role assigned.");
 }
 
 main()

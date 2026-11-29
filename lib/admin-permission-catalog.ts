@@ -108,6 +108,30 @@ export const ADMIN_PERMISSION_CATALOG = [
     description: "Allows revoking user sessions.",
   },
   {
+    name: "View customers",
+    resource: "customers",
+    action: "read",
+    description: "Allows viewing customer profiles, addresses, and customer activity.",
+  },
+  {
+    name: "Update customer profiles",
+    resource: "customers",
+    action: "update",
+    description: "Allows updating safe customer profile fields.",
+  },
+  {
+    name: "Block customers",
+    resource: "customers",
+    action: "block",
+    description: "Allows blocking and unblocking customer-only accounts.",
+  },
+  {
+    name: "Manage customer notes",
+    resource: "customers",
+    action: "notes",
+    description: "Allows creating, editing, and deleting internal customer notes.",
+  },
+  {
     name: "View roles",
     resource: "roles",
     action: "read",

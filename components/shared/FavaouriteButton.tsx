@@ -12,12 +12,10 @@ import {
   getWishlistItems,
   publishWishlistFeedback,
   subscribeToWishlistFeedback,
-  removeWishlistItem,
   saveWishlistItems,
-  validateAndSaveProductVariant,
-  subscribeToActionChanges,
   type StoredWishlistEntry,
 } from "@/contexts/actionStorage";
+import { useWishlist } from "@/contexts/wishlistContext";
 import type { ProductCardDTO } from "@/types/product";
 
 function normalizeProductTitle(value: string) {
@@ -30,7 +28,8 @@ function normalizeProductTitle(value: string) {
 
 export default function FavoriteButton() {
   const router = useRouter();
-  const [items, setItems] = useState<StoredWishlistEntry[]>([]);
+  const wishlist = useWishlist();
+  const items = wishlist.items;
   const [isOpen, setIsOpen] = useState(false);
   const [isRendered, setIsRendered] = useState(false);
   const [isHydratingLegacyItems, setIsHydratingLegacyItems] = useState(false);
@@ -57,13 +56,6 @@ export default function FavoriteButton() {
 
     setIsRendered(true);
     window.requestAnimationFrame(() => setIsOpen(true));
-  }, []);
-
-  useEffect(() => {
-    const syncWishlist = () => setItems(getWishlistItems());
-
-    syncWishlist();
-    return subscribeToActionChanges(syncWishlist);
   }, []);
 
   useEffect(
@@ -125,11 +117,11 @@ export default function FavoriteButton() {
           };
         });
 
-        saveWishlistItems(enrichedItems);
+        if (wishlist.source === "guest") saveWishlistItems(enrichedItems);
       })
       .catch(() => undefined)
       .finally(() => setIsHydratingLegacyItems(false));
-  }, [isOpen, items]);
+  }, [isOpen, items, wishlist.source]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -179,48 +171,28 @@ export default function FavoriteButton() {
     [],
   );
 
-  async function addItemToBag(item: StoredWishlistEntry): Promise<boolean> {
+  async function handleRemoveWishlistItem(id: string) {
     try {
-      await validateAndSaveProductVariant({
-        id: item.id,
-        productId: item.id,
-        title: item.title,
-        slug: item.slug,
-        price: item.price ?? 0,
-        quantity: 1,
-        imageSrc: item.imageSrc,
-        variant: "",
-      });
-      removeWishlistItem(item.id);
-      toast.success("Added to your bag");
-      return true;
+      await wishlist.removeItem(id);
+      publishWishlistFeedback(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "No available variant could be added.");
-      return false;
+      toast.error(error instanceof Error ? error.message : "Could not remove the item.");
     }
-  }
-
-  function handleRemoveWishlistItem(id: string) {
-    removeWishlistItem(id);
-    publishWishlistFeedback(false);
   }
 
   function moveItemToBag(item: StoredWishlistEntry) {
-    void addItemToBag(item).then((added) => {
-      if (added) {
-        closeDrawer();
-        router.push("/cart");
-      }
-    });
+    if (!item.slug) return;
+    closeDrawer();
+    router.push(`/products/${item.slug}`);
+    toast.message("Choose a product option before adding it to your bag.");
   }
 
   function moveAllToBag() {
-    const movableItems = items.filter((item) => (item.price ?? 0) > 0);
-    for (const item of movableItems) {
-      addItemToBag(item);
-    }
+    const first = items.find((item) => item.slug && item.isAvailable !== false);
+    if (!first?.slug) return;
     closeDrawer();
-    router.push("/cart");
+    router.push(`/products/${first.slug}`);
+    toast.message("Choose product options first. Add each item from its product page.");
   }
 
   const panel = isRendered ? (
@@ -275,7 +247,9 @@ export default function FavoriteButton() {
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 md:px-6">
-          {items.length === 0 ? (
+          {wishlist.isLoading ? (
+            <div aria-busy="true" className="flex h-40 items-center justify-center text-xs text-neutral-500">Loading your wishlist…</div>
+          ) : items.length === 0 ? (
             <div className="flex h-full min-h-56 flex-col items-center justify-center text-center">
               <Heart className="size-8 text-neutral-300" strokeWidth={1.3} />
               <p className="mt-4 font-serif text-xl">Your wishlist is empty</p>
@@ -350,7 +324,7 @@ export default function FavoriteButton() {
                         onClick={() => moveItemToBag(item)}
                         className="ml-auto inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider uppercase disabled:cursor-not-allowed disabled:text-neutral-400"
                       >
-                        <ShoppingBag className="size-3.5" /> Move to bag
+                        <ShoppingBag className="size-3.5" /> Choose options
                       </button>
                     </div>
                   </div>
@@ -372,7 +346,7 @@ export default function FavoriteButton() {
               className="flex w-full items-center justify-center gap-2 bg-neutral-900 px-5 py-3.5 text-xs font-semibold tracking-widest text-white uppercase transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:bg-neutral-400"
             >
               <ShoppingBag className="size-4" />
-              {isHydratingLegacyItems ? "Loading saved items..." : "Move all to bag"}
+              {isHydratingLegacyItems ? "Loading saved items..." : "Choose options to shop saved items"}
             </button>
           </footer>
         )}

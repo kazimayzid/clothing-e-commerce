@@ -30,6 +30,18 @@ export default async function MenSection() {
           price: product.price,
           currency: product.currency,
           imageSrc: product.imageSrc,
+          commonImageSrc: product.commonImageSrc,
+          fallbackImageColorName: product.fallbackImageColorName,
+          variants: product.variants?.map((variant) => ({
+            id: variant.id,
+            name: variant.name,
+            size: variant.size ?? null,
+            colorName: variant.colorName ?? null,
+            colorHex: variant.colorHex,
+            imageSrc: variant.images[0],
+            primaryImageSrc: variant.primaryImageSrc,
+            isAvailable: variant.isActive && variant.stockQuantity > 0,
+          })),
         }} />
           ))}
         </div>

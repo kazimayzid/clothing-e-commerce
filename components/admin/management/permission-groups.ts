@@ -3,6 +3,7 @@ import type { AdminPermission } from "@/components/admin/management/management-t
 const resourcePresentation: Record<string, { group: string; label: string }> = {
   dashboard: { group: "OVERVIEW", label: "Dashboard" },
   users: { group: "SYSTEM", label: "Admin Users" },
+  customers: { group: "STORE MANAGEMENT", label: "Customers" },
   roles: { group: "SYSTEM", label: "Roles & Permissions" },
   products: { group: "STORE MANAGEMENT", label: "Products" },
   orders: { group: "STORE MANAGEMENT", label: "Orders" },
@@ -46,6 +47,8 @@ export function formatPermissionAction(action: string) {
     create: "Create",
     update: "Update",
     delete: "Delete",
+    block: "Block / unblock",
+    notes: "Manage internal notes",
   };
   return labels[action] ?? action.replaceAll("_", " ");
 }

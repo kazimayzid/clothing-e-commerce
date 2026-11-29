@@ -14,6 +14,7 @@ import RolesPermissionsManagement from "@/components/admin/management/RolesPermi
 import AdminAuditLogs from "@/components/admin/management/AdminAuditLogs";
 import AdminProductsManagement from "@/components/admin/management/AdminProductsManagement";
 import AdminProductCategoriesManagement from "@/components/admin/management/AdminProductCategoriesManagement";
+import AdminCustomersManagement from "@/components/admin/management/AdminCustomersManagement";
 import type { AdminAccessRemovalSummary, AdminInvitationSummary, AdminPermission, AdminRoleSummary, ManagedAdminUser } from "@/components/admin/management/management-types";
 import { getAdminPage, isAdminPageKey, type AdminPageKey } from "@/components/admin/admin-navigation";
 import { getAdminInitials } from "@/components/admin/admin-utils";
@@ -250,6 +251,12 @@ export default function AdminDashboardShell({
               canCreate={isSuperAdmin || permissionKeys.includes("products:create")}
               canUpdate={isSuperAdmin || permissionKeys.includes("products:update")}
               canArchive={isSuperAdmin || permissionKeys.includes("products:archive")}
+            />
+          ) : activeView === "customers" ? (
+            <AdminCustomersManagement
+              canUpdate={isSuperAdmin || permissionKeys.includes("customers:update")}
+              canBlock={isSuperAdmin || permissionKeys.includes("customers:block")}
+              canManageNotes={isSuperAdmin || permissionKeys.includes("customers:notes")}
             />
           ) : (
             <AdminModulePlaceholder pageKey={activeView} />

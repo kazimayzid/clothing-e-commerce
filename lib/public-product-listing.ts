@@ -26,12 +26,18 @@ const productCardSelect = {
     where: { isActive: true },
     orderBy: [{ name: "asc" }],
     select: {
+      id: true,
+      name: true,
+      size: true,
       colorName: true,
+      colorHex: true,
+      stockQuantity: true,
+      isActive: true,
       images: {
         where: { deletedAt: null },
         orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
         take: 1,
-        select: { secureUrl: true },
+        select: { secureUrl: true, isPrimary: true },
       },
     },
   },
@@ -40,11 +46,14 @@ const productCardSelect = {
 type ProductCardRecord = Prisma.ProductGetPayload<{ select: typeof productCardSelect }>;
 
 function toPublicProductCard(product: ProductCardRecord): ProductCardDTO {
+  const firstVariantWithImage = product.variants.find(({ images }) => images.length > 0);
+  const commonImage = product.images.find(({ isPrimary }) => isPrimary)?.secureUrl ?? product.images[0]?.secureUrl;
   const primary = product.images.find(({ isPrimary }) => isPrimary)?.secureUrl
     ?? product.images[0]?.secureUrl
-    ?? product.variants[0]?.images[0]?.secureUrl
+    ?? firstVariantWithImage?.images.find(({ isPrimary }) => isPrimary)?.secureUrl
+    ?? firstVariantWithImage?.images[0]?.secureUrl
     ?? "";
-  const colors = new Set(product.variants.map(({ colorName }) => colorName).filter(Boolean));
+  const colors = new Set(product.variants.map(({ colorName }) => colorName?.trim().toLocaleLowerCase()).filter(Boolean));
   return {
     id: product.id,
     title: product.title,
@@ -56,12 +65,24 @@ function toPublicProductCard(product: ProductCardRecord): ProductCardDTO {
     currency: product.currency.trim(),
     gender: product.gender.toLowerCase() as ProductCardDTO["gender"],
     imageSrc: primary,
+    commonImageSrc: commonImage,
+    fallbackImageColorName: commonImage ? undefined : firstVariantWithImage?.colorName ?? undefined,
     colorName: product.variants[0]?.colorName ?? "",
     colorCount: colors.size,
     isNew: product.isNew,
     bestsellerRank: product.bestsellerRank ?? undefined,
     sellingFastCount: undefined,
     categoryName: product.category.name,
+    variants: product.variants.map((variant) => ({
+      id: variant.id,
+      name: variant.name,
+      size: variant.size,
+      colorName: variant.colorName,
+      colorHex: variant.colorHex,
+      isAvailable: variant.isActive && variant.stockQuantity > 0,
+      imageSrc: variant.images[0]?.secureUrl,
+      primaryImageSrc: variant.images[0]?.isPrimary ? variant.images[0].secureUrl : undefined,
+    })),
   };
 }
 

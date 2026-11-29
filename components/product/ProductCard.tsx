@@ -3,8 +3,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Award, Clock, ChevronUp } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Award, Clock } from 'lucide-react';
 import ProductCardWishlistButton from './ProductCardWishlistButton';
+import ProductCardQuickAdd from './ProductCardQuickAdd';
+import type { ProductCardVariant } from './ProductCardQuickAdd';
+import { getProductCardColors, getVisibleProductCardColors, needsLightSwatchOutline, PRODUCT_CARD_SWATCH_DOT_INSET, PRODUCT_CARD_SWATCH_GEOMETRY, resolveProductCardColorImage } from '@/lib/product-card-colors';
 
 export interface Product {
   id: string;
@@ -20,6 +24,9 @@ export interface Product {
   categoryName?: string;
   sellingFastCount?: number;
   colorCount?: number;
+  commonImageSrc?: string;
+  fallbackImageColorName?: string;
+  variants?: ProductCardVariant[];
 }
 function createSlug(title: string) {
   return title
@@ -48,9 +55,18 @@ export default function ProductCard({
     bestsellerRank,
     categoryName,
     sellingFastCount = 0,
-    colorCount = 0,
+    commonImageSrc,
+    fallbackImageColorName,
+    variants = [],
   } = product;
 
+  const colors = useMemo(() => getProductCardColors(variants), [variants]);
+  const [selectedColorKey, setSelectedColorKey] = useState<string>();
+  const selectedColor = colors.find(({ key }) => key === selectedColorKey);
+  const selectedImage = selectedColor
+    ? resolveProductCardColorImage(selectedColor, commonImageSrc, imageSrc, fallbackImageColorName)
+    : imageSrc;
+  const { visible: shownColors, remaining: hiddenColorCount } = getVisibleProductCardColors(colors);
 
   const slug = productSlug ?? createSlug(title);
 
@@ -64,14 +80,14 @@ export default function ProductCard({
     <div className="group cursor-pointer">
       
       <div className="relative aspect-[3/4] overflow-hidden bg-card">
-        <Link href={productHref} className="absolute inset-0 block">
-          <Image
-            src={imageSrc}
-            alt={colorName ? `${title} - ${colorName}` : title}
+        <Link href={productHref} className="absolute inset-0 z-0 block" aria-label={`View ${title}`}>
+          {selectedImage ? <Image
+            src={selectedImage}
+            alt={selectedColor ? `${title} - ${selectedColor.name}` : colorName ? `${title} - ${colorName}` : title}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
             className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
+          /> : <span className="absolute inset-0 bg-stone-100" aria-hidden="true" />}
 
       
         {isNew && (
@@ -82,7 +98,7 @@ export default function ProductCard({
 
         
         {sellingFastCount > 0 && (
-          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-xs bg-[#ff5252] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
+          <div className={`absolute left-3 flex items-center gap-1.5 rounded-xs bg-[#ff5252] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs ${shownColors.length > 0 ? 'bottom-14' : 'bottom-3'}`}>
             <Clock className="h-3.5 w-3.5 stroke-[2.2]" />
 
             <span>
@@ -92,14 +108,58 @@ export default function ProductCard({
         )}
 
         
-        {colorCount > 0 && (
-          <div className="absolute right-3 bottom-3 flex cursor-pointer items-center gap-0.5 rounded-xs bg-white/90 px-2 py-0.5 text-[11px] font-medium text-neutral-800 shadow-xs backdrop-blur-xs hover:bg-white">
-            <span>{colorCount} Colours</span>
-
-            <ChevronUp className="h-3 w-3 text-neutral-600" />
-          </div>
-        )}
         </Link>
+
+        {shownColors.length > 0 && <div
+          role="group"
+          aria-label={`Available colors for ${title}`}
+          className="absolute bottom-2 left-2 z-10 flex max-w-[calc(100%-0.5rem)] items-center gap-px overflow-hidden"
+        >
+          {shownColors.map((color) => {
+            const isSelected = selectedColorKey === color.key;
+            return <button
+              key={color.key}
+              type="button"
+              aria-label={`Select ${color.name} color`}
+              aria-pressed={isSelected}
+              title={color.name}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setSelectedColorKey(color.key);
+              }}
+              onPointerDown={(event) => event.stopPropagation()}
+              className="relative inline-flex shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+              style={{
+                width: PRODUCT_CARD_SWATCH_GEOMETRY.button,
+                height: PRODUCT_CARD_SWATCH_GEOMETRY.button,
+                flex: `0 0 ${PRODUCT_CARD_SWATCH_GEOMETRY.button}px`,
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className="absolute rounded-full"
+                style={{
+                  inset: PRODUCT_CARD_SWATCH_DOT_INSET,
+                  width: PRODUCT_CARD_SWATCH_GEOMETRY.dot,
+                  height: PRODUCT_CARD_SWATCH_GEOMETRY.dot,
+                  backgroundColor: color.colorHex ?? color.name,
+                  border: needsLightSwatchOutline(color.colorHex, color.name) ? '1px solid rgba(0, 0, 0, 0.28)' : 'none',
+                }}
+              />
+              {isSelected && <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 box-border rounded-full border-black"
+                style={{ borderWidth: PRODUCT_CARD_SWATCH_GEOMETRY.ring }}
+              />}
+            </button>;
+          })}
+          {hiddenColorCount > 0 && <span
+            aria-label={`${hiddenColorCount} more colors`}
+            title={`${hiddenColorCount} more colors`}
+            className="shrink-0 text-[9px] font-semibold leading-none text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+          >+{hiddenColorCount}</span>}
+        </div>}
 
         <ProductCardWishlistButton
           item={{
@@ -145,6 +205,10 @@ export default function ProductCard({
             </span>
           )}
         </div>
+        <ProductCardQuickAdd
+          product={{ id, slug, title, price, currency, imageSrc, variants }}
+          selectedColorName={selectedColor?.name}
+        />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { ShoppingBag, Eye, EyeOff } from "lucide-react";
 
 import AuthSwitchLink from "@/components/shared/AuthSwitchLink";
 import { authClient } from "@/lib/auth-client";
+import GoogleSignInButton from "@/components/shared/GoogleSignInButton";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -249,6 +250,11 @@ export default function SignUpPage() {
             {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
+
+        <div className="mt-5 space-y-3">
+          <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-neutral-400"><span className="h-px flex-1 bg-neutral-200" />or<span className="h-px flex-1 bg-neutral-200" /></div>
+          <GoogleSignInButton callbackURL="/account" onError={setError} />
+        </div>
 
         {/* Sign-in link */}
         <div className="mt-7">

@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getAdminAccessContext, hasPermission } from "@/lib/admin-access";
+import { isCustomerBlocked, isCustomerOnlyAccount } from "@/lib/customer-policy";
 
 
 export const getCurrentSession = cache(async () => {
@@ -29,6 +30,7 @@ const getCustomerAccess = cache(async (userId: string) => {
     where: { id: userId },
     select: {
       isActive: true,
+      customerProfile: { select: { status: true } },
       roles: {
         select: {
           role: { select: { scope: true } },
@@ -44,11 +46,13 @@ export async function requireCustomer() {
   if (!session) redirect("/sign-in");
 
   const access = await getCustomerAccess(session.user.id);
-  const isCustomer = access?.roles.some(({ role }) => role.scope === "CUSTOMER");
-  const isInternal = access?.roles.some(({ role }) => role.scope === "ADMIN");
+  const customerScopes = access?.roles.map(({ role }) => role.scope) ?? [];
 
-  if (!access?.isActive || !isCustomer || isInternal) {
+  if (!access?.isActive || !isCustomerOnlyAccount(customerScopes)) {
     redirect("/");
+  }
+  if (isCustomerBlocked(access.customerProfile?.status)) {
+    redirect("/sign-in?reason=customer-blocked");
   }
 
   return session;

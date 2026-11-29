@@ -66,7 +66,8 @@ export function toStorefrontProduct(product: AdminProductRecord, categoryPath?: 
   const sizes = [...new Set(product.variants.filter(({ isActive, size }) => isActive && size).map(({ size }) => size!))];
   const commonImages = product.images.filter(({ variantId }) => variantId === null);
   const firstVariant = product.variants.find(({ isActive }) => isActive);
-  const initialGallery = commonImages.length ? commonImages : firstVariant?.images ?? [];
+  const firstVariantWithImages = product.variants.find(({ isActive, images }) => isActive && images.length > 0);
+  const initialGallery = commonImages.length ? commonImages : firstVariantWithImages?.images ?? [];
   const images = initialGallery.map(({ secureUrl }) => secureUrl);
   const primaryImage = initialGallery.find(({ isPrimary }) => isPrimary) ?? initialGallery[0];
   return {
@@ -85,6 +86,8 @@ export function toStorefrontProduct(product: AdminProductRecord, categoryPath?: 
     images,
     commonImages: commonImages.map(({ secureUrl }) => secureUrl),
     commonPrimaryImageSrc: commonImages.find(({ isPrimary }) => isPrimary)?.secureUrl ?? commonImages[0]?.secureUrl,
+    commonImageSrc: commonImages.find(({ isPrimary }) => isPrimary)?.secureUrl ?? commonImages[0]?.secureUrl,
+    fallbackImageColorName: commonImages.length ? undefined : firstVariantWithImages?.colorName ?? undefined,
     colorName: firstVariant?.colorName ?? "",
     colors,
     sizes,
@@ -104,7 +107,7 @@ export function toStorefrontProduct(product: AdminProductRecord, categoryPath?: 
       stockQuantity: variant.stockQuantity,
       isActive: variant.isActive,
       images: variant.images.map(({ secureUrl }) => secureUrl),
-      primaryImageSrc: variant.images.find(({ isPrimary }) => isPrimary)?.secureUrl ?? variant.images[0]?.secureUrl,
+      primaryImageSrc: variant.images.find(({ isPrimary }) => isPrimary)?.secureUrl,
     })),
   };
 }
@@ -120,11 +123,23 @@ export function toProductCardDTO(product: AdminProductRecord): ProductCardDTO {
     currency: first.currency,
     gender: first.gender,
     imageSrc: first.imageSrc,
+    commonImageSrc: first.commonPrimaryImageSrc ?? first.commonImages?.[0],
+    fallbackImageColorName: first.fallbackImageColorName,
     colorName: first.colorName,
     colorCount: first.colors?.length ?? 0,
     isNew: first.isNew,
     bestsellerRank: first.bestsellerRank,
     sellingFastCount: undefined,
     categoryName: first.categoryName,
+    variants: first.variants?.map((variant) => ({
+      id: variant.id,
+      name: variant.name,
+      size: variant.size,
+      colorName: variant.colorName,
+      colorHex: variant.colorHex,
+      isAvailable: variant.isActive && variant.stockQuantity > 0,
+      imageSrc: variant.images[0],
+      primaryImageSrc: variant.primaryImageSrc,
+    })),
   };
 }

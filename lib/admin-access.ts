@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_PERMISSION_CATALOG, ADMIN_PERMISSION_KEY_SET } from "@/lib/admin-permission-catalog";
 import { appendAdminAuditLog } from "@/lib/admin-audit";
+import { canAccessAdminApiPermission } from "@/lib/admin-api-permission-policy";
 
 export type AdminAccessContext = {
   userId: string;
@@ -85,10 +86,10 @@ export async function requireAdminApiPermission(permission: string) {
     return { response: NextResponse.json({ error: "Authentication required." }, { status: 401 }) } as const;
   }
   const context = await getAdminAccessContext(session.user.id);
-  if (!context?.isActive || context.roles.length === 0) {
+  if (!context) {
     return { response: NextResponse.json({ error: "Admin access required." }, { status: 403 }) } as const;
   }
-  if (!hasPermission(context, permission)) {
+  if (!canAccessAdminApiPermission(context, permission)) {
     return { response: NextResponse.json({ error: "You do not have permission to perform this action." }, { status: 403 }) } as const;
   }
   return { context } as const;

@@ -20,6 +20,28 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Customer commerce configuration
+
+Configure these server-side environment variables before enabling checkout and Google sign-in:
+
+```dotenv
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+CHECKOUT_SHIPPING_AMOUNT=
+CHECKOUT_TAX_RATE_PERCENT=
+CRON_SECRET=
+```
+
+The checkout settings are required and have no code defaults. `CHECKOUT_SHIPPING_AMOUNT` is a non-negative amount with up to two decimal places; `CHECKOUT_TAX_RATE_PERCENT` is a rate from 0 through 100. Tax calculation is currently a single percentage of the item subtotal, so configure this only if that matches the store's approved tax policy. Checkout returns an unavailable response until both settings are valid.
+
+For Google OAuth, register the Better Auth callback URL `https://<your-app-origin>/api/auth/callback/google` in Google Cloud Console (use your local origin for development). Keep the client ID and secret server-side. Existing accounts are not silently linked based on matching email; sign in with the verified account first, then use **Link Google account** under Account → Profile Settings. OAuth configuration is read when the server starts.
+
+The expired stock-reservation endpoint is `POST /api/v1/cron/release-expired-stock`. Schedule it every few minutes and send `Authorization: Bearer $CRON_SECRET`. The value must be a long random server-only secret. This endpoint cancels expired unpaid reservations and returns stock in a transaction.
+
+Guest order proof redemption, recovery, guest session creation, checkout, and order viewing use durable PostgreSQL rate-limit buckets. Apply `20261129130000_guest_order_rate_limits` before deploying those handlers. The existing cron endpoint also removes expired rate-limit buckets. The application reads `x-real-ip` as the client address; configure the trusted reverse proxy to overwrite this header and strip any client-provided value. Production requests without a valid proxy-provided address fail closed for guest checkout/order access.
+
+Review and manually apply the new migrations in timestamp order after confirming their preconditions. This implementation does not apply migrations automatically.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

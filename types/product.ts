@@ -41,6 +41,8 @@ export interface Product {
   images: string[];        // Product gallery carousel
   commonImages?: string[];
   commonPrimaryImageSrc?: string;
+  commonImageSrc?: string;
+  fallbackImageColorName?: string;
   colorName: string;
   colorCount?: number;
   colors?: ColorOption[];
@@ -77,7 +79,15 @@ export type ProductCardDTO = Pick<
   | 'sellingFastCount'
   | 'categoryName'
   | 'colorCount'
->;
+> & {
+  commonImageSrc?: string;
+  fallbackImageColorName?: string;
+  variants?: (Pick<ProductVariantOption, "id" | "name" | "size" | "colorName" | "colorHex"> & {
+    isAvailable: boolean;
+    imageSrc?: string;
+    primaryImageSrc?: string;
+  })[];
+};
 
 
 

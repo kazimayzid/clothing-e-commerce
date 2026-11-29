@@ -12,6 +12,9 @@ export interface CartItem {
   quantity: number;
   imageSrc: string;
   slug?: string;
+  stockQuantity?: number;
+  isAvailable?: boolean;
+  availabilityMessage?: string;
 }
 
 export interface OrderSummaryProps {

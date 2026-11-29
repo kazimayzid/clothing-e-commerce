@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PackageCheck } from "lucide-react";
-import type { CustomerOrder } from "@/lib/mock-data/customer-account";
-import { formatAccountDate, formatAccountPrice } from "@/lib/mock-data/customer-account";
+import type { CustomerOrderView } from "@/lib/customer-order-view";
+import { formatCustomerDate, formatCustomerPrice } from "@/lib/customer-format";
 import OrderStatusBadge from "@/components/account/OrderStatusBadge";
 
-export default function OrderCard({ order }: { order: CustomerOrder }) {
+export default function OrderCard({ order }: { order: CustomerOrderView }) {
   const itemCount = order.items.reduce((total, item) => total + item.quantity, 0);
   const detailHref = `/account/orders/${order.id}`;
 
@@ -14,7 +14,7 @@ export default function OrderCard({ order }: { order: CustomerOrder }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 px-4 py-4 sm:px-5">
         <div>
           <p className="text-xs font-semibold text-stone-900">Order {order.number}</p>
-          <p className="mt-1 text-[10px] text-stone-500">Placed {formatAccountDate(order.placedAt)} <span className="mx-1.5 text-stone-300">·</span>{itemCount} {itemCount === 1 ? "item" : "items"}</p>
+          <p className="mt-1 text-[10px] text-stone-500">Placed {formatCustomerDate(order.placedAt)} <span className="mx-1.5 text-stone-300">·</span>{itemCount} {itemCount === 1 ? "item" : "items"}</p>
         </div>
         <OrderStatusBadge status={order.status} />
       </div>
@@ -36,7 +36,7 @@ export default function OrderCard({ order }: { order: CustomerOrder }) {
         <div className="flex items-center justify-between gap-5 border-t border-stone-100 pt-3 sm:border-0 sm:pt-0">
           <div className="sm:text-right">
             <p className="text-[9px] uppercase tracking-[0.13em] text-stone-400">Order total</p>
-            <p className="mt-1 text-sm font-medium text-stone-900">{formatAccountPrice(order.total)}</p>
+            <p className="mt-1 text-sm font-medium text-stone-900">{formatCustomerPrice(order.total, order.currency)}</p>
           </div>
           <div className="flex items-center gap-2">
             {order.status !== "DELIVERED" && order.status !== "CANCELLED" && (

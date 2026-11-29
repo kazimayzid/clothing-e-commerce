@@ -43,6 +43,15 @@ export function createVerificationEmail(input: { user: { name: string; email: st
   };
 }
 
+export function createGuestOrderAccessEmail(input: { to: string; orderNumber: string; accessProof: string; trackingUrl: string }): EmailMessage {
+  return {
+    to: input.to,
+    subject: `Secure access for LuneCraft order ${input.orderNumber}`,
+    html: emailLayout("Your guest order access", `<p>Your order <strong>${escapeHtml(input.orderNumber)}</strong> is ready to view.</p><p>Open <a href="${escapeHtml(input.trackingUrl)}">your guest order page</a> and enter this one-time access proof:</p><p style="padding:14px;background:#f5f5f4;font-family:monospace;word-break:break-all">${escapeHtml(input.accessProof)}</p><p>This proof expires in 24 hours and can be redeemed once. Keep this email private.</p>`),
+    text: `Your LuneCraft guest order ${input.orderNumber} is ready to view.\n\nOpen: ${input.trackingUrl}\n\nOne-time order access proof: ${input.accessProof}\n\nThis proof expires in 24 hours and can be redeemed once. Keep this email private.`,
+  };
+}
+
 export function createPasswordResetEmail(input: { user: { name: string; email: string }; url: string }): EmailMessage {
   return {
     to: input.user.email,

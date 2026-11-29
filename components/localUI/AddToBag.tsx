@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import Button from "../shared/Button";
-import { validateAndSaveProductVariant } from "@/contexts/actionStorage";
+import { useCart } from "@/contexts/cartContext";
 
 interface AddToBagProps {
   id: string;
@@ -23,12 +23,13 @@ interface AddToBagProps {
 
 export default function AddToBag(props: AddToBagProps) {
   const [busy, setBusy] = useState(false);
+  const { addItem, source } = useCart();
   const formatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: props.currency });
   const addToBag = async () => {
     if (busy || !props.available) return;
     setBusy(true);
     try {
-      await validateAndSaveProductVariant({
+      await addItem({
         id: props.id,
         productId: props.id,
         variantId: props.variantId,
@@ -50,8 +51,8 @@ export default function AddToBag(props: AddToBagProps) {
   };
 
   return (
-    <Button type="button" onClick={() => void addToBag()} disabled={!props.available || props.quantity > props.stockQuantity || busy} className="bg-[#0F172A] text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50">
-      {!props.available ? "Unavailable" : busy ? "Checking stock…" : `Add to Bag — ${formatter.format(props.numericPrice * props.quantity)}`}
+      <Button type="button" onClick={() => void addToBag()} disabled={!props.available || props.quantity > props.stockQuantity || busy || source === "loading"} className="bg-[#0F172A] text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50">
+      {!props.available ? "Unavailable" : busy || source === "loading" ? "Checking stock…" : `Add to Bag — ${formatter.format(props.numericPrice * props.quantity)}`}
     </Button>
   );
 }
