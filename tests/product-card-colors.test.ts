@@ -8,6 +8,7 @@ import {
   PRODUCT_CARD_SWATCH_GEOMETRY,
   resolveProductCardColorImage,
 } from "../lib/product-card-colors";
+import { shouldStartProductCardNavigation, type ProductCardLinkIntent } from "../lib/product-card-navigation";
 
 test("product card colors group variants by color and prefer a primary image", () => {
   const colors = getProductCardColors([
@@ -62,4 +63,21 @@ test("selected swatch ring geometry stays inside the button with an exact 2px ga
   assert.equal(PRODUCT_CARD_SWATCH_DOT_INSET - PRODUCT_CARD_SWATCH_GEOMETRY.ring, 2);
   assert.equal(PRODUCT_CARD_SWATCH_DOT_INSET + PRODUCT_CARD_SWATCH_GEOMETRY.dot, 18);
   assert.equal(PRODUCT_CARD_SWATCH_GEOMETRY.button - PRODUCT_CARD_SWATCH_GEOMETRY.ring, 20);
+});
+
+test("product card navigation feedback preserves modified/new-tab clicks and ignores the current route", () => {
+  const ordinaryClick: ProductCardLinkIntent = {
+    defaultPrevented: false,
+    button: 0,
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+  };
+  assert.equal(shouldStartProductCardNavigation(ordinaryClick, "/categories/shirts", "/products/shirt"), true);
+  assert.equal(shouldStartProductCardNavigation({ ...ordinaryClick, ctrlKey: true }, "/", "/products/shirt"), false);
+  assert.equal(shouldStartProductCardNavigation({ ...ordinaryClick, metaKey: true }, "/", "/products/shirt"), false);
+  assert.equal(shouldStartProductCardNavigation({ ...ordinaryClick, button: 1 }, "/", "/products/shirt"), false);
+  assert.equal(shouldStartProductCardNavigation({ ...ordinaryClick, defaultPrevented: true }, "/", "/products/shirt"), false);
+  assert.equal(shouldStartProductCardNavigation(ordinaryClick, "/products/shirt", "/products/shirt"), false);
 });

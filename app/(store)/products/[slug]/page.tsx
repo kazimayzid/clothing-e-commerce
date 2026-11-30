@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import Container from "@/components/layout/Container";
 import ProductDetailExperience from "@/components/product/ProductDetailExperience";
 import RelatedProducts from "@/components/localUI/RelatedProducts";
@@ -35,8 +36,22 @@ export default async function ProductDetailPage({
 
       <h1 className="pt-2 text-2xl font-medium text-foreground/80">You may also like...</h1>
 
-      <RelatedProducts slug={slug}/>
+      <Suspense fallback={<RelatedProductsSkeleton />}>
+        <RelatedProducts slug={slug}/>
+      </Suspense>
     </Container>
+  );
+}
+
+function RelatedProductsSkeleton() {
+  return (
+    <div className="my-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4" aria-hidden="true">
+      {Array.from({ length: 4 }, (_, index) => <div key={index} className="animate-pulse">
+        <div className="aspect-[3/4] bg-stone-100" />
+        <div className="mt-3 h-3 w-3/4 bg-stone-100" />
+        <div className="mt-2 h-3 w-1/3 bg-stone-100" />
+      </div>)}
+    </div>
   );
 }
 

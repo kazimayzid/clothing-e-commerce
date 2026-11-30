@@ -3,10 +3,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Award, Clock } from 'lucide-react';
 import ProductCardWishlistButton from './ProductCardWishlistButton';
 import ProductCardQuickAdd from './ProductCardQuickAdd';
+import ProductCardNavigationFeedback from './ProductCardNavigationFeedback';
+import { shouldStartProductCardNavigation } from '@/lib/product-card-navigation';
 import type { ProductCardVariant } from './ProductCardQuickAdd';
 import { getProductCardColors, getVisibleProductCardColors, needsLightSwatchOutline, PRODUCT_CARD_SWATCH_DOT_INSET, PRODUCT_CARD_SWATCH_GEOMETRY, resolveProductCardColorImage } from '@/lib/product-card-colors';
 
@@ -62,6 +65,9 @@ export default function ProductCard({
 
   const colors = useMemo(() => getProductCardColors(variants), [variants]);
   const [selectedColorKey, setSelectedColorKey] = useState<string>();
+  const [navigationPending, setNavigationPending] = useState(false);
+  const navigationPendingRef = useRef(false);
+  const pathname = usePathname();
   const selectedColor = colors.find(({ key }) => key === selectedColorKey);
   const selectedImage = selectedColor
     ? resolveProductCardColorImage(selectedColor, commonImageSrc, imageSrc, fallbackImageColorName)
@@ -71,6 +77,27 @@ export default function ProductCard({
   const slug = productSlug ?? createSlug(title);
 
   const productHref = `/products/${slug}`;
+  const clearNavigationPending = useCallback(() => {
+    navigationPendingRef.current = false;
+    setNavigationPending(false);
+  }, []);
+  const startProductNavigation = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
+    if (!shouldStartProductCardNavigation(event, pathname, productHref)) return;
+    if (navigationPendingRef.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    navigationPendingRef.current = true;
+    setNavigationPending(true);
+  }, [pathname, productHref]);
+
+  const previousPathname = useRef(pathname);
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    clearNavigationPending();
+  }, [clearNavigationPending, pathname]);
   const numericPrice = Number(price.replace(/[^\d.]/g, "")) || 0;
   const displayPrice = currency
     ? new Intl.NumberFormat("en-GB", { style: "currency", currency }).format(numericPrice)
@@ -80,7 +107,13 @@ export default function ProductCard({
     <div className="group cursor-pointer">
       
       <div className="relative aspect-[3/4] overflow-hidden bg-card">
-        <Link href={productHref} className="absolute inset-0 z-0 block" aria-label={`View ${title}`}>
+        <Link
+          href={productHref}
+          onClick={startProductNavigation}
+          aria-busy={navigationPending || undefined}
+          className="absolute inset-0 z-0 block"
+          aria-label={`View ${title}`}
+        >
           {selectedImage ? <Image
             src={selectedImage}
             alt={selectedColor ? `${title} - ${selectedColor.name}` : colorName ? `${title} - ${colorName}` : title}
@@ -106,6 +139,11 @@ export default function ProductCard({
             </span>
           </div>
         )}
+
+        <ProductCardNavigationFeedback
+          active={navigationPending}
+          onSettled={clearNavigationPending}
+        />
 
         
         </Link>
@@ -187,9 +225,19 @@ export default function ProductCard({
 
         
         <h3 className="mt-1.5 text-foreground/80 font-jost group-hover:underline">
-          <Link href={productHref} className="cursor-pointer">
+          <Link
+            href={productHref}
+            onClick={startProductNavigation}
+            aria-busy={navigationPending || undefined}
+            className="cursor-pointer"
+          >
             {title}
             {colorName && ` - ${colorName}`}
+            <ProductCardNavigationFeedback
+              active={navigationPending}
+              onSettled={clearNavigationPending}
+              showOverlay={false}
+            />
           </Link>
         </h3>
 
@@ -208,6 +256,9 @@ export default function ProductCard({
         <ProductCardQuickAdd
           product={{ id, slug, title, price, currency, imageSrc, variants }}
           selectedColorName={selectedColor?.name}
+          navigationPending={navigationPending}
+          onProductNavigate={startProductNavigation}
+          onNavigationSettled={clearNavigationPending}
         />
       </div>
     </div>
