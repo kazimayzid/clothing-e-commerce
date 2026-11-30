@@ -86,13 +86,18 @@ function toPublicProductCard(product: ProductCardRecord): ProductCardDTO {
   };
 }
 
-export type PublicProductSort = "newest" | "oldest" | "price_asc" | "price_desc" | "name_asc" | "name_desc";
+export type PublicProductSort = "featured" | "newest" | "oldest" | "price_asc" | "price_desc" | "name_asc" | "name_desc";
 
 export type PublicProductListingInput = {
   categoryId?: string;
   categoryIds?: string[];
   includeDescendants?: boolean;
   gender?: "MEN" | "WOMEN" | "UNISEX" | "KIDS";
+  currency?: string;
+  colors?: string[];
+  sizes?: string[];
+  inStock?: boolean;
+  newArrivals?: boolean;
   search?: string;
   minPrice?: string;
   maxPrice?: string;
@@ -112,10 +117,20 @@ export async function getPublicProductListing(input: PublicProductListingInput) 
     : [...visibleCategoryIds];
   const clauses: Prisma.ProductWhereInput[] = [];
   if (input.gender) clauses.push({ OR: [{ gender: input.gender }, { gender: "UNISEX" }] });
+  if (input.newArrivals) clauses.push({ isNew: true });
+  if (input.colors?.length || input.sizes?.length || input.inStock) {
+    clauses.push({ variants: { some: {
+      isActive: true,
+      ...(input.colors?.length ? { colorName: { in: input.colors, mode: "insensitive" } } : {}),
+      ...(input.sizes?.length ? { size: { in: input.sizes, mode: "insensitive" } } : {}),
+      ...(input.inStock ? { stockQuantity: { gt: 0 } } : {}),
+    } } });
+  }
   if (input.search) clauses.push({ OR: [
     { title: { contains: input.search, mode: "insensitive" } },
     { slug: { contains: input.search, mode: "insensitive" } },
     { tags: { has: input.search.toLowerCase() } },
+    { variants: { some: { isActive: true, sku: { contains: input.search, mode: "insensitive" } } } },
   ] });
   const price = input.minPrice || input.maxPrice ? {
     ...(input.minPrice ? { gte: new Prisma.Decimal(input.minPrice) } : {}),
@@ -124,13 +139,16 @@ export async function getPublicProductListing(input: PublicProductListingInput) 
   const where: Prisma.ProductWhereInput = {
     status: "PUBLISHED",
     categoryId: { in: categoryIds },
+    ...(input.currency ? { currency: input.currency.toUpperCase() } : {}),
     ...(price ? { price } : {}),
     ...(clauses.length ? { AND: clauses } : {}),
   };
   const page = input.page ?? 1;
   const pageSize = input.pageSize ?? 24;
   const sort = input.sort ?? "newest";
-  const orderBy: Prisma.ProductOrderByWithRelationInput[] = sort === "price_asc"
+  const orderBy: Prisma.ProductOrderByWithRelationInput[] = sort === "featured"
+    ? [{ bestsellerRank: { sort: "asc", nulls: "last" } }, { isNew: "desc" }, { createdAt: "desc" }, { id: "asc" }]
+    : sort === "price_asc"
     ? [{ price: "asc" }, { id: "asc" }]
     : sort === "price_desc"
       ? [{ price: "desc" }, { id: "asc" }]
@@ -138,7 +156,7 @@ export async function getPublicProductListing(input: PublicProductListingInput) 
         ? [{ title: "asc" }, { id: "asc" }]
         : sort === "name_desc"
           ? [{ title: "desc" }, { id: "asc" }]
-          : [{ createdAt: sort === "oldest" ? "asc" : "desc" }, { id: "asc" }];
+      : [{ createdAt: sort === "oldest" ? "asc" : "desc" }, { id: "asc" }];
   const [total, products] = await Promise.all([
     prisma.product.count({ where }),
     prisma.product.findMany({ where, select: productCardSelect, orderBy, skip: (page - 1) * pageSize, take: pageSize }),
@@ -146,5 +164,36 @@ export async function getPublicProductListing(input: PublicProductListingInput) 
   return {
     products: products.map(toPublicProductCard),
     pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) },
+  };
+}
+
+export async function getPublicProductFilterOptions(categoryIds?: string[], requestedCurrency?: string) {
+  const categories = await getAllCategoryRecords();
+  const visible = getActiveCategoryIds(categories);
+  const ids = categoryIds ? categoryIds.filter((id) => visible.has(id)) : [...visible];
+  const variantWhere: Prisma.ProductVariantWhereInput = { isActive: true, product: { status: "PUBLISHED", categoryId: { in: ids } } };
+  const productWhere: Prisma.ProductWhereInput = { status: "PUBLISHED", categoryId: { in: ids } };
+  const [colorGroups, sizeGroups, currencyGroups] = await Promise.all([prisma.productVariant.groupBy({
+    by: ["colorName"], where: variantWhere, orderBy: { colorName: "asc" },
+  }), prisma.productVariant.groupBy({
+    by: ["size"], where: variantWhere, orderBy: { size: "asc" },
+  }), prisma.product.groupBy({
+    by: ["currency"], where: productWhere, orderBy: { currency: "asc" },
+  })]);
+  const currencies = currencyGroups.map(({ currency }) => currency.trim().toUpperCase());
+  const currency = currencies.find((value) => value === requestedCurrency?.toUpperCase()) ?? (currencies.length === 1 ? currencies[0] : undefined);
+  const priceRange = currency ? await prisma.product.aggregate({
+    where: { ...productWhere, currency },
+    _min: { price: true },
+    _max: { price: true },
+  }) : null;
+  return {
+    colors: colorGroups.map(({ colorName }) => colorName?.trim()).filter((value): value is string => Boolean(value)),
+    sizes: sizeGroups.map(({ size }) => size?.trim()).filter((value): value is string => Boolean(value)),
+    currencies,
+    currency,
+    priceRange: priceRange && priceRange._min.price !== null && priceRange._max.price !== null
+      ? { min: priceRange._min.price.toFixed(2), max: priceRange._max.price.toFixed(2) }
+      : null,
   };
 }

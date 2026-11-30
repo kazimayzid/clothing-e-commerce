@@ -224,12 +224,12 @@ export default function ProductCard({
         )}
 
         
-        <h3 className="mt-1.5 text-foreground/80 font-jost group-hover:underline">
+        <h3 className="mt-1.5 min-w-0 overflow-hidden text-foreground/80 font-jost group-hover:underline">
           <Link
             href={productHref}
             onClick={startProductNavigation}
             aria-busy={navigationPending || undefined}
-            className="cursor-pointer"
+            className="block min-w-0 truncate whitespace-nowrap overflow-hidden cursor-pointer"
           >
             {title}
             {colorName && ` - ${colorName}`}

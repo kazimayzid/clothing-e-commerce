@@ -13,6 +13,54 @@
   animation: route-loading 1.5s ease-in-out infinite;
 }
 
+.price-range-thumb {
+  pointer-events: none;
+}
+
+.price-range-thumb::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.price-range-thumb::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.price-range-thumb::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 5px;
+  border: 2px solid #1c1917;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  cursor: grab;
+}
+
+.price-range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #1c1917;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  cursor: grab;
+}
+
+.price-range-thumb:active::-webkit-slider-thumb,
+.price-range-thumb:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+.price-range-thumb:focus-visible {
+  outline: 2px solid #1c1917;
+  outline-offset: 3px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
