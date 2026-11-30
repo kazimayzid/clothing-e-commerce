@@ -8,6 +8,8 @@ interface ProductGalleryProps {
   title: string;
   discount?: string;
   initialImageSrc?: string;
+  focusedImageSrc?: string;
+  onFocusImage?: (imageSrc: string) => void;
 }
 
 export default function ProductGallery({
@@ -15,8 +17,10 @@ export default function ProductGallery({
   title,
   discount,
   initialImageSrc,
+  focusedImageSrc,
+  onFocusImage,
 }: ProductGalleryProps) {
-  const [selectedIdx, setSelectedIdx] = useState(() => Math.max(0, images.indexOf(initialImageSrc ?? "")));
+  const [internalImageSrc, setInternalImageSrc] = useState(initialImageSrc);
 
   // কোনো image না থাকলে
   if (images.length === 0) {
@@ -29,7 +33,14 @@ export default function ProductGallery({
     );
   }
 
+  const requestedImage = focusedImageSrc ?? internalImageSrc;
+  const selectedIdx = Math.max(0, images.indexOf(requestedImage ?? ""));
   const selectedImage = images[selectedIdx] ?? images[0];
+
+  function focusImage(imageSrc: string) {
+    if (focusedImageSrc === undefined) setInternalImageSrc(imageSrc);
+    onFocusImage?.(imageSrc);
+  }
 
   return (
     <div className="flex flex-col gap-4 lg:flex-row">
@@ -39,7 +50,7 @@ export default function ProductGallery({
           <button
             key={`${img}-${idx}`}
             type="button"
-            onClick={() => setSelectedIdx(idx)}
+            onClick={() => focusImage(img)}
             aria-label={`View image ${idx + 1}`}
             className={`relative h-20 w-20 shrink-0 overflow-hidden border transition-all duration-300 sm:h-24 sm:w-24 ${
               selectedIdx === idx

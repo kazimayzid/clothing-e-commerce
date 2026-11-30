@@ -1,7 +1,18 @@
 import type { ProductVariantOption } from "@/types/product";
 
-export function getVariantGallery(variant: Pick<ProductVariantOption, "images"> | undefined, commonImages: string[]) {
-  return [...new Set([...commonImages, ...(variant?.images ?? [])])];
+export function getCompleteProductGallery(
+  commonImages: string[],
+  variants: readonly Pick<ProductVariantOption, "images" | "primaryImageSrc">[],
+  commonPrimaryImageSrc?: string,
+) {
+  const orderedCommonImages = commonPrimaryImageSrc
+    ? [commonPrimaryImageSrc, ...commonImages.filter((image) => image !== commonPrimaryImageSrc)]
+    : commonImages;
+  const allVariantImages = variants.flatMap((variant) => [
+    ...(variant.primaryImageSrc ? [variant.primaryImageSrc] : []),
+    ...variant.images,
+  ]);
+  return [...new Set([...orderedCommonImages, ...allVariantImages].filter(Boolean))];
 }
 
 export function getInitialGalleryImage(
@@ -9,7 +20,7 @@ export function getInitialGalleryImage(
   commonImages: string[],
   commonPrimaryImageSrc?: string,
 ) {
-  return commonPrimaryImageSrc ?? variant?.primaryImageSrc ?? commonImages[0] ?? variant?.images[0] ?? "";
+  return commonPrimaryImageSrc ?? commonImages[0] ?? variant?.primaryImageSrc ?? variant?.images[0] ?? "";
 }
 
 export function getVariantGalleryFocus(

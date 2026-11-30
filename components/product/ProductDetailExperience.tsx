@@ -5,20 +5,25 @@ import ProductGallery from "@/components/shared/ProductGallery";
 import ProductDetails from "@/components/localUI/ProductDetails";
 import type { ColorOption, ProductVariantOption } from "@/types/product";
 import type { ProductDetailDTO } from "@/types/productDetails";
-import { getInitialGalleryImage, getVariantGallery, getVariantGalleryFocus, selectColorVariant, selectSizeVariant } from "@/lib/product-selection";
+import { getCompleteProductGallery, getInitialGalleryImage, getVariantGalleryFocus, selectColorVariant, selectSizeVariant } from "@/lib/product-selection";
 
 const EMPTY_VARIANTS: ProductVariantOption[] = [];
 
 export default function ProductDetailExperience({ product }: { product: ProductDetailDTO }) {
+  const variants = product.variants ?? EMPTY_VARIANTS;
+  const commonImages = product.commonImages ?? product.images;
+  const galleryImages = useMemo(
+    () => getCompleteProductGallery(commonImages, variants, product.commonPrimaryImageSrc),
+    [commonImages, product.commonPrimaryImageSrc, variants],
+  );
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants?.[0]?.id);
   const [selectedColorName, setSelectedColorName] = useState(product.variants?.[0]?.colorName ?? undefined);
   const [selectedSize, setSelectedSize] = useState(product.variants?.[0]?.size ?? undefined);
   const [focusedImageSrc, setFocusedImageSrc] = useState(() => getInitialGalleryImage(
-    product.variants?.[0],
-    product.commonImages ?? product.images,
+    variants.find((variant) => variant.images.length > 0),
+    commonImages,
     product.commonPrimaryImageSrc,
   ));
-  const variants = product.variants ?? EMPTY_VARIANTS;
   const selectedVariant = variants.find(({ id }) => id === selectedVariantId);
   const colors = useMemo(() => [...new Map(variants.filter(({ colorName }) => colorName).map((variant) => [variant.colorName!, {
     name: variant.colorName!,
@@ -27,8 +32,6 @@ export default function ProductDetailExperience({ product }: { product: ProductD
   const availableSizes = useMemo(() => [...new Set(variants.filter((variant) =>
     variant.isActive && variant.colorName === selectedColorName && variant.size,
   ).map((variant) => variant.size!))], [variants, selectedColorName]);
-  const commonImages = product.commonImages ?? product.images;
-  const selectedImages = getVariantGallery(selectedVariant, commonImages);
   function chooseColor(color: ColorOption) {
     setSelectedColorName(color.name);
     const next = selectColorVariant(variants, color.name, selectedSize);
@@ -45,7 +48,13 @@ export default function ProductDetailExperience({ product }: { product: ProductD
 
   return (
     <>
-      <ProductGallery key={`${selectedImages.join("|")}:${focusedImageSrc}`} images={selectedImages} title={product.title} initialImageSrc={focusedImageSrc} />
+      <ProductGallery
+        images={galleryImages}
+        title={product.title}
+        initialImageSrc={galleryImages[0]}
+        focusedImageSrc={focusedImageSrc}
+        onFocusImage={setFocusedImageSrc}
+      />
       <ProductDetails
         id={product.id}
         slug={product.slug}
