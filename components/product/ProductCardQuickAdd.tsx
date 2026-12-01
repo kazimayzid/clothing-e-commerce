@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { toast } from "sonner";
 import { useCart } from "@/contexts/cartContext";
 import { getVariantCartLineId } from "@/lib/product-selection";
 import ProductCardNavigationFeedback from "@/components/product/ProductCardNavigationFeedback";
+import { Check } from "lucide-react";
 
 export type ProductCardVariant = {
   id: string;
@@ -34,7 +35,13 @@ export default function ProductCardQuickAdd({
 }) {
   const purchasable = product.variants.filter((variant) => variant.isAvailable);
   const [busy, setBusy] = useState(false);
+  const [alreadyAdded, setAlreadyAdded] = useState(false);
   const { addItem, source } = useCart();
+  useEffect(() => {
+    if (!alreadyAdded) return;
+    const timer = window.setTimeout(() => setAlreadyAdded(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [alreadyAdded]);
   const hasColorVariants = product.variants.some((variant) => Boolean(variant.colorName?.trim()));
   const selectedColorKey = selectedColorName?.trim().toLocaleLowerCase();
   const matchingVariants = hasColorVariants
@@ -48,7 +55,7 @@ export default function ProductCardQuickAdd({
     if (!selected || busy) return;
     setBusy(true);
     try {
-      await addItem({
+      const result = await addItem({
         id: getVariantCartLineId(product.id, selected.id),
         productId: product.id,
         variantId: selected.id,
@@ -64,7 +71,8 @@ export default function ProductCardQuickAdd({
         imageSrc: product.imageSrc,
         currency: product.currency,
       });
-      toast.success("Added to your bag");
+      if (result === "already-added") setAlreadyAdded(true);
+      else toast.success("Added to your bag");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not add this option to your bag.");
     } finally {
@@ -96,7 +104,7 @@ export default function ProductCardQuickAdd({
         disabled={unavailable || !selected || busy || source === "loading"}
         className="h-9 w-full rounded bg-neutral-900 px-3 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-45"
       >
-        {busy || source === "loading" ? "Checking stock…" : unavailable ? "Currently unavailable" : "Add to bag"}
+        {busy || source === "loading" ? "Checking stock…" : unavailable ? "Currently unavailable" : alreadyAdded ? <><Check className="mr-1 inline size-3.5" />Already added</> : "Add to bag"}
       </button>}
     </div>
   );

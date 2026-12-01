@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { CartItem } from "@/types/cart";
+import type { CartAddResult } from "@/lib/cart-add-policy";
 
 export type CartSource = "loading" | "guest" | "database" | "blocked" | "error";
 
@@ -9,7 +10,7 @@ export interface CartContextValue {
   source: CartSource;
   isLoading: boolean;
   error: string | null;
-  addItem: (item: CartItem) => Promise<void>;
+  addItem: (item: CartItem) => Promise<CartAddResult>;
   changeQuantity: (id: string, delta: number) => Promise<void>;
   removeItem: (id: string) => Promise<void>;
   removePendingGuestItem: (id: string) => void;

@@ -8,6 +8,7 @@ import type { CartItem } from "@/types/cart";
 import type { GuestCartMergeInput } from "@/lib/cart-validation";
 import { hashCartMergeRequest } from "@/lib/cart-idempotency";
 import { cartMergeResponseSchema } from "@/lib/cart-contract";
+import { resolveCartAddResult } from "@/lib/cart-add-policy";
 
 const cartSelect = {
   id: true,
@@ -210,18 +211,25 @@ export async function getCustomerCart(userId: string) {
 export async function addCustomerCartItem(userId: string, variantId: string, quantity: number) {
   return serializable(async (tx) => {
     const cartId = await getOrCreateCartId(tx, userId);
-    const variant = assertPurchasable(await findVariant(tx, variantId), quantity);
-    const item = await tx.cartItem.upsert({
+    const variant = await findVariant(tx, variantId);
+    if (!variant || !variantAvailability(variant)) assertPurchasable(variant, quantity);
+    const existing = await tx.cartItem.findUnique({
       where: { cartId_variantId: { cartId, variantId } },
-      create: { cartId, variantId, quantity },
-      update: { quantity: { increment: quantity } },
+      select: { variantId: true },
+    });
+    if (resolveCartAddResult(existing?.variantId, variantId) === "already-added") {
+      return { cart: await loadCart(tx, userId), addResult: "already-added" as const };
+    }
+    const purchasableVariant = assertPurchasable(variant, quantity);
+    const item = await tx.cartItem.create({
+      data: { cartId, variantId, quantity },
       select: { quantity: true },
     });
     if (item.quantity > 100) {
       throw new CartServiceError(409, "CART_QUANTITY_LIMIT", "A cart line cannot exceed 100 items.");
     }
-    if (item.quantity > variant.stockQuantity) {
-      throw new CartServiceError(409, "INSUFFICIENT_STOCK", `Only ${variant.stockQuantity} item${variant.stockQuantity === 1 ? " is" : "s are"} available for this option.`);
+    if (item.quantity > purchasableVariant.stockQuantity) {
+      throw new CartServiceError(409, "INSUFFICIENT_STOCK", `Only ${purchasableVariant.stockQuantity} item${purchasableVariant.stockQuantity === 1 ? " is" : "s are"} available for this option.`);
     }
     const totals = await tx.cartItem.aggregate({
       where: { cartId },
@@ -234,7 +242,7 @@ export async function addCustomerCartItem(userId: string, variantId: string, qua
     if ((totals._sum.quantity ?? 0) > 1000) {
       throw new CartServiceError(409, "CART_UNIT_LIMIT", "A cart can contain up to 1,000 items in total.");
     }
-    return loadCart(tx, userId);
+    return { cart: await loadCart(tx, userId), addResult: "added" as const };
   });
 }
 

@@ -26,6 +26,8 @@ import {
 import { authClient } from "@/lib/auth-client";
 import { CartContext, type CartSource } from "@/contexts/cartContext";
 import type { CartItem } from "@/types/cart";
+import type { CartAddResult } from "@/lib/cart-add-policy";
+import { resolveCartAddResult } from "@/lib/cart-add-policy";
 
 class CartClientError extends Error {
   constructor(message: string, readonly code?: string, readonly status?: number) {
@@ -41,7 +43,7 @@ async function readBody(response: Response) {
   return body;
 }
 
-async function requestCart(path: string, init?: RequestInit) {
+async function requestCartResult(path: string, init?: RequestInit) {
   const response = await fetch(path, {
     ...init,
     credentials: "same-origin",
@@ -59,7 +61,11 @@ async function requestCart(path: string, init?: RequestInit) {
   }
   const parsed = cartResponseSchema.safeParse(body);
   if (!parsed.success) throw new CartClientError("The cart service returned an invalid response.");
-  return parsed.data.cart;
+  return { cart: parsed.data.cart, addResult: parsed.data.addResult ?? "added" };
+}
+
+async function requestCart(path: string, init?: RequestInit) {
+  return (await requestCartResult(path, init)).cart;
 }
 
 async function requestMerge(operationId: string, items: { variantId: string; quantity: number; expectedQuantity: number }[]) {
@@ -129,6 +135,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const [resolvedSessionUserId, setResolvedSessionUserId] = useState<string | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const requestSequence = useRef(0);
+  const inFlightAdds = useRef(new Map<string, Promise<CartAddResult>>());
 
   const refresh = useCallback(async () => {
     if (source === "database") {
@@ -306,7 +313,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("focus", onFocus);
   }, [source, refresh]);
 
-  const addItem = useCallback(async (item: CartItem) => {
+  const addItem = useCallback(async (item: CartItem): Promise<CartAddResult> => {
     if (resolvedSessionUserId !== userId || sessionState.isPending) throw new Error("Your cart is still loading.");
     if (source === "loading") throw new Error("Your cart is still loading.");
     if (source === "blocked") throw new Error(error ?? "This account cannot use the cart.");
@@ -314,31 +321,55 @@ export default function CartProvider({ children }: { children: ReactNode }) {
 
     let normalized: StoredCartEntry = item;
     if (!normalized.variantId) normalized = await getValidatedProductVariantCartEntry(normalized, normalized.quantity);
+    const variantId = normalized.variantId;
+    if (!variantId) throw new Error("Choose a product option before adding it to your cart.");
 
-    if (source === "database") {
-      const cart = await requestCart("/api/v1/cart", {
-        method: "POST",
-        body: JSON.stringify({ variantId: normalized.variantId, quantity: normalized.quantity }),
-      });
-      setItems(cart.items);
-      setError(null);
-      return;
+    const activeAdd = inFlightAdds.current.get(variantId);
+    if (activeAdd) {
+      await activeAdd;
+      return "already-added";
     }
 
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const before = getCartItems().find((entry) => entry.variantId === normalized.variantId);
-      const baseQuantity = before?.quantity ?? 0;
-      const targetQuantity = baseQuantity + normalized.quantity;
-      if (targetQuantity > 100) throw new Error("A cart line cannot exceed 100 items.");
-      const validated = await getValidatedProductVariantCartEntry(normalized, targetQuantity);
-      const latest = getCartItems().find((entry) => entry.variantId === normalized.variantId);
-      if ((latest?.quantity ?? 0) !== baseQuantity) continue;
-      if (before) replaceCartItem(validated);
-      else saveCartItem(validated);
-      setItems(getCartItems());
-      return;
+    const operation = (async (): Promise<CartAddResult> => {
+      if (source === "database") {
+        const result = await requestCartResult("/api/v1/cart", {
+          method: "POST",
+          body: JSON.stringify({ variantId, quantity: normalized.quantity }),
+        });
+        setItems(result.cart.items);
+        setError(null);
+        return result.addResult;
+      }
+
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const before = getCartItems().find((entry) => entry.variantId === variantId);
+        if (before && resolveCartAddResult(before.variantId, variantId) === "already-added") {
+          const validated = await getValidatedProductVariantCartEntry(before, before.quantity);
+          const latest = getCartItems().find((entry) => entry.variantId === variantId);
+          if (latest?.quantity !== before.quantity) continue;
+          if (!latest) continue;
+          replaceCartItem(validated);
+          setItems(getCartItems());
+          return "already-added";
+        }
+        const validated = await getValidatedProductVariantCartEntry(normalized, normalized.quantity);
+        const latest = getCartItems().find((entry) => entry.variantId === variantId);
+        if (resolveCartAddResult(latest?.variantId, variantId) === "already-added") {
+          continue;
+        }
+        saveCartItem(validated);
+        setItems(getCartItems());
+        return "added";
+      }
+      throw new Error("The guest cart changed in another tab. Refresh and try again.");
+    })();
+
+    inFlightAdds.current.set(variantId, operation);
+    try {
+      return await operation;
+    } finally {
+      inFlightAdds.current.delete(variantId);
     }
-    throw new Error("The guest cart changed in another tab. Refresh and try again.");
   }, [error, resolvedSessionUserId, sessionState.isPending, source, userId]);
 
   const removeItem = useCallback(async (id: string) => {

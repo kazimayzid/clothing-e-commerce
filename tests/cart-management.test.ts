@@ -3,8 +3,9 @@ import test from "node:test";
 import { canUseRegisteredCustomerCart, resolveCartMergeDecision } from "../lib/cart-policy";
 import { addCartItemSchema, guestCartMergeSchema, updateCartItemSchema } from "../lib/cart-validation";
 import { getVariantCartLineId } from "../lib/product-selection";
-import { getCartItems, saveCartItem } from "../contexts/actionStorage";
+import { getCartItems, saveCartItem, setGuestCartVariantQuantity } from "../contexts/actionStorage";
 import { hashCartMergeRequest } from "../lib/cart-idempotency";
+import { resolveCartAddResult } from "../lib/cart-add-policy";
 
 test("registered carts require an active CUSTOMER-only account", () => {
   assert.equal(canUseRegisteredCustomerCart({ isActive: true, scopes: ["CUSTOMER"], customerStatus: "ACTIVE" }), true);
@@ -21,6 +22,12 @@ test("cart identity is variant-specific and duplicate additions target one line"
   const blueSmall = getVariantCartLineId("product-1", "variant-blue-s");
   assert.notEqual(redSmall, blueSmall);
   assert.equal(getVariantCartLineId("product-1", "variant-red-s"), redSmall);
+});
+
+test("cart add action treats an existing variant as a duplicate but allows a different variant", () => {
+  assert.equal(resolveCartAddResult(undefined, "variant-red-s"), "added");
+  assert.equal(resolveCartAddResult("variant-red-s", "variant-red-s"), "already-added");
+  assert.equal(resolveCartAddResult("variant-red-s", "variant-blue-s"), "added");
 });
 
 test("guest LocalStorage remains compatible and merges duplicate variant additions", () => {
@@ -51,6 +58,8 @@ test("guest LocalStorage remains compatible and merges duplicate variant additio
     assert.equal(saved.length, 2);
     assert.equal(saved.find((item) => item.variantId === "variant-a")?.quantity, 3);
     assert.equal(saved.find((item) => item.variantId === "variant-b")?.quantity, 1);
+    setGuestCartVariantQuantity("variant-a", 4);
+    assert.equal(getCartItems().find((item) => item.variantId === "variant-a")?.quantity, 4);
     assert.throws(() => saveCartItem({ ...first, quantity: 101 }), /integer from 1 to 100/);
   } finally {
     Object.defineProperty(globalThis, "localStorage", { configurable: true, value: oldStorage });

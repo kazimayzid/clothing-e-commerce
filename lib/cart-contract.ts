@@ -23,7 +23,10 @@ export const cartSnapshotResponseSchema = z.object({
   items: z.array(cartItemResponseSchema),
 });
 
-export const cartResponseSchema = z.object({ cart: cartSnapshotResponseSchema });
+export const cartResponseSchema = z.object({
+  cart: cartSnapshotResponseSchema,
+  addResult: z.enum(["added", "already-added"]).optional(),
+});
 
 export const cartMergeResponseSchema = z.object({
   cart: cartSnapshotResponseSchema,
