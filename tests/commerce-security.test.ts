@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getCheckoutConfig } from "../lib/checkout-config";
-import { getGoogleOAuthConfig, hasPartialGoogleOAuthConfig } from "../lib/google-oauth-config";
+import { getGoogleAccountLinkingOptions, getGoogleOAuthConfig, hasPartialGoogleOAuthConfig } from "../lib/google-oauth-config";
+import { acquireOAuthRequest, getCustomerOAuthErrorMessage, getCustomerOAuthFailure, getGoogleAuthorizationUrl } from "../lib/google-oauth-flow";
 import { checkoutRequestSchema } from "../lib/checkout-validation";
 import { canRecoverGuestOrderAccess, createGuestOrderToken, hashGuestOrderToken, isGuestOrderProofFormatValid, isGuestOrderProofUsable, isGuestOrderViewUsable } from "../lib/guest-order-access";
 import { addWishlistItemSchema, canRetryWishlistMergeForAccount, mergeWishlistSchema } from "../lib/wishlist-validation";
@@ -22,6 +23,59 @@ test("Google OAuth configuration requires both credentials and never accepts par
   assert.equal(getGoogleOAuthConfig({ GOOGLE_CLIENT_ID: "id" }), null);
   assert.deepEqual(getGoogleOAuthConfig({ GOOGLE_CLIENT_ID: " id ", GOOGLE_CLIENT_SECRET: " secret " }), { clientId: "id", clientSecret: "secret" });
   assert.equal(hasPartialGoogleOAuthConfig({ GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "secret" }), false);
+});
+
+test("Google OAuth redirect uses only a valid HTTPS authorization URL", () => {
+  assert.equal(getGoogleAuthorizationUrl("https://accounts.google.com/o/oauth2/auth?state=mock"), "https://accounts.google.com/o/oauth2/auth?state=mock");
+  assert.equal(getGoogleAuthorizationUrl(null), null);
+  assert.equal(getGoogleAuthorizationUrl(""), null);
+  assert.equal(getGoogleAuthorizationUrl("javascript:alert(1)"), null);
+  assert.equal(getGoogleAuthorizationUrl("http://accounts.google.test/authorize"), null);
+});
+
+test("Google OAuth request lock blocks duplicate starts and releases for retry", () => {
+  const lock = { current: false };
+  assert.equal(acquireOAuthRequest(lock), true);
+  assert.equal(acquireOAuthRequest(lock), false);
+  lock.current = false;
+  assert.equal(acquireOAuthRequest(lock), true);
+});
+
+test("Google OAuth eligibility rejects Admin, inactive, blocked, and non-customer accounts", () => {
+  const customer = { userExists: true, emailVerified: true, isActive: true, customerProfileExists: true, scopes: ["CUSTOMER"] as const, status: "ACTIVE" as const };
+  assert.equal(getCustomerOAuthFailure(customer), null);
+  assert.equal(getCustomerOAuthFailure({ ...customer, emailVerified: false }), "email_not_verified");
+  assert.equal(getCustomerOAuthFailure({ ...customer, scopes: ["ADMIN"] }), "admin");
+  assert.equal(getCustomerOAuthFailure({ ...customer, scopes: ["CUSTOMER", "ADMIN"] }), "admin");
+  assert.equal(getCustomerOAuthFailure({ ...customer, isActive: false }), "inactive");
+  assert.equal(getCustomerOAuthFailure({ ...customer, status: "BLOCKED" }), "blocked");
+  assert.equal(getCustomerOAuthFailure({ ...customer, customerProfileExists: false }), "provisioning");
+  assert.equal(getCustomerOAuthFailure({ ...customer, scopes: [] }), "not_customer");
+  assert.equal(getCustomerOAuthFailure({ ...customer, userExists: false }), "not_customer");
+});
+
+test("Google OAuth callback errors map to safe messages without echoing provider text", () => {
+  assert.match(getCustomerOAuthErrorMessage("access_denied") ?? "", /cancelled/);
+  assert.match(getCustomerOAuthErrorMessage("EMAIL_NOT_VERIFIED") ?? "", /Verify your Google email/);
+  assert.match(getCustomerOAuthErrorMessage("account_not_linked") ?? "", /link Google from Account settings/);
+  assert.match(getCustomerOAuthErrorMessage("sensitive-server-error") ?? "", /could not be completed/);
+  assert.equal(getCustomerOAuthErrorMessage(null), null);
+});
+
+test("Google account linking stays explicit and requires matching verified email", () => {
+  assert.deepEqual(getGoogleAccountLinkingOptions(true), {
+    enabled: true,
+    trustedProviders: ["google"],
+    disableImplicitLinking: true,
+    requireLocalEmailVerified: true,
+    allowDifferentEmails: false,
+  });
+  assert.deepEqual(getGoogleAccountLinkingOptions(false), {
+    enabled: true,
+    disableImplicitLinking: true,
+    requireLocalEmailVerified: true,
+    allowDifferentEmails: false,
+  });
 });
 
 test("checkout request validates line identity and caps", () => {

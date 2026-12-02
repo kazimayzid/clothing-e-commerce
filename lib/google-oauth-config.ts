@@ -10,3 +10,13 @@ export function getGoogleOAuthConfig(environment: Record<string, string | undefi
 export function hasPartialGoogleOAuthConfig(environment: Record<string, string | undefined>) {
   return Boolean(environment.GOOGLE_CLIENT_ID?.trim()) !== Boolean(environment.GOOGLE_CLIENT_SECRET?.trim());
 }
+
+export function getGoogleAccountLinkingOptions(googleConfigured: boolean) {
+  return {
+    enabled: true,
+    ...(googleConfigured ? { trustedProviders: ["google"] } : {}),
+    disableImplicitLinking: true,
+    requireLocalEmailVerified: true,
+    allowDifferentEmails: false,
+  } as const;
+}

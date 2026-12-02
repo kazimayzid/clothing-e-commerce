@@ -11,8 +11,9 @@ export function isCustomerBlocked(status: "ACTIVE" | "BLOCKED" | null | undefine
 export function shouldRejectCustomerSession(input: {
   scopes: readonly CustomerRoleScope[];
   status: "ACTIVE" | "BLOCKED" | null | undefined;
+  isActive?: boolean;
 }) {
-  return isCustomerOnlyAccount(input.scopes) && isCustomerBlocked(input.status);
+  return isCustomerOnlyAccount(input.scopes) && (input.isActive === false || isCustomerBlocked(input.status));
 }
 
 export function canUseCustomerAccount(input: {

@@ -161,11 +161,12 @@ test("customer-only policy includes CUSTOMER accounts and excludes ADMIN and dua
   assert.equal(canUseCustomerAccount({ isActive: false, scopes: ["CUSTOMER"], status: "ACTIVE" }), false);
 });
 
-test("blocked customers cannot create a new session, but Admin and dual-scope accounts are unaffected", () => {
-  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "BLOCKED" }), true);
-  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "ACTIVE" }), false);
-  assert.equal(shouldRejectCustomerSession({ scopes: ["ADMIN"], status: "BLOCKED" }), false);
-  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER", "ADMIN"], status: "BLOCKED" }), false);
+test("blocked or inactive customers cannot create sessions, but Admin and dual-scope accounts are unaffected", () => {
+  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "BLOCKED", isActive: true }), true);
+  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "ACTIVE", isActive: false }), true);
+  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "ACTIVE", isActive: true }), false);
+  assert.equal(shouldRejectCustomerSession({ scopes: ["ADMIN"], status: "BLOCKED", isActive: false }), false);
+  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER", "ADMIN"], status: "BLOCKED", isActive: false }), false);
 });
 
 test("blocking revokes all target customer sessions and records the count in the audit callback", async () => {

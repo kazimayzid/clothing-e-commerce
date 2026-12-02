@@ -7,7 +7,7 @@ import { isEmailConfigured, sendTransactionalEmail } from "@/lib/email";
 import { createPasswordResetEmail, createVerificationEmail } from "@/lib/email-templates";
 import { shouldRejectCustomerSession } from "@/lib/customer-policy";
 import { createCustomerProvisioner } from "@/lib/customer-provisioning";
-import { getGoogleOAuthConfig, hasPartialGoogleOAuthConfig } from "@/lib/google-oauth-config";
+import { getGoogleAccountLinkingOptions, getGoogleOAuthConfig, hasPartialGoogleOAuthConfig } from "@/lib/google-oauth-config";
 
 const googleOAuth = getGoogleOAuthConfig(process.env);
 if (hasPartialGoogleOAuthConfig(process.env)) {
@@ -77,15 +77,7 @@ export const auth = betterAuth({
     },
   } : {}),
 
-  account: {
-    accountLinking: {
-      enabled: true,
-      ...(googleOAuth ? { trustedProviders: ["google"] } : {}),
-      disableImplicitLinking: true,
-      requireLocalEmailVerified: true,
-      allowDifferentEmails: false,
-    },
-  },
+  account: { accountLinking: getGoogleAccountLinkingOptions(Boolean(googleOAuth)) },
 
   databaseHooks: {
     user: {
@@ -104,12 +96,13 @@ export const auth = betterAuth({
           const user = await prisma.user.findUnique({
             where: { id: session.userId },
             select: {
+              isActive: true,
               customerProfile: { select: { status: true } },
               roles: { select: { role: { select: { scope: true } } } },
             },
           });
           const scopes = user?.roles.map(({ role }) => role.scope) ?? [];
-          if (shouldRejectCustomerSession({ scopes, status: user?.customerProfile?.status })) {
+          if (shouldRejectCustomerSession({ scopes, status: user?.customerProfile?.status, isActive: user?.isActive })) {
             throw new APIError("FORBIDDEN", {
               message: "This customer account is blocked. Contact support for assistance.",
             });

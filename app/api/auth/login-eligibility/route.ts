@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { canUseCustomerAccount } from "@/lib/customer-policy";
 
 type LoginAudience = "customer" | "internal";
 
@@ -30,6 +31,7 @@ export async function POST(request: Request) {
     where: { id: session.user.id },
     select: {
       isActive: true,
+      customerProfile: { select: { status: true } },
       roles: {
         select: {
           role: {
@@ -44,10 +46,9 @@ export async function POST(request: Request) {
   const isInternal = roleScopes.includes("ADMIN");
 
   const allowed =
-    Boolean(user?.isActive) &&
     (audience === "customer"
-      ? roleScopes.includes("CUSTOMER") && !isInternal
-      : isInternal);
+      ? canUseCustomerAccount({ isActive: Boolean(user?.isActive), scopes: roleScopes, status: user?.customerProfile?.status })
+      : Boolean(user?.isActive) && isInternal);
 
   return Response.json(
     { allowed },
