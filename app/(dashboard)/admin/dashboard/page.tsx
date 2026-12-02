@@ -11,6 +11,7 @@ import {
   getManagedAdminUsers,
 } from "@/lib/admin-management";
 import { canAccessAdminModule } from "@/lib/admin-module-policy";
+import { hasExplicitCouponReadPermission, isEligibleCouponManager } from "@/lib/coupon-assignment";
 import type {
   AdminPermission,
   AdminRoleSummary,
@@ -30,11 +31,14 @@ export default async function AdminDashboardPage({
     ? requestedView
     : "dashboard";
   const activePage = getAdminPage(activeView);
+  const isAuthorizedCouponManager = access.isProtectedSuperAdmin || (access.isSuperAdmin && await isEligibleCouponManager(access.userId));
+  const hasCouponReadAccess = access.isProtectedSuperAdmin || (!access.isSuperAdmin && access.permissions.has("coupons:read")) || (access.isSuperAdmin && (isAuthorizedCouponManager || await hasExplicitCouponReadPermission(access.userId)));
+  const permissionKeys = [...access.permissions].filter((permission) => permission !== "coupons:read" || hasCouponReadAccess);
   if (
-    !canAccessAdminModule(access.isSuperAdmin, access.permissions, activePage)
+    !canAccessAdminModule(access.isSuperAdmin, permissionKeys, activePage)
   )
     redirect("/admin/forbidden");
-  const permissionKeys = [...access.permissions];
+  const canManageCoupons = isAuthorizedCouponManager;
   const canInvite = Boolean(access?.isSuperAdmin);
   const canAssignRoles = Boolean(access?.isSuperAdmin);
   const canViewUsers = access.isSuperAdmin;
@@ -97,6 +101,7 @@ export default async function AdminDashboardPage({
       canDeleteRoles={canDeleteRoles}
       canAssignPermissions={canAssignPermissions}
       canViewUsers={canViewUsers}
+      canManageCoupons={canManageCoupons}
     />
   );
 }

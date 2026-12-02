@@ -7,6 +7,7 @@ const resourcePresentation: Record<string, { group: string; label: string }> = {
   roles: { group: "SYSTEM", label: "Roles & Permissions" },
   products: { group: "STORE MANAGEMENT", label: "Products" },
   orders: { group: "STORE MANAGEMENT", label: "Orders" },
+  coupons: { group: "STORE MANAGEMENT", label: "Coupons" },
 };
 
 export type PermissionGroup = {

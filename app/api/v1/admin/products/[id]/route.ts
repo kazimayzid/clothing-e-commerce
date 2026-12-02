@@ -214,6 +214,7 @@ export async function DELETE(request: Request, { params }: Context) {
         where: { OR: [{ productId: id }, ...(variantIds.length ? [{ variantId: { in: variantIds } }] : [])] },
         select: { id: true, publicId: true, productId: true, variantId: true },
       });
+      const couponTargetCount = await tx.couponProduct.count({ where: { productId: id } });
       const variantIdSet = new Set(variantIds);
       const hasMismatchedImageOwnership = imageRows.some(({ productId, variantId }) =>
         (productId !== null && productId !== id) || (variantId !== null && !variantIdSet.has(variantId)),
@@ -221,7 +222,7 @@ export async function DELETE(request: Request, { params }: Context) {
       if (hasMismatchedImageOwnership) throw new ProductDeletionBlockedError("PRODUCT_IMAGE_RELATION_MISMATCH");
 
       const deletedAt = new Date();
-      await executePermanentProductDelete({ status: before.status, archivedAt: before.archivedAt }, {
+      await executePermanentProductDelete({ status: before.status, archivedAt: before.archivedAt, couponTargetCount }, {
         writeAudit: () => appendAdminAuditLog(tx, {
           actor: authorization.context,
           action: "products.deleted_permanently",
@@ -266,7 +267,12 @@ export async function DELETE(request: Request, { params }: Context) {
     if (error instanceof ProductDeletionBlockedError && error.block === "PRODUCT_IMAGE_RELATION_MISMATCH") {
       return NextResponse.json({ error: "This product has inconsistent image or variant references. Correct those records before deleting it." }, { status: 409 });
     }
+    if (error instanceof ProductDeletionBlockedError && error.block === "COUPON_TARGETING_RULES") {
+      return NextResponse.json({ error: "This product is referenced by coupon targeting rules. Remove it from every coupon rule, including archived or expired coupons, before deleting the product." }, { status: 409 });
+    }
     if (isProductDeleteForeignKeyError(error)) {
+      const couponTargetCount = await prisma.couponProduct.count({ where: { productId: id } }).catch(() => 0);
+      if (couponTargetCount > 0) return NextResponse.json({ error: "This product is referenced by coupon targeting rules. Remove it from every coupon rule, including archived or expired coupons, before deleting the product." }, { status: 409 });
       return NextResponse.json({ error: "This product is referenced by protected business or historical records. Reassign or retain those records before deleting the product." }, { status: 409 });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") return NextResponse.json({ error: "Product not found." }, { status: 404 });

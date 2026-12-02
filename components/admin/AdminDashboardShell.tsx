@@ -15,6 +15,7 @@ import AdminAuditLogs from "@/components/admin/management/AdminAuditLogs";
 import AdminProductsManagement from "@/components/admin/management/AdminProductsManagement";
 import AdminProductCategoriesManagement from "@/components/admin/management/AdminProductCategoriesManagement";
 import AdminCustomersManagement from "@/components/admin/management/AdminCustomersManagement";
+import AdminCouponsManagement from "@/components/admin/management/AdminCouponsManagement";
 import type { AdminAccessRemovalSummary, AdminInvitationSummary, AdminPermission, AdminRoleSummary, ManagedAdminUser } from "@/components/admin/management/management-types";
 import { getAdminPage, isAdminPageKey, type AdminPageKey } from "@/components/admin/admin-navigation";
 import { getAdminInitials } from "@/components/admin/admin-utils";
@@ -40,6 +41,7 @@ type Props = {
   canDeleteRoles: boolean;
   canAssignPermissions: boolean;
   canViewUsers: boolean;
+  canManageCoupons: boolean;
 };
 
 export default function AdminDashboardShell({
@@ -63,6 +65,7 @@ export default function AdminDashboardShell({
   canDeleteRoles,
   canAssignPermissions,
   canViewUsers,
+  canManageCoupons,
 }: Props) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [pendingView, setPendingView] = useState<AdminPageKey | null>(null);
@@ -258,6 +261,8 @@ export default function AdminDashboardShell({
               canBlock={isSuperAdmin || permissionKeys.includes("customers:block")}
               canManageNotes={isSuperAdmin || permissionKeys.includes("customers:notes")}
             />
+          ) : activeView === "coupons" ? (
+            <AdminCouponsManagement canManage={canManageCoupons} currentUserId={currentUserId} isSuperAdmin={isSuperAdmin} isProtectedSuperAdmin={actorIsProtectedSuperAdmin} />
           ) : (
             <AdminModulePlaceholder pageKey={activeView} />
           )}

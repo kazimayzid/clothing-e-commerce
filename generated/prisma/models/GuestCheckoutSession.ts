@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model GuestCheckoutSession
@@ -191,6 +191,8 @@ export type GuestCheckoutSessionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"GuestCheckoutSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuestCheckoutSession"> | Date | string
   orders?: Prisma.OrderListRelationFilter
+  couponRedemptions?: Prisma.CouponRedemptionListRelationFilter
+  couponUsage?: Prisma.CouponCustomerUsageListRelationFilter
 }
 
 export type GuestCheckoutSessionOrderByWithRelationInput = {
@@ -201,6 +203,8 @@ export type GuestCheckoutSessionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   orders?: Prisma.OrderOrderByRelationAggregateInput
+  couponRedemptions?: Prisma.CouponRedemptionOrderByRelationAggregateInput
+  couponUsage?: Prisma.CouponCustomerUsageOrderByRelationAggregateInput
 }
 
 export type GuestCheckoutSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +218,8 @@ export type GuestCheckoutSessionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"GuestCheckoutSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuestCheckoutSession"> | Date | string
   orders?: Prisma.OrderListRelationFilter
+  couponRedemptions?: Prisma.CouponRedemptionListRelationFilter
+  couponUsage?: Prisma.CouponCustomerUsageListRelationFilter
 }, "id" | "tokenHash">
 
 export type GuestCheckoutSessionOrderByWithAggregationInput = {
@@ -248,6 +254,8 @@ export type GuestCheckoutSessionCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderCreateNestedManyWithoutGuestSessionInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutGuestSessionInput
 }
 
 export type GuestCheckoutSessionUncheckedCreateInput = {
@@ -258,6 +266,8 @@ export type GuestCheckoutSessionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutGuestSessionInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutGuestSessionInput
 }
 
 export type GuestCheckoutSessionUpdateInput = {
@@ -268,6 +278,8 @@ export type GuestCheckoutSessionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUpdateManyWithoutGuestSessionNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutGuestSessionNestedInput
 }
 
 export type GuestCheckoutSessionUncheckedUpdateInput = {
@@ -278,6 +290,8 @@ export type GuestCheckoutSessionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutGuestSessionNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutGuestSessionNestedInput
 }
 
 export type GuestCheckoutSessionCreateManyInput = {
@@ -355,6 +369,38 @@ export type GuestCheckoutSessionUpdateOneWithoutOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GuestCheckoutSessionUpdateToOneWithWhereWithoutOrdersInput, Prisma.GuestCheckoutSessionUpdateWithoutOrdersInput>, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutOrdersInput>
 }
 
+export type GuestCheckoutSessionCreateNestedOneWithoutCouponRedemptionsInput = {
+  create?: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponRedemptionsInput>
+  connectOrCreate?: Prisma.GuestCheckoutSessionCreateOrConnectWithoutCouponRedemptionsInput
+  connect?: Prisma.GuestCheckoutSessionWhereUniqueInput
+}
+
+export type GuestCheckoutSessionUpdateOneWithoutCouponRedemptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponRedemptionsInput>
+  connectOrCreate?: Prisma.GuestCheckoutSessionCreateOrConnectWithoutCouponRedemptionsInput
+  upsert?: Prisma.GuestCheckoutSessionUpsertWithoutCouponRedemptionsInput
+  disconnect?: Prisma.GuestCheckoutSessionWhereInput | boolean
+  delete?: Prisma.GuestCheckoutSessionWhereInput | boolean
+  connect?: Prisma.GuestCheckoutSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuestCheckoutSessionUpdateToOneWithWhereWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUpdateWithoutCouponRedemptionsInput>, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponRedemptionsInput>
+}
+
+export type GuestCheckoutSessionCreateNestedOneWithoutCouponUsageInput = {
+  create?: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponUsageInput>
+  connectOrCreate?: Prisma.GuestCheckoutSessionCreateOrConnectWithoutCouponUsageInput
+  connect?: Prisma.GuestCheckoutSessionWhereUniqueInput
+}
+
+export type GuestCheckoutSessionUpdateOneWithoutCouponUsageNestedInput = {
+  create?: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponUsageInput>
+  connectOrCreate?: Prisma.GuestCheckoutSessionCreateOrConnectWithoutCouponUsageInput
+  upsert?: Prisma.GuestCheckoutSessionUpsertWithoutCouponUsageInput
+  disconnect?: Prisma.GuestCheckoutSessionWhereInput | boolean
+  delete?: Prisma.GuestCheckoutSessionWhereInput | boolean
+  connect?: Prisma.GuestCheckoutSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuestCheckoutSessionUpdateToOneWithWhereWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUpdateWithoutCouponUsageInput>, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponUsageInput>
+}
+
 export type GuestCheckoutSessionCreateWithoutOrdersInput = {
   id?: string
   tokenHash?: string | null
@@ -362,6 +408,8 @@ export type GuestCheckoutSessionCreateWithoutOrdersInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutGuestSessionInput
 }
 
 export type GuestCheckoutSessionUncheckedCreateWithoutOrdersInput = {
@@ -371,6 +419,8 @@ export type GuestCheckoutSessionUncheckedCreateWithoutOrdersInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutGuestSessionInput
 }
 
 export type GuestCheckoutSessionCreateOrConnectWithoutOrdersInput = {
@@ -396,6 +446,8 @@ export type GuestCheckoutSessionUpdateWithoutOrdersInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutGuestSessionNestedInput
 }
 
 export type GuestCheckoutSessionUncheckedUpdateWithoutOrdersInput = {
@@ -405,6 +457,128 @@ export type GuestCheckoutSessionUncheckedUpdateWithoutOrdersInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutGuestSessionNestedInput
+}
+
+export type GuestCheckoutSessionCreateWithoutCouponRedemptionsInput = {
+  id?: string
+  tokenHash?: string | null
+  expiresAt: Date | string
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutGuestSessionInput
+}
+
+export type GuestCheckoutSessionUncheckedCreateWithoutCouponRedemptionsInput = {
+  id?: string
+  tokenHash?: string | null
+  expiresAt: Date | string
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutGuestSessionInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutGuestSessionInput
+}
+
+export type GuestCheckoutSessionCreateOrConnectWithoutCouponRedemptionsInput = {
+  where: Prisma.GuestCheckoutSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponRedemptionsInput>
+}
+
+export type GuestCheckoutSessionUpsertWithoutCouponRedemptionsInput = {
+  update: Prisma.XOR<Prisma.GuestCheckoutSessionUpdateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponRedemptionsInput>
+  create: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponRedemptionsInput>
+  where?: Prisma.GuestCheckoutSessionWhereInput
+}
+
+export type GuestCheckoutSessionUpdateToOneWithWhereWithoutCouponRedemptionsInput = {
+  where?: Prisma.GuestCheckoutSessionWhereInput
+  data: Prisma.XOR<Prisma.GuestCheckoutSessionUpdateWithoutCouponRedemptionsInput, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponRedemptionsInput>
+}
+
+export type GuestCheckoutSessionUpdateWithoutCouponRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutGuestSessionNestedInput
+}
+
+export type GuestCheckoutSessionUncheckedUpdateWithoutCouponRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutGuestSessionNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutGuestSessionNestedInput
+}
+
+export type GuestCheckoutSessionCreateWithoutCouponUsageInput = {
+  id?: string
+  tokenHash?: string | null
+  expiresAt: Date | string
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutGuestSessionInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutGuestSessionInput
+}
+
+export type GuestCheckoutSessionUncheckedCreateWithoutCouponUsageInput = {
+  id?: string
+  tokenHash?: string | null
+  expiresAt: Date | string
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutGuestSessionInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutGuestSessionInput
+}
+
+export type GuestCheckoutSessionCreateOrConnectWithoutCouponUsageInput = {
+  where: Prisma.GuestCheckoutSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponUsageInput>
+}
+
+export type GuestCheckoutSessionUpsertWithoutCouponUsageInput = {
+  update: Prisma.XOR<Prisma.GuestCheckoutSessionUpdateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponUsageInput>
+  create: Prisma.XOR<Prisma.GuestCheckoutSessionCreateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedCreateWithoutCouponUsageInput>
+  where?: Prisma.GuestCheckoutSessionWhereInput
+}
+
+export type GuestCheckoutSessionUpdateToOneWithWhereWithoutCouponUsageInput = {
+  where?: Prisma.GuestCheckoutSessionWhereInput
+  data: Prisma.XOR<Prisma.GuestCheckoutSessionUpdateWithoutCouponUsageInput, Prisma.GuestCheckoutSessionUncheckedUpdateWithoutCouponUsageInput>
+}
+
+export type GuestCheckoutSessionUpdateWithoutCouponUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutGuestSessionNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutGuestSessionNestedInput
+}
+
+export type GuestCheckoutSessionUncheckedUpdateWithoutCouponUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutGuestSessionNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutGuestSessionNestedInput
 }
 
 
@@ -414,10 +588,14 @@ export type GuestCheckoutSessionUncheckedUpdateWithoutOrdersInput = {
 
 export type GuestCheckoutSessionCountOutputType = {
   orders: number
+  couponRedemptions: number
+  couponUsage: number
 }
 
 export type GuestCheckoutSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | GuestCheckoutSessionCountOutputTypeCountOrdersArgs
+  couponRedemptions?: boolean | GuestCheckoutSessionCountOutputTypeCountCouponRedemptionsArgs
+  couponUsage?: boolean | GuestCheckoutSessionCountOutputTypeCountCouponUsageArgs
 }
 
 /**
@@ -437,6 +615,20 @@ export type GuestCheckoutSessionCountOutputTypeCountOrdersArgs<ExtArgs extends r
   where?: Prisma.OrderWhereInput
 }
 
+/**
+ * GuestCheckoutSessionCountOutputType without action
+ */
+export type GuestCheckoutSessionCountOutputTypeCountCouponRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponRedemptionWhereInput
+}
+
+/**
+ * GuestCheckoutSessionCountOutputType without action
+ */
+export type GuestCheckoutSessionCountOutputTypeCountCouponUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponCustomerUsageWhereInput
+}
+
 
 export type GuestCheckoutSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -446,6 +638,8 @@ export type GuestCheckoutSessionSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   updatedAt?: boolean
   orders?: boolean | Prisma.GuestCheckoutSession$ordersArgs<ExtArgs>
+  couponRedemptions?: boolean | Prisma.GuestCheckoutSession$couponRedemptionsArgs<ExtArgs>
+  couponUsage?: boolean | Prisma.GuestCheckoutSession$couponUsageArgs<ExtArgs>
   _count?: boolean | Prisma.GuestCheckoutSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guestCheckoutSession"]>
 
@@ -479,6 +673,8 @@ export type GuestCheckoutSessionSelectScalar = {
 export type GuestCheckoutSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tokenHash" | "expiresAt" | "revokedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["guestCheckoutSession"]>
 export type GuestCheckoutSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.GuestCheckoutSession$ordersArgs<ExtArgs>
+  couponRedemptions?: boolean | Prisma.GuestCheckoutSession$couponRedemptionsArgs<ExtArgs>
+  couponUsage?: boolean | Prisma.GuestCheckoutSession$couponUsageArgs<ExtArgs>
   _count?: boolean | Prisma.GuestCheckoutSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GuestCheckoutSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -488,6 +684,8 @@ export type $GuestCheckoutSessionPayload<ExtArgs extends runtime.Types.Extension
   name: "GuestCheckoutSession"
   objects: {
     orders: Prisma.$OrderPayload<ExtArgs>[]
+    couponRedemptions: Prisma.$CouponRedemptionPayload<ExtArgs>[]
+    couponUsage: Prisma.$CouponCustomerUsagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -891,6 +1089,8 @@ readonly fields: GuestCheckoutSessionFieldRefs;
 export interface Prisma__GuestCheckoutSessionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orders<T extends Prisma.GuestCheckoutSession$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuestCheckoutSession$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponRedemptions<T extends Prisma.GuestCheckoutSession$couponRedemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuestCheckoutSession$couponRedemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponUsage<T extends Prisma.GuestCheckoutSession$couponUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuestCheckoutSession$couponUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponCustomerUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1340,6 +1540,54 @@ export type GuestCheckoutSession$ordersArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
+}
+
+/**
+ * GuestCheckoutSession.couponRedemptions
+ */
+export type GuestCheckoutSession$couponRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponRedemption
+   */
+  select?: Prisma.CouponRedemptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponRedemption
+   */
+  omit?: Prisma.CouponRedemptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponRedemptionInclude<ExtArgs> | null
+  where?: Prisma.CouponRedemptionWhereInput
+  orderBy?: Prisma.CouponRedemptionOrderByWithRelationInput | Prisma.CouponRedemptionOrderByWithRelationInput[]
+  cursor?: Prisma.CouponRedemptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponRedemptionScalarFieldEnum | Prisma.CouponRedemptionScalarFieldEnum[]
+}
+
+/**
+ * GuestCheckoutSession.couponUsage
+ */
+export type GuestCheckoutSession$couponUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponCustomerUsage
+   */
+  select?: Prisma.CouponCustomerUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponCustomerUsage
+   */
+  omit?: Prisma.CouponCustomerUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponCustomerUsageInclude<ExtArgs> | null
+  where?: Prisma.CouponCustomerUsageWhereInput
+  orderBy?: Prisma.CouponCustomerUsageOrderByWithRelationInput | Prisma.CouponCustomerUsageOrderByWithRelationInput[]
+  cursor?: Prisma.CouponCustomerUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponCustomerUsageScalarFieldEnum | Prisma.CouponCustomerUsageScalarFieldEnum[]
 }
 
 /**

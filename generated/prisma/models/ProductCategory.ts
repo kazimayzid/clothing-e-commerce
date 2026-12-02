@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ProductCategory
@@ -251,6 +251,7 @@ export type ProductCategoryWhereInput = {
   parent?: Prisma.XOR<Prisma.ProductCategoryNullableScalarRelationFilter, Prisma.ProductCategoryWhereInput> | null
   children?: Prisma.ProductCategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  couponRules?: Prisma.CouponCategoryListRelationFilter
 }
 
 export type ProductCategoryOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type ProductCategoryOrderByWithRelationInput = {
   parent?: Prisma.ProductCategoryOrderByWithRelationInput
   children?: Prisma.ProductCategoryOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
+  couponRules?: Prisma.CouponCategoryOrderByRelationAggregateInput
 }
 
 export type ProductCategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -284,6 +286,7 @@ export type ProductCategoryWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.XOR<Prisma.ProductCategoryNullableScalarRelationFilter, Prisma.ProductCategoryWhereInput> | null
   children?: Prisma.ProductCategoryListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  couponRules?: Prisma.CouponCategoryListRelationFilter
 }, "id" | "slug">
 
 export type ProductCategoryOrderByWithAggregationInput = {
@@ -330,6 +333,7 @@ export type ProductCategoryCreateInput = {
   parent?: Prisma.ProductCategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.ProductCategoryCreateNestedManyWithoutParentInput
   products?: Prisma.ProductCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryUncheckedCreateInput = {
@@ -344,6 +348,7 @@ export type ProductCategoryUncheckedCreateInput = {
   updatedAt?: Date | string
   children?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutParentInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryUpdateInput = {
@@ -358,6 +363,7 @@ export type ProductCategoryUpdateInput = {
   parent?: Prisma.ProductCategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ProductCategoryUpdateManyWithoutParentNestedInput
   products?: Prisma.ProductUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUncheckedUpdateInput = {
@@ -372,6 +378,7 @@ export type ProductCategoryUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ProductCategoryUncheckedUpdateManyWithoutParentNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryCreateManyInput = {
@@ -545,6 +552,20 @@ export type ProductCategoryUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductCategoryUpdateToOneWithWhereWithoutProductsInput, Prisma.ProductCategoryUpdateWithoutProductsInput>, Prisma.ProductCategoryUncheckedUpdateWithoutProductsInput>
 }
 
+export type ProductCategoryCreateNestedOneWithoutCouponRulesInput = {
+  create?: Prisma.XOR<Prisma.ProductCategoryCreateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedCreateWithoutCouponRulesInput>
+  connectOrCreate?: Prisma.ProductCategoryCreateOrConnectWithoutCouponRulesInput
+  connect?: Prisma.ProductCategoryWhereUniqueInput
+}
+
+export type ProductCategoryUpdateOneRequiredWithoutCouponRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCategoryCreateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedCreateWithoutCouponRulesInput>
+  connectOrCreate?: Prisma.ProductCategoryCreateOrConnectWithoutCouponRulesInput
+  upsert?: Prisma.ProductCategoryUpsertWithoutCouponRulesInput
+  connect?: Prisma.ProductCategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductCategoryUpdateToOneWithWhereWithoutCouponRulesInput, Prisma.ProductCategoryUpdateWithoutCouponRulesInput>, Prisma.ProductCategoryUncheckedUpdateWithoutCouponRulesInput>
+}
+
 export type ProductCategoryCreateWithoutChildrenInput = {
   id?: string
   name: string
@@ -556,6 +577,7 @@ export type ProductCategoryCreateWithoutChildrenInput = {
   updatedAt?: Date | string
   parent?: Prisma.ProductCategoryCreateNestedOneWithoutChildrenInput
   products?: Prisma.ProductCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryUncheckedCreateWithoutChildrenInput = {
@@ -569,6 +591,7 @@ export type ProductCategoryUncheckedCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryCreateOrConnectWithoutChildrenInput = {
@@ -587,6 +610,7 @@ export type ProductCategoryCreateWithoutParentInput = {
   updatedAt?: Date | string
   children?: Prisma.ProductCategoryCreateNestedManyWithoutParentInput
   products?: Prisma.ProductCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryUncheckedCreateWithoutParentInput = {
@@ -600,6 +624,7 @@ export type ProductCategoryUncheckedCreateWithoutParentInput = {
   updatedAt?: Date | string
   children?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutParentInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutCategoryInput
+  couponRules?: Prisma.CouponCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryCreateOrConnectWithoutParentInput = {
@@ -634,6 +659,7 @@ export type ProductCategoryUpdateWithoutChildrenInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.ProductCategoryUpdateOneWithoutChildrenNestedInput
   products?: Prisma.ProductUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUncheckedUpdateWithoutChildrenInput = {
@@ -647,6 +673,7 @@ export type ProductCategoryUncheckedUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUpsertWithWhereUniqueWithoutParentInput = {
@@ -691,6 +718,7 @@ export type ProductCategoryCreateWithoutProductsInput = {
   updatedAt?: Date | string
   parent?: Prisma.ProductCategoryCreateNestedOneWithoutChildrenInput
   children?: Prisma.ProductCategoryCreateNestedManyWithoutParentInput
+  couponRules?: Prisma.CouponCategoryCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryUncheckedCreateWithoutProductsInput = {
@@ -704,6 +732,7 @@ export type ProductCategoryUncheckedCreateWithoutProductsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutParentInput
+  couponRules?: Prisma.CouponCategoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type ProductCategoryCreateOrConnectWithoutProductsInput = {
@@ -733,6 +762,7 @@ export type ProductCategoryUpdateWithoutProductsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.ProductCategoryUpdateOneWithoutChildrenNestedInput
   children?: Prisma.ProductCategoryUpdateManyWithoutParentNestedInput
+  couponRules?: Prisma.CouponCategoryUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUncheckedUpdateWithoutProductsInput = {
@@ -746,6 +776,79 @@ export type ProductCategoryUncheckedUpdateWithoutProductsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ProductCategoryUncheckedUpdateManyWithoutParentNestedInput
+  couponRules?: Prisma.CouponCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type ProductCategoryCreateWithoutCouponRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  archivedAt?: Date | string | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.ProductCategoryCreateNestedOneWithoutChildrenInput
+  children?: Prisma.ProductCategoryCreateNestedManyWithoutParentInput
+  products?: Prisma.ProductCreateNestedManyWithoutCategoryInput
+}
+
+export type ProductCategoryUncheckedCreateWithoutCouponRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  parentId?: string | null
+  archivedAt?: Date | string | null
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutParentInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type ProductCategoryCreateOrConnectWithoutCouponRulesInput = {
+  where: Prisma.ProductCategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCategoryCreateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedCreateWithoutCouponRulesInput>
+}
+
+export type ProductCategoryUpsertWithoutCouponRulesInput = {
+  update: Prisma.XOR<Prisma.ProductCategoryUpdateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedUpdateWithoutCouponRulesInput>
+  create: Prisma.XOR<Prisma.ProductCategoryCreateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedCreateWithoutCouponRulesInput>
+  where?: Prisma.ProductCategoryWhereInput
+}
+
+export type ProductCategoryUpdateToOneWithWhereWithoutCouponRulesInput = {
+  where?: Prisma.ProductCategoryWhereInput
+  data: Prisma.XOR<Prisma.ProductCategoryUpdateWithoutCouponRulesInput, Prisma.ProductCategoryUncheckedUpdateWithoutCouponRulesInput>
+}
+
+export type ProductCategoryUpdateWithoutCouponRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.ProductCategoryUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.ProductCategoryUpdateManyWithoutParentNestedInput
+  products?: Prisma.ProductUpdateManyWithoutCategoryNestedInput
+}
+
+export type ProductCategoryUncheckedUpdateWithoutCouponRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ProductCategoryUncheckedUpdateManyWithoutParentNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryCreateManyParentInput = {
@@ -770,6 +873,7 @@ export type ProductCategoryUpdateWithoutParentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ProductCategoryUpdateManyWithoutParentNestedInput
   products?: Prisma.ProductUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUncheckedUpdateWithoutParentInput = {
@@ -783,6 +887,7 @@ export type ProductCategoryUncheckedUpdateWithoutParentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ProductCategoryUncheckedUpdateManyWithoutParentNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutCategoryNestedInput
+  couponRules?: Prisma.CouponCategoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type ProductCategoryUncheckedUpdateManyWithoutParentInput = {
@@ -804,11 +909,13 @@ export type ProductCategoryUncheckedUpdateManyWithoutParentInput = {
 export type ProductCategoryCountOutputType = {
   children: number
   products: number
+  couponRules: number
 }
 
 export type ProductCategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | ProductCategoryCountOutputTypeCountChildrenArgs
   products?: boolean | ProductCategoryCountOutputTypeCountProductsArgs
+  couponRules?: boolean | ProductCategoryCountOutputTypeCountCouponRulesArgs
 }
 
 /**
@@ -835,6 +942,13 @@ export type ProductCategoryCountOutputTypeCountProductsArgs<ExtArgs extends runt
   where?: Prisma.ProductWhereInput
 }
 
+/**
+ * ProductCategoryCountOutputType without action
+ */
+export type ProductCategoryCountOutputTypeCountCouponRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponCategoryWhereInput
+}
+
 
 export type ProductCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -849,6 +963,7 @@ export type ProductCategorySelect<ExtArgs extends runtime.Types.Extensions.Inter
   parent?: boolean | Prisma.ProductCategory$parentArgs<ExtArgs>
   children?: boolean | Prisma.ProductCategory$childrenArgs<ExtArgs>
   products?: boolean | Prisma.ProductCategory$productsArgs<ExtArgs>
+  couponRules?: boolean | Prisma.ProductCategory$couponRulesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productCategory"]>
 
@@ -895,6 +1010,7 @@ export type ProductCategoryInclude<ExtArgs extends runtime.Types.Extensions.Inte
   parent?: boolean | Prisma.ProductCategory$parentArgs<ExtArgs>
   children?: boolean | Prisma.ProductCategory$childrenArgs<ExtArgs>
   products?: boolean | Prisma.ProductCategory$productsArgs<ExtArgs>
+  couponRules?: boolean | Prisma.ProductCategory$couponRulesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductCategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -910,6 +1026,7 @@ export type $ProductCategoryPayload<ExtArgs extends runtime.Types.Extensions.Int
     parent: Prisma.$ProductCategoryPayload<ExtArgs> | null
     children: Prisma.$ProductCategoryPayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
+    couponRules: Prisma.$CouponCategoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1318,6 +1435,7 @@ export interface Prisma__ProductCategoryClient<T, Null = never, ExtArgs extends 
   parent<T extends Prisma.ProductCategory$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductCategory$parentArgs<ExtArgs>>): Prisma.Prisma__ProductCategoryClient<runtime.Types.Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.ProductCategory$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductCategory$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.ProductCategory$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponRules<T extends Prisma.ProductCategory$couponRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductCategory$couponRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1821,6 +1939,30 @@ export type ProductCategory$productsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * ProductCategory.couponRules
+ */
+export type ProductCategory$couponRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponCategory
+   */
+  select?: Prisma.CouponCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponCategory
+   */
+  omit?: Prisma.CouponCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponCategoryInclude<ExtArgs> | null
+  where?: Prisma.CouponCategoryWhereInput
+  orderBy?: Prisma.CouponCategoryOrderByWithRelationInput | Prisma.CouponCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.CouponCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponCategoryScalarFieldEnum | Prisma.CouponCategoryScalarFieldEnum[]
 }
 
 /**

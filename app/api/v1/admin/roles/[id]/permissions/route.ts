@@ -20,11 +20,14 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   const permissions = await prisma.permission.findMany({ where: { id: { in: parsed.data.permissionIds } }, select: { id: true, name: true, resource: true, action: true } });
   const catalogPermissions = permissions.filter(({ resource, action }) => ADMIN_PERMISSION_KEY_SET.has(`${resource}:${action}`));
   if (catalogPermissions.length !== parsed.data.permissionIds.length) return NextResponse.json({ error: "One or more permissions are not in the catalog." }, { status: 400 });
-  await prisma.$transaction(async (tx) => {
+  const saved = await prisma.$transaction(async (tx) => {
     const before = await tx.role.findUniqueOrThrow({
       where: { id },
       select: { id: true, name: true, permissions: { select: { permission: { select: { id: true, resource: true, action: true, name: true } } } } },
     });
+    const previouslyHadCouponManage = before.permissions.some(({ permission }) => permission.resource === "coupons" && permission.action === "manage");
+    const willHaveCouponManage = catalogPermissions.some(({ resource, action }) => resource === "coupons" && action === "manage");
+    if (previouslyHadCouponManage !== willHaveCouponManage && !access.context.isProtectedSuperAdmin) return false;
     await tx.rolePermission.deleteMany({ where: { roleId: id } });
     if (catalogPermissions.length) await tx.rolePermission.createMany({ data: catalogPermissions.map(({ id: permissionId }) => ({ roleId: id, permissionId })) });
     const previousIds = new Set(before.permissions.map(({ permission }) => permission.id));
@@ -51,6 +54,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
       targetName: permission.name, roleId: id, roleName: before.name, permissionId: permission.id,
       permissionKey: `${permission.resource}:${permission.action}`, beforeState: { assigned: true }, afterState: { assigned: false },
     });
+    return true;
   });
+  if (!saved) return NextResponse.json({ error: "Only the Protected Super Admin can grant or revoke coupon-management permission." }, { status: 403 });
   return NextResponse.json({ saved: true });
 }

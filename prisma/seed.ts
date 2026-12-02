@@ -106,20 +106,23 @@ async function main() {
       select: { id: true },
     });
 
-    // Admin-কে সব seeded permission দাও।
-    await prisma.rolePermission.upsert({
-      where: {
-        roleId_permissionId: {
+    // Coupon management is deliberately granted by the Protected Super Admin
+    // through RBAC, rather than inherited by every user of the generic Admin role.
+    if (!(permissionData.resource === "coupons" && permissionData.action === "manage")) {
+      await prisma.rolePermission.upsert({
+        where: {
+          roleId_permissionId: {
+            roleId: adminRole.id,
+            permissionId: permission.id,
+          },
+        },
+        update: {},
+        create: {
           roleId: adminRole.id,
           permissionId: permission.id,
         },
-      },
-      update: {},
-      create: {
-        roleId: adminRole.id,
-        permissionId: permission.id,
-      },
-    });
+      });
+    }
 
     if (
       permissionData.resource === "dashboard" &&

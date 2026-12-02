@@ -99,6 +99,23 @@ export const OrderPaymentStatus = {
 export type OrderPaymentStatus = (typeof OrderPaymentStatus)[keyof typeof OrderPaymentStatus]
 
 
+export const CouponDiscountType = {
+  PERCENTAGE: 'PERCENTAGE',
+  FIXED_AMOUNT: 'FIXED_AMOUNT',
+  FREE_SHIPPING: 'FREE_SHIPPING'
+} as const
+
+export type CouponDiscountType = (typeof CouponDiscountType)[keyof typeof CouponDiscountType]
+
+
+export const CouponRuleType = {
+  INCLUDE: 'INCLUDE',
+  EXCLUDE: 'EXCLUDE'
+} as const
+
+export type CouponRuleType = (typeof CouponRuleType)[keyof typeof CouponRuleType]
+
+
 export const StockReservationStatus = {
   NOT_RESERVED: 'NOT_RESERVED',
   RESERVED: 'RESERVED',

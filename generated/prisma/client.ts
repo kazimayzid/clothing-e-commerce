@@ -16,12 +16,12 @@ import { fileURLToPath } from 'node:url'
 globalThis['__dirname'] = path.dirname(fileURLToPath(import.meta.url))
 
 import * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums.ts"
-import * as $Class from "./internal/class.ts"
-import * as Prisma from "./internal/prismaNamespace.ts"
+import * as $Enums from "./enums"
+import * as $Class from "./internal/class"
+import * as Prisma from "./internal/prismaNamespace"
 
-export * as $Enums from './enums.ts'
-export * from "./enums.ts"
+export * as $Enums from './enums'
+export * from "./enums"
 /**
  * ## Prisma Client
  *
@@ -191,3 +191,33 @@ export type ProductImageAsset = Prisma.ProductImageAssetModel
  *
  */
 export type ProductVariant = Prisma.ProductVariantModel
+/**
+ * Model Coupon
+ *
+ */
+export type Coupon = Prisma.CouponModel
+/**
+ * Model CouponProduct
+ *
+ */
+export type CouponProduct = Prisma.CouponProductModel
+/**
+ * Model CouponCategory
+ *
+ */
+export type CouponCategory = Prisma.CouponCategoryModel
+/**
+ * Model CouponRedemption
+ *
+ */
+export type CouponRedemption = Prisma.CouponRedemptionModel
+/**
+ * Model CouponCustomerUsage
+ * A database CHECK constraint requires exactly one of customerId and guestSessionId to be non-null.
+ */
+export type CouponCustomerUsage = Prisma.CouponCustomerUsageModel
+/**
+ * Model CouponAssignment
+ *
+ */
+export type CouponAssignment = Prisma.CouponAssignmentModel

@@ -7,6 +7,14 @@ test("permanent deletion is eligible only for an archived category without produ
   assert.equal(getCategoryDeleteBlock({ archivedAt: null, productCount: 0, childCount: 0 }), "CATEGORY_ACTIVE");
   assert.equal(getCategoryDeleteBlock({ archivedAt: new Date("2026-01-01"), productCount: 1, childCount: 0 }), "PRODUCTS_ASSIGNED");
   assert.equal(getCategoryDeleteBlock({ archivedAt: new Date("2026-01-01"), productCount: 0, childCount: 1 }), "CHILD_CATEGORIES");
+  assert.equal(getCategoryDeleteBlock({ archivedAt: new Date("2026-01-01"), productCount: 0, childCount: 0, couponTargetCount: 1 }), "COUPON_TARGETING_RULES");
+  assert.equal(getCategoryDeleteBlock({ archivedAt: new Date("2026-01-01"), productCount: 0, childCount: 0, couponTargetCount: 0 }), null);
+});
+
+test("coupon target references block permanent category deletion until targeting is removed", () => {
+  const archived = { archivedAt: new Date("2026-01-01"), productCount: 0, childCount: 0 };
+  assert.equal(getCategoryDeleteBlock({ ...archived, couponTargetCount: 3 }), "COUPON_TARGETING_RULES");
+  assert.equal(getCategoryDeleteBlock({ ...archived, couponTargetCount: 0 }), null);
 });
 
 test("safe permanent deletion writes the audit before deleting and never touches product or order records", async () => {

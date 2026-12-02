@@ -9,6 +9,11 @@ export function canAccessAdminModule(
   permissionKeys: ReadonlySet<string> | readonly string[],
   module: AdminModulePolicy,
 ) {
+  if (module.requiredPermission === "coupons:read") {
+    return Array.isArray(permissionKeys)
+      ? permissionKeys.includes(module.requiredPermission)
+      : (permissionKeys as ReadonlySet<string>).has(module.requiredPermission);
+  }
   if (module.superAdminOnly) return isSuperAdmin;
   if (isSuperAdmin) return true;
   if (!module.requiredPermission) return false;

@@ -15,6 +15,7 @@ import {
   UserRoundCog,
   UsersRound,
   ShoppingBag,
+  TicketPercent,
 } from "lucide-react";
 
 export const adminNavigation = [
@@ -30,6 +31,7 @@ export const adminNavigation = [
     label: "STORE MANAGEMENT",
     items: [
       { id: "orders", label: "Orders", icon: ShoppingBag, description: "Review and organize customer orders.", requiredPermission: "orders:read" },
+      { id: "coupons", label: "Coupons", icon: TicketPercent, description: "Manage discount offers and coupon redemptions.", requiredPermission: "coupons:read" },
       { id: "products", label: "Products", icon: Package, description: "Manage the products in your storefront.", requiredPermission: "products:read" },
       { id: "categories", label: "Categories", icon: Package, description: "Manage the storefront category hierarchy.", requiredPermission: "products:read" },
       { id: "inventory", label: "Inventory", icon: Boxes, description: "Keep track of stock levels and availability.", requiredPermission: "inventory:read" },

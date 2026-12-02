@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.ts'
-export type * from './prismaNamespace.ts'
+export type * from '../models'
+export type * from './prismaNamespace'
 
 export const Decimal = runtime.Decimal
 
@@ -80,7 +80,13 @@ export const ModelName = {
   Product: 'Product',
   ProductImage: 'ProductImage',
   ProductImageAsset: 'ProductImageAsset',
-  ProductVariant: 'ProductVariant'
+  ProductVariant: 'ProductVariant',
+  Coupon: 'Coupon',
+  CouponProduct: 'CouponProduct',
+  CouponCategory: 'CouponCategory',
+  CouponRedemption: 'CouponRedemption',
+  CouponCustomerUsage: 'CouponCustomerUsage',
+  CouponAssignment: 'CouponAssignment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,6 +440,11 @@ export const OrderScalarFieldEnum = {
   itemsSubtotal: 'itemsSubtotal',
   itemDiscountTotal: 'itemDiscountTotal',
   orderDiscountAmount: 'orderDiscountAmount',
+  couponId: 'couponId',
+  couponCode: 'couponCode',
+  couponDiscountType: 'couponDiscountType',
+  couponEligibleSubtotal: 'couponEligibleSubtotal',
+  couponDiscountAmount: 'couponDiscountAmount',
   shippingAmount: 'shippingAmount',
   taxAmount: 'taxAmount',
   total: 'total',
@@ -583,6 +594,90 @@ export const ProductVariantScalarFieldEnum = {
 } as const
 
 export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+
+
+export const CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  currency: 'currency',
+  minimumSubtotal: 'minimumSubtotal',
+  maximumDiscountAmount: 'maximumDiscountAmount',
+  startsAt: 'startsAt',
+  expiresAt: 'expiresAt',
+  usageLimit: 'usageLimit',
+  usageCount: 'usageCount',
+  perCustomerUsageLimit: 'perCustomerUsageLimit',
+  firstOrderOnly: 'firstOrderOnly',
+  allowGuestCustomers: 'allowGuestCustomers',
+  isActive: 'isActive',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CouponScalarFieldEnum = (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]
+
+
+export const CouponProductScalarFieldEnum = {
+  couponId: 'couponId',
+  productId: 'productId',
+  ruleType: 'ruleType'
+} as const
+
+export type CouponProductScalarFieldEnum = (typeof CouponProductScalarFieldEnum)[keyof typeof CouponProductScalarFieldEnum]
+
+
+export const CouponCategoryScalarFieldEnum = {
+  couponId: 'couponId',
+  categoryId: 'categoryId',
+  ruleType: 'ruleType'
+} as const
+
+export type CouponCategoryScalarFieldEnum = (typeof CouponCategoryScalarFieldEnum)[keyof typeof CouponCategoryScalarFieldEnum]
+
+
+export const CouponRedemptionScalarFieldEnum = {
+  id: 'id',
+  couponId: 'couponId',
+  orderId: 'orderId',
+  customerId: 'customerId',
+  guestSessionId: 'guestSessionId',
+  couponCode: 'couponCode',
+  discountType: 'discountType',
+  discountAmount: 'discountAmount',
+  eligibleSubtotal: 'eligibleSubtotal',
+  currency: 'currency',
+  redeemedAt: 'redeemedAt'
+} as const
+
+export type CouponRedemptionScalarFieldEnum = (typeof CouponRedemptionScalarFieldEnum)[keyof typeof CouponRedemptionScalarFieldEnum]
+
+
+export const CouponCustomerUsageScalarFieldEnum = {
+  id: 'id',
+  couponId: 'couponId',
+  customerId: 'customerId',
+  guestSessionId: 'guestSessionId',
+  redemptionCount: 'redemptionCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CouponCustomerUsageScalarFieldEnum = (typeof CouponCustomerUsageScalarFieldEnum)[keyof typeof CouponCustomerUsageScalarFieldEnum]
+
+
+export const CouponAssignmentScalarFieldEnum = {
+  couponId: 'couponId',
+  userId: 'userId',
+  assignedById: 'assignedById',
+  assignedAt: 'assignedAt'
+} as const
+
+export type CouponAssignmentScalarFieldEnum = (typeof CouponAssignmentScalarFieldEnum)[keyof typeof CouponAssignmentScalarFieldEnum]
 
 
 export const SortOrder = {

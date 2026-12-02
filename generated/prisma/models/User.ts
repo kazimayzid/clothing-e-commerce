@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model User
@@ -233,6 +233,10 @@ export type UserWhereInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   productImageAssets?: Prisma.ProductImageAssetListRelationFilter
+  couponRedemptions?: Prisma.CouponRedemptionListRelationFilter
+  couponUsage?: Prisma.CouponCustomerUsageListRelationFilter
+  couponAssignments?: Prisma.CouponAssignmentListRelationFilter
+  couponAssignmentsCreated?: Prisma.CouponAssignmentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -264,6 +268,10 @@ export type UserOrderByWithRelationInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   productImageAssets?: Prisma.ProductImageAssetOrderByRelationAggregateInput
+  couponRedemptions?: Prisma.CouponRedemptionOrderByRelationAggregateInput
+  couponUsage?: Prisma.CouponCustomerUsageOrderByRelationAggregateInput
+  couponAssignments?: Prisma.CouponAssignmentOrderByRelationAggregateInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -298,6 +306,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   cartMergeReceipts?: Prisma.CartMergeReceiptListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   productImageAssets?: Prisma.ProductImageAssetListRelationFilter
+  couponRedemptions?: Prisma.CouponRedemptionListRelationFilter
+  couponUsage?: Prisma.CouponCustomerUsageListRelationFilter
+  couponAssignments?: Prisma.CouponAssignmentListRelationFilter
+  couponAssignmentsCreated?: Prisma.CouponAssignmentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -359,6 +371,10 @@ export type UserCreateInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -390,6 +406,10 @@ export type UserUncheckedCreateInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUpdateInput = {
@@ -421,6 +441,10 @@ export type UserUpdateInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -452,6 +476,10 @@ export type UserUncheckedUpdateInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -826,6 +854,68 @@ export type UserUpdateOneRequiredWithoutProductImageAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductImageAssetsInput, Prisma.UserUpdateWithoutProductImageAssetsInput>, Prisma.UserUncheckedUpdateWithoutProductImageAssetsInput>
 }
 
+export type UserCreateNestedOneWithoutCouponRedemptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponRedemptionsInput, Prisma.UserUncheckedCreateWithoutCouponRedemptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponRedemptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCouponRedemptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponRedemptionsInput, Prisma.UserUncheckedCreateWithoutCouponRedemptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponRedemptionsInput
+  upsert?: Prisma.UserUpsertWithoutCouponRedemptionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCouponRedemptionsInput, Prisma.UserUpdateWithoutCouponRedemptionsInput>, Prisma.UserUncheckedUpdateWithoutCouponRedemptionsInput>
+}
+
+export type UserCreateNestedOneWithoutCouponUsageInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponUsageInput, Prisma.UserUncheckedCreateWithoutCouponUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponUsageInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCouponUsageNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponUsageInput, Prisma.UserUncheckedCreateWithoutCouponUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponUsageInput
+  upsert?: Prisma.UserUpsertWithoutCouponUsageInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCouponUsageInput, Prisma.UserUpdateWithoutCouponUsageInput>, Prisma.UserUncheckedUpdateWithoutCouponUsageInput>
+}
+
+export type UserCreateNestedOneWithoutCouponAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCouponAssignmentsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponAssignmentsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCouponAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponAssignmentsInput
+  upsert?: Prisma.UserUpsertWithoutCouponAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCouponAssignmentsInput, Prisma.UserUpdateWithoutCouponAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsInput>
+}
+
+export type UserUpdateOneWithoutCouponAssignmentsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponAssignmentsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutCouponAssignmentsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCouponAssignmentsCreatedInput, Prisma.UserUpdateWithoutCouponAssignmentsCreatedInput>, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id: string
   name: string
@@ -854,6 +944,10 @@ export type UserCreateWithoutSessionsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -884,6 +978,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -930,6 +1028,10 @@ export type UserUpdateWithoutSessionsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -960,6 +1062,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -990,6 +1096,10 @@ export type UserCreateWithoutAccountsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1020,6 +1130,10 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1066,6 +1180,10 @@ export type UserUpdateWithoutAccountsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1096,6 +1214,10 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCustomerProfileInput = {
@@ -1126,6 +1248,10 @@ export type UserCreateWithoutCustomerProfileInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCustomerProfileInput = {
@@ -1156,6 +1282,10 @@ export type UserUncheckedCreateWithoutCustomerProfileInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCustomerProfileInput = {
@@ -1191,6 +1321,10 @@ export type UserCreateWithoutBlockedCustomerProfilesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutBlockedCustomerProfilesInput = {
@@ -1221,6 +1355,10 @@ export type UserUncheckedCreateWithoutBlockedCustomerProfilesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutBlockedCustomerProfilesInput = {
@@ -1267,6 +1405,10 @@ export type UserUpdateWithoutCustomerProfileInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerProfileInput = {
@@ -1297,6 +1439,10 @@ export type UserUncheckedUpdateWithoutCustomerProfileInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUpsertWithoutBlockedCustomerProfilesInput = {
@@ -1338,6 +1484,10 @@ export type UserUpdateWithoutBlockedCustomerProfilesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlockedCustomerProfilesInput = {
@@ -1368,6 +1518,10 @@ export type UserUncheckedUpdateWithoutBlockedCustomerProfilesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCustomerAddressesInput = {
@@ -1398,6 +1552,10 @@ export type UserCreateWithoutCustomerAddressesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCustomerAddressesInput = {
@@ -1428,6 +1586,10 @@ export type UserUncheckedCreateWithoutCustomerAddressesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCustomerAddressesInput = {
@@ -1474,6 +1636,10 @@ export type UserUpdateWithoutCustomerAddressesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerAddressesInput = {
@@ -1504,6 +1670,10 @@ export type UserUncheckedUpdateWithoutCustomerAddressesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCustomerNotesInput = {
@@ -1534,6 +1704,10 @@ export type UserCreateWithoutCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCustomerNotesInput = {
@@ -1564,6 +1738,10 @@ export type UserUncheckedCreateWithoutCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCustomerNotesInput = {
@@ -1599,6 +1777,10 @@ export type UserCreateWithoutCreatedCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomerNotesInput = {
@@ -1629,6 +1811,10 @@ export type UserUncheckedCreateWithoutCreatedCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomerNotesInput = {
@@ -1675,6 +1861,10 @@ export type UserUpdateWithoutCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerNotesInput = {
@@ -1705,6 +1895,10 @@ export type UserUncheckedUpdateWithoutCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedCustomerNotesInput = {
@@ -1746,6 +1940,10 @@ export type UserUpdateWithoutCreatedCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomerNotesInput = {
@@ -1776,6 +1974,10 @@ export type UserUncheckedUpdateWithoutCreatedCustomerNotesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutSentAdminInvitationsInput = {
@@ -1806,6 +2008,10 @@ export type UserCreateWithoutSentAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutSentAdminInvitationsInput = {
@@ -1836,6 +2042,10 @@ export type UserUncheckedCreateWithoutSentAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutSentAdminInvitationsInput = {
@@ -1871,6 +2081,10 @@ export type UserCreateWithoutAcceptedAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutAcceptedAdminInvitationsInput = {
@@ -1901,6 +2115,10 @@ export type UserUncheckedCreateWithoutAcceptedAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutAcceptedAdminInvitationsInput = {
@@ -1947,6 +2165,10 @@ export type UserUpdateWithoutSentAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentAdminInvitationsInput = {
@@ -1977,6 +2199,10 @@ export type UserUncheckedUpdateWithoutSentAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUpsertWithoutAcceptedAdminInvitationsInput = {
@@ -2018,6 +2244,10 @@ export type UserUpdateWithoutAcceptedAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcceptedAdminInvitationsInput = {
@@ -2048,6 +2278,10 @@ export type UserUncheckedUpdateWithoutAcceptedAdminInvitationsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutAdminAccessRemovalsInput = {
@@ -2078,6 +2312,10 @@ export type UserCreateWithoutAdminAccessRemovalsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutAdminAccessRemovalsInput = {
@@ -2108,6 +2346,10 @@ export type UserUncheckedCreateWithoutAdminAccessRemovalsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutAdminAccessRemovalsInput = {
@@ -2143,6 +2385,10 @@ export type UserCreateWithoutRemovedAdminAccessesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutRemovedAdminAccessesInput = {
@@ -2173,6 +2419,10 @@ export type UserUncheckedCreateWithoutRemovedAdminAccessesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutRemovedAdminAccessesInput = {
@@ -2219,6 +2469,10 @@ export type UserUpdateWithoutAdminAccessRemovalsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminAccessRemovalsInput = {
@@ -2249,6 +2503,10 @@ export type UserUncheckedUpdateWithoutAdminAccessRemovalsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUpsertWithoutRemovedAdminAccessesInput = {
@@ -2290,6 +2548,10 @@ export type UserUpdateWithoutRemovedAdminAccessesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemovedAdminAccessesInput = {
@@ -2320,6 +2582,10 @@ export type UserUncheckedUpdateWithoutRemovedAdminAccessesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutRolesInput = {
@@ -2350,6 +2616,10 @@ export type UserCreateWithoutRolesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -2380,6 +2650,10 @@ export type UserUncheckedCreateWithoutRolesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -2426,6 +2700,10 @@ export type UserUpdateWithoutRolesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -2456,6 +2734,10 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCartInput = {
@@ -2486,6 +2768,10 @@ export type UserCreateWithoutCartInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCartInput = {
@@ -2516,6 +2802,10 @@ export type UserUncheckedCreateWithoutCartInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCartInput = {
@@ -2562,6 +2852,10 @@ export type UserUpdateWithoutCartInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCartInput = {
@@ -2592,6 +2886,10 @@ export type UserUncheckedUpdateWithoutCartInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCartMergeReceiptsInput = {
@@ -2622,6 +2920,10 @@ export type UserCreateWithoutCartMergeReceiptsInput = {
   wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCartMergeReceiptsInput = {
@@ -2652,6 +2954,10 @@ export type UserUncheckedCreateWithoutCartMergeReceiptsInput = {
   wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCartMergeReceiptsInput = {
@@ -2698,6 +3004,10 @@ export type UserUpdateWithoutCartMergeReceiptsInput = {
   wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCartMergeReceiptsInput = {
@@ -2728,6 +3038,10 @@ export type UserUncheckedUpdateWithoutCartMergeReceiptsInput = {
   wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutWishlistInput = {
@@ -2758,6 +3072,10 @@ export type UserCreateWithoutWishlistInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutWishlistInput = {
@@ -2788,6 +3106,10 @@ export type UserUncheckedCreateWithoutWishlistInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutWishlistInput = {
@@ -2834,6 +3156,10 @@ export type UserUpdateWithoutWishlistInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWishlistInput = {
@@ -2864,6 +3190,10 @@ export type UserUncheckedUpdateWithoutWishlistInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -2894,6 +3224,10 @@ export type UserCreateWithoutOrdersInput = {
   wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -2924,6 +3258,10 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -2970,6 +3308,10 @@ export type UserUpdateWithoutOrdersInput = {
   wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -3000,6 +3342,10 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutCreatedProductsInput = {
@@ -3030,6 +3376,10 @@ export type UserCreateWithoutCreatedProductsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProductsInput = {
@@ -3060,6 +3410,10 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProductsInput = {
@@ -3106,6 +3460,10 @@ export type UserUpdateWithoutCreatedProductsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProductsInput = {
@@ -3136,6 +3494,10 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutStagedProductImagesInput = {
@@ -3166,6 +3528,10 @@ export type UserCreateWithoutStagedProductImagesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutStagedProductImagesInput = {
@@ -3196,6 +3562,10 @@ export type UserUncheckedCreateWithoutStagedProductImagesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutStagedProductImagesInput = {
@@ -3242,6 +3612,10 @@ export type UserUpdateWithoutStagedProductImagesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStagedProductImagesInput = {
@@ -3272,6 +3646,10 @@ export type UserUncheckedUpdateWithoutStagedProductImagesInput = {
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutProductImageAssetsInput = {
@@ -3302,6 +3680,10 @@ export type UserCreateWithoutProductImageAssetsInput = {
   wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
   cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserUncheckedCreateWithoutProductImageAssetsInput = {
@@ -3332,6 +3714,10 @@ export type UserUncheckedCreateWithoutProductImageAssetsInput = {
   wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
 }
 
 export type UserCreateOrConnectWithoutProductImageAssetsInput = {
@@ -3378,6 +3764,10 @@ export type UserUpdateWithoutProductImageAssetsInput = {
   wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProductImageAssetsInput = {
@@ -3408,6 +3798,618 @@ export type UserUncheckedUpdateWithoutProductImageAssetsInput = {
   wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
   cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCouponRedemptionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCouponRedemptionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCouponRedemptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponRedemptionsInput, Prisma.UserUncheckedCreateWithoutCouponRedemptionsInput>
+}
+
+export type UserUpsertWithoutCouponRedemptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCouponRedemptionsInput, Prisma.UserUncheckedUpdateWithoutCouponRedemptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponRedemptionsInput, Prisma.UserUncheckedCreateWithoutCouponRedemptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCouponRedemptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCouponRedemptionsInput, Prisma.UserUncheckedUpdateWithoutCouponRedemptionsInput>
+}
+
+export type UserUpdateWithoutCouponRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCouponRedemptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCouponUsageInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCouponUsageInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCouponUsageInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponUsageInput, Prisma.UserUncheckedCreateWithoutCouponUsageInput>
+}
+
+export type UserUpsertWithoutCouponUsageInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCouponUsageInput, Prisma.UserUncheckedUpdateWithoutCouponUsageInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponUsageInput, Prisma.UserUncheckedCreateWithoutCouponUsageInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCouponUsageInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCouponUsageInput, Prisma.UserUncheckedUpdateWithoutCouponUsageInput>
+}
+
+export type UserUpdateWithoutCouponUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCouponUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCouponAssignmentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCouponAssignmentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCouponAssignmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsInput>
+}
+
+export type UserCreateWithoutCouponAssignmentsCreatedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCouponAssignmentsCreatedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCouponAssignmentsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsCreatedInput>
+}
+
+export type UserUpsertWithoutCouponAssignmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCouponAssignmentsInput, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCouponAssignmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCouponAssignmentsInput, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsInput>
+}
+
+export type UserUpdateWithoutCouponAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCouponAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUpsertWithoutCouponAssignmentsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutCouponAssignmentsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCouponAssignmentsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCouponAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput>
+}
+
+export type UserUpdateWithoutCouponAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -3432,6 +4434,10 @@ export type UserCountOutputType = {
   cartMergeReceipts: number
   orders: number
   productImageAssets: number
+  couponRedemptions: number
+  couponUsage: number
+  couponAssignments: number
+  couponAssignmentsCreated: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3451,6 +4457,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   cartMergeReceipts?: boolean | UserCountOutputTypeCountCartMergeReceiptsArgs
   orders?: boolean | UserCountOutputTypeCountOrdersArgs
   productImageAssets?: boolean | UserCountOutputTypeCountProductImageAssetsArgs
+  couponRedemptions?: boolean | UserCountOutputTypeCountCouponRedemptionsArgs
+  couponUsage?: boolean | UserCountOutputTypeCountCouponUsageArgs
+  couponAssignments?: boolean | UserCountOutputTypeCountCouponAssignmentsArgs
+  couponAssignmentsCreated?: boolean | UserCountOutputTypeCountCouponAssignmentsCreatedArgs
 }
 
 /**
@@ -3575,6 +4585,34 @@ export type UserCountOutputTypeCountProductImageAssetsArgs<ExtArgs extends runti
   where?: Prisma.ProductImageAssetWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCouponRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponRedemptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCouponUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponCustomerUsageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCouponAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCouponAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CouponAssignmentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3605,6 +4643,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cartMergeReceipts?: boolean | Prisma.User$cartMergeReceiptsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
   productImageAssets?: boolean | Prisma.User$productImageAssetsArgs<ExtArgs>
+  couponRedemptions?: boolean | Prisma.User$couponRedemptionsArgs<ExtArgs>
+  couponUsage?: boolean | Prisma.User$couponUsageArgs<ExtArgs>
+  couponAssignments?: boolean | Prisma.User$couponAssignmentsArgs<ExtArgs>
+  couponAssignmentsCreated?: boolean | Prisma.User$couponAssignmentsCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3665,6 +4707,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cartMergeReceipts?: boolean | Prisma.User$cartMergeReceiptsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
   productImageAssets?: boolean | Prisma.User$productImageAssetsArgs<ExtArgs>
+  couponRedemptions?: boolean | Prisma.User$couponRedemptionsArgs<ExtArgs>
+  couponUsage?: boolean | Prisma.User$couponUsageArgs<ExtArgs>
+  couponAssignments?: boolean | Prisma.User$couponAssignmentsArgs<ExtArgs>
+  couponAssignmentsCreated?: boolean | Prisma.User$couponAssignmentsCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3692,6 +4738,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cartMergeReceipts: Prisma.$CartMergeReceiptPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     productImageAssets: Prisma.$ProductImageAssetPayload<ExtArgs>[]
+    couponRedemptions: Prisma.$CouponRedemptionPayload<ExtArgs>[]
+    couponUsage: Prisma.$CouponCustomerUsagePayload<ExtArgs>[]
+    couponAssignments: Prisma.$CouponAssignmentPayload<ExtArgs>[]
+    couponAssignmentsCreated: Prisma.$CouponAssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4116,6 +5166,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   cartMergeReceipts<T extends Prisma.User$cartMergeReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cartMergeReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CartMergeReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.User$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productImageAssets<T extends Prisma.User$productImageAssetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productImageAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductImageAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponRedemptions<T extends Prisma.User$couponRedemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$couponRedemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponUsage<T extends Prisma.User$couponUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$couponUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponCustomerUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponAssignments<T extends Prisma.User$couponAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$couponAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  couponAssignmentsCreated<T extends Prisma.User$couponAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$couponAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CouponAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4985,6 +6039,102 @@ export type User$productImageAssetsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ProductImageAssetScalarFieldEnum | Prisma.ProductImageAssetScalarFieldEnum[]
+}
+
+/**
+ * User.couponRedemptions
+ */
+export type User$couponRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponRedemption
+   */
+  select?: Prisma.CouponRedemptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponRedemption
+   */
+  omit?: Prisma.CouponRedemptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponRedemptionInclude<ExtArgs> | null
+  where?: Prisma.CouponRedemptionWhereInput
+  orderBy?: Prisma.CouponRedemptionOrderByWithRelationInput | Prisma.CouponRedemptionOrderByWithRelationInput[]
+  cursor?: Prisma.CouponRedemptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponRedemptionScalarFieldEnum | Prisma.CouponRedemptionScalarFieldEnum[]
+}
+
+/**
+ * User.couponUsage
+ */
+export type User$couponUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponCustomerUsage
+   */
+  select?: Prisma.CouponCustomerUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponCustomerUsage
+   */
+  omit?: Prisma.CouponCustomerUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponCustomerUsageInclude<ExtArgs> | null
+  where?: Prisma.CouponCustomerUsageWhereInput
+  orderBy?: Prisma.CouponCustomerUsageOrderByWithRelationInput | Prisma.CouponCustomerUsageOrderByWithRelationInput[]
+  cursor?: Prisma.CouponCustomerUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponCustomerUsageScalarFieldEnum | Prisma.CouponCustomerUsageScalarFieldEnum[]
+}
+
+/**
+ * User.couponAssignments
+ */
+export type User$couponAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponAssignment
+   */
+  select?: Prisma.CouponAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponAssignment
+   */
+  omit?: Prisma.CouponAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponAssignmentInclude<ExtArgs> | null
+  where?: Prisma.CouponAssignmentWhereInput
+  orderBy?: Prisma.CouponAssignmentOrderByWithRelationInput | Prisma.CouponAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.CouponAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponAssignmentScalarFieldEnum | Prisma.CouponAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.couponAssignmentsCreated
+ */
+export type User$couponAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CouponAssignment
+   */
+  select?: Prisma.CouponAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CouponAssignment
+   */
+  omit?: Prisma.CouponAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponAssignmentInclude<ExtArgs> | null
+  where?: Prisma.CouponAssignmentWhereInput
+  orderBy?: Prisma.CouponAssignmentOrderByWithRelationInput | Prisma.CouponAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.CouponAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponAssignmentScalarFieldEnum | Prisma.CouponAssignmentScalarFieldEnum[]
 }
 
 /**

@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { CartItem } from "@/types/cart";
 import type { CartAddResult } from "@/lib/cart-add-policy";
+import type { CouponQuote } from "@/lib/coupon-contract";
 
 export type CartSource = "loading" | "guest" | "database" | "blocked" | "error";
 
@@ -10,6 +11,12 @@ export interface CartContextValue {
   source: CartSource;
   isLoading: boolean;
   error: string | null;
+  couponCode: string | null;
+  couponQuote: CouponQuote | null;
+  couponError: string | null;
+  couponLoading: boolean;
+  applyCoupon: (code: string) => Promise<void>;
+  removeCoupon: () => Promise<void>;
   addItem: (item: CartItem) => Promise<CartAddResult>;
   changeQuantity: (id: string, delta: number) => Promise<void>;
   removeItem: (id: string) => Promise<void>;

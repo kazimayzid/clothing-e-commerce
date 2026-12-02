@@ -11,6 +11,7 @@ import "./variant-product-experience.test";
 import "./customer-management.test";
 import "./cart-management.test";
 import "./cart-checkout-structure.test";
+import "./coupon-management.test";
 import "./commerce-security.test";
 import "./storefront-listing-state.test";
 import "./price-range.test";

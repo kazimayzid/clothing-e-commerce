@@ -10,8 +10,8 @@
  */
 
 import type * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums.ts"
-import type * as Prisma from "./internal/prismaNamespace.ts"
+import * as $Enums from "./enums"
+import type * as Prisma from "./internal/prismaNamespace"
 
 
 export type StringFilter<$PrismaModel = never> = {
@@ -454,6 +454,13 @@ export type DecimalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EnumCouponDiscountTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel> | $Enums.CouponDiscountType | null
+}
+
 export type EnumStockReservationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.StockReservationStatus | Prisma.EnumStockReservationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.StockReservationStatus[] | Prisma.ListEnumStockReservationStatusFieldRefInput<$PrismaModel>
@@ -495,6 +502,16 @@ export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type EnumCouponDiscountTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCouponDiscountTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CouponDiscountType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel>
 }
 
 export type EnumStockReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -610,6 +627,40 @@ export type EnumProductImageAssetStatusWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumProductImageAssetStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumProductImageAssetStatusFilter<$PrismaModel>
+}
+
+export type EnumCouponDiscountTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel> | $Enums.CouponDiscountType
+}
+
+export type EnumCouponDiscountTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponDiscountTypeWithAggregatesFilter<$PrismaModel> | $Enums.CouponDiscountType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel>
+}
+
+export type EnumCouponRuleTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponRuleType | Prisma.EnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel> | $Enums.CouponRuleType
+}
+
+export type EnumCouponRuleTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponRuleType | Prisma.EnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponRuleTypeWithAggregatesFilter<$PrismaModel> | $Enums.CouponRuleType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -1007,6 +1058,13 @@ export type NestedDecimalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel> | $Enums.CouponDiscountType | null
+}
+
 export type NestedEnumStockReservationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.StockReservationStatus | Prisma.EnumStockReservationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.StockReservationStatus[] | Prisma.ListEnumStockReservationStatusFieldRefInput<$PrismaModel>
@@ -1048,6 +1106,16 @@ export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type NestedEnumCouponDiscountTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCouponDiscountTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CouponDiscountType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponDiscountTypeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumStockReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -1163,6 +1231,40 @@ export type NestedEnumProductImageAssetStatusWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumProductImageAssetStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumProductImageAssetStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCouponDiscountTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel> | $Enums.CouponDiscountType
+}
+
+export type NestedEnumCouponDiscountTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponDiscountType | Prisma.EnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponDiscountType[] | Prisma.ListEnumCouponDiscountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponDiscountTypeWithAggregatesFilter<$PrismaModel> | $Enums.CouponDiscountType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponDiscountTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCouponRuleTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponRuleType | Prisma.EnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel> | $Enums.CouponRuleType
+}
+
+export type NestedEnumCouponRuleTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CouponRuleType | Prisma.EnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CouponRuleType[] | Prisma.ListEnumCouponRuleTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCouponRuleTypeWithAggregatesFilter<$PrismaModel> | $Enums.CouponRuleType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCouponRuleTypeFilter<$PrismaModel>
 }
 
 

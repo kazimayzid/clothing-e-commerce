@@ -9,12 +9,11 @@ import { evaluateRateLimit, getClientIpForRateLimit, GUEST_RATE_LIMIT_POLICIES, 
 import { withSerializableRetry } from "../lib/serializable-retry";
 import { checkoutIdempotencyKey, checkoutRequestHash, isCheckoutRequestReplay } from "../lib/checkout-idempotency";
 
-test("checkout configuration fails closed until explicit shipping and tax rules exist", () => {
+test("checkout configuration requires only explicit shipping and never requires tax settings", () => {
   assert.equal(getCheckoutConfig({}), null);
-  assert.equal(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "0.00" }), null);
-  assert.equal(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "4.50", CHECKOUT_TAX_RATE_PERCENT: "20" })?.shippingAmount, "4.50");
-  assert.equal(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "-1", CHECKOUT_TAX_RATE_PERCENT: "20" }), null);
-  assert.equal(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "4.50", CHECKOUT_TAX_RATE_PERCENT: "100.1" }), null);
+  assert.deepEqual(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "0.00" }), { shippingAmount: "0.00" });
+  assert.deepEqual(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "4.50" }), { shippingAmount: "4.50" });
+  assert.equal(getCheckoutConfig({ CHECKOUT_SHIPPING_AMOUNT: "-1" }), null);
 });
 
 test("Google OAuth configuration requires both credentials and never accepts partial setup", () => {

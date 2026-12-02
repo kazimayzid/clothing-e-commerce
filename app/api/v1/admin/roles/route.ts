@@ -27,9 +27,12 @@ export async function POST(request: Request) {
   if (access.response) return access.response;
   const parsed = roleSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Role details are invalid." }, { status: 400 });
-  const permissions = await prisma.permission.findMany({ where: { id: { in: parsed.data.permissionIds } }, select: { id: true, resource: true, action: true } });
+  const permissions = await prisma.permission.findMany({ where: { id: { in: parsed.data.permissionIds } }, select: { id: true, name: true, resource: true, action: true } });
   const catalogPermissions = permissions.filter(({ resource, action }) => ADMIN_PERMISSION_KEY_SET.has(`${resource}:${action}`));
   if (catalogPermissions.length !== new Set(parsed.data.permissionIds).size) return NextResponse.json({ error: "One or more permissions are not in the catalog." }, { status: 400 });
+  if (catalogPermissions.some(({ resource, action }) => resource === "coupons" && action === "manage") && !access.context.isProtectedSuperAdmin) {
+    return NextResponse.json({ error: "Only the Protected Super Admin can grant coupon-management permission." }, { status: 403 });
+  }
   const exists = await prisma.role.findUnique({ where: { slug: parsed.data.slug }, select: { id: true } });
   if (exists) return NextResponse.json({ error: "A role with this slug already exists." }, { status: 409 });
   try {
@@ -50,6 +53,9 @@ export async function POST(request: Request) {
         roleId: created.id, roleName: created.name, beforeState: null,
         afterState: { name: created.name, slug: created.slug, scope: created.scope, permissions: created.permissions.map(({ permission }) => `${permission.resource}:${permission.action}`) },
       });
+      for (const permission of catalogPermissions.filter(({ resource, action }) => resource === "coupons" && action === "manage")) {
+        await appendAdminAuditLog(tx, { actor: access.context, request, action: "permission.granted", category: "RBAC", riskLevel: "HIGH", description: `Granted coupons:manage to role ${created.name}.`, targetType: "PERMISSION", targetId: permission.id, targetName: permission.name, roleId: created.id, roleName: created.name, permissionId: permission.id, permissionKey: "coupons:manage", beforeState: { assigned: false }, afterState: { assigned: true } });
+      }
       return created;
     });
     return NextResponse.json({ role }, { status: 201 });

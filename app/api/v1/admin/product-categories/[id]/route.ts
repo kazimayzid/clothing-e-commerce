@@ -55,11 +55,12 @@ export async function DELETE(request: Request, { params }: Context) {
       });
       if (!category) throw new Error("CATEGORY_NOT_FOUND");
 
-      const [productCount, childCount] = await Promise.all([
+      const [productCount, childCount, couponTargetCount] = await Promise.all([
         tx.product.count({ where: { categoryId: id } }),
         tx.productCategory.count({ where: { parentId: id } }),
+        tx.couponCategory.count({ where: { categoryId: id } }),
       ]);
-      await executePermanentCategoryDelete({ archivedAt: category.archivedAt, productCount, childCount }, {
+      await executePermanentCategoryDelete({ archivedAt: category.archivedAt, productCount, childCount, couponTargetCount }, {
         writeAudit: () => appendAdminAuditLog(tx, {
           actor: authorization.context,
           action: "product_categories.deleted_permanently",
@@ -94,7 +95,12 @@ export async function DELETE(request: Request, { params }: Context) {
     if (error instanceof CategoryDeletionBlockedError && error.block === "CHILD_CATEGORIES") {
       return NextResponse.json({ error: "Move or delete all child categories before deleting this category." }, { status: 409 });
     }
+    if (error instanceof CategoryDeletionBlockedError && error.block === "COUPON_TARGETING_RULES") {
+      return NextResponse.json({ error: "This category is referenced by coupon targeting rules. Remove it from every coupon rule, including archived or expired coupons, before deleting the category." }, { status: 409 });
+    }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") {
+      const couponTargetCount = await prisma.couponCategory.count({ where: { categoryId: id } }).catch(() => 0);
+      if (couponTargetCount > 0) return NextResponse.json({ error: "This category is referenced by coupon targeting rules. Remove it from every coupon rule, including archived or expired coupons, before deleting the category." }, { status: 409 });
       return NextResponse.json({ error: "A related record still references this category. Resolve that dependency before deleting it." }, { status: 409 });
     }
     console.error("Permanent category deletion failed", error);

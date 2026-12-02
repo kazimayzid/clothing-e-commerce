@@ -36,6 +36,18 @@ export const ADMIN_PERMISSION_CATALOG = [
     description: "Allows viewing customer orders.",
   },
   {
+    name: "View coupons",
+    resource: "coupons",
+    action: "read",
+    description: "Allows viewing coupon configuration and redemption history.",
+  },
+  {
+    name: "Manage coupons",
+    resource: "coupons",
+    action: "manage",
+    description: "Allows creating, updating, activating, deactivating, and archiving coupons.",
+  },
+  {
     name: "Update order status",
     resource: "orders",
     action: "update_status",

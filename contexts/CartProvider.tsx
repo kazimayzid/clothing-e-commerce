@@ -28,6 +28,7 @@ import { CartContext, type CartSource } from "@/contexts/cartContext";
 import type { CartItem } from "@/types/cart";
 import type { CartAddResult } from "@/lib/cart-add-policy";
 import { resolveCartAddResult } from "@/lib/cart-add-policy";
+import { couponQuoteResponseSchema, type CouponQuote } from "@/lib/coupon-contract";
 
 class CartClientError extends Error {
   constructor(message: string, readonly code?: string, readonly status?: number) {
@@ -37,6 +38,7 @@ class CartClientError extends Error {
 }
 
 const EMPTY_CART_ITEMS: CartItem[] = [];
+const APPLIED_COUPON_KEY = "store-applied-coupon-code";
 
 async function readBody(response: Response) {
   const body: unknown = await response.json().catch(() => null);
@@ -66,6 +68,29 @@ async function requestCartResult(path: string, init?: RequestInit) {
 
 async function requestCart(path: string, init?: RequestInit) {
   return (await requestCartResult(path, init)).cart;
+}
+
+function parseCouponError(body: unknown, fallback: string) {
+  return typeof body === "object" && body !== null && "error" in body && typeof body.error === "string" ? body.error : fallback;
+}
+
+async function requestCouponQuote(code: string, source: CartSource, items: CartItem[], signal?: AbortSignal): Promise<CouponQuote> {
+  if (source === "guest") {
+    const sessionResponse = await fetch("/api/v1/guest-checkout/session", { method: "POST", credentials: "same-origin", cache: "no-store", signal });
+    const sessionBody: unknown = await readBody(sessionResponse);
+    if (!sessionResponse.ok) throw new CartClientError(parseCouponError(sessionBody, "Could not start secure guest checkout."), "GUEST_SESSION_REQUIRED", sessionResponse.status);
+  }
+  const response = await fetch("/api/v1/coupons/validate", {
+    method: "POST", credentials: "same-origin", cache: "no-store", signal,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, ...(source === "guest" ? { items: items.filter((item) => item.variantId).map(({ variantId, quantity }) => ({ variantId, quantity })) } : {}) }),
+  });
+  const body: unknown = await readBody(response);
+  if (!response.ok) throw new CartClientError(parseCouponError(body, "Could not validate this coupon."), undefined, response.status);
+  const parsed = couponQuoteResponseSchema.safeParse(body);
+  if (!parsed.success) throw new CartClientError("The coupon service returned an invalid response.");
+  if (!parsed.data.valid) throw new CartClientError(parsed.data.message ?? "This coupon cannot be applied to your cart.", parsed.data.errorCode);
+  return parsed.data;
 }
 
 async function requestMerge(operationId: string, items: { variantId: string; quantity: number; expectedQuantity: number }[]) {
@@ -134,8 +159,22 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [resolvedSessionUserId, setResolvedSessionUserId] = useState<string | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const [couponCode, setCouponCode] = useState<string | null>(null);
+  const [couponQuote, setCouponQuote] = useState<CouponQuote | null>(null);
+  const [couponError, setCouponError] = useState<string | null>(null);
+  const [couponLoading, setCouponLoading] = useState(false);
   const requestSequence = useRef(0);
   const inFlightAdds = useRef(new Map<string, Promise<CartAddResult>>());
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const savedCode = window.sessionStorage.getItem(APPLIED_COUPON_KEY);
+        if (savedCode) setCouponCode(savedCode);
+      } catch { /* Coupon state still works for the current route session. */ }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const refresh = useCallback(async () => {
     if (source === "database") {
@@ -151,6 +190,54 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       setError(null);
     }
   }, [source]);
+
+  const applyCoupon = useCallback(async (rawCode: string) => {
+    const code = rawCode.trim().toUpperCase();
+    if (!code || couponLoading) return;
+    setCouponLoading(true);
+    setCouponError(null);
+    try {
+      const quote = await requestCouponQuote(code, source, items);
+      setCouponCode(quote.code);
+      try { window.sessionStorage.setItem(APPLIED_COUPON_KEY, quote.code); } catch { /* Keep the applied coupon in provider state. */ }
+      setCouponQuote(quote);
+      setCouponError(null);
+    } catch (applyError) {
+      const message = applyError instanceof Error ? applyError.message : "Could not apply this coupon.";
+      setCouponError(message);
+      throw applyError;
+    } finally {
+      setCouponLoading(false);
+    }
+  }, [couponLoading, items, source]);
+
+  const removeCoupon = useCallback(async () => {
+    setCouponLoading(true);
+    try {
+      const response = await fetch("/api/v1/coupons/remove", { method: "DELETE", credentials: "same-origin", cache: "no-store" });
+      if (!response.ok) throw new Error("Could not remove the applied coupon.");
+      setCouponCode(null);
+      try { window.sessionStorage.removeItem(APPLIED_COUPON_KEY); } catch { /* The provider state has already been cleared. */ }
+      setCouponQuote(null);
+      setCouponError(null);
+    } finally {
+      setCouponLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!couponCode || source === "loading" || source === "blocked" || source === "error" || isLoading) return;
+    const controller = new AbortController();
+    void requestCouponQuote(couponCode, source, items, controller.signal).then((quote) => {
+      setCouponQuote(quote);
+      setCouponError(null);
+    }).catch((refreshError: unknown) => {
+      if (controller.signal.aborted) return;
+      setCouponQuote(null);
+      setCouponError(refreshError instanceof Error ? refreshError.message : "Coupon eligibility changed. Apply the code again.");
+    });
+    return () => controller.abort();
+  }, [couponCode, isLoading, items, source]);
 
   useEffect(() => {
     if (sessionState.isPending) {
@@ -462,13 +549,19 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     source: visibleSource,
     isLoading: isLoading || !sessionResolved,
     error: visibleError,
+    couponCode,
+    couponQuote,
+    couponError,
+    couponLoading,
+    applyCoupon,
+    removeCoupon,
     addItem,
     changeQuantity,
     removeItem,
     removePendingGuestItem,
     clearCart,
     refresh,
-  }), [visibleItems, visiblePendingGuestItems, visibleSource, isLoading, sessionResolved, visibleError, addItem, changeQuantity, removeItem, removePendingGuestItem, clearCart, refresh]);
+  }), [visibleItems, visiblePendingGuestItems, visibleSource, isLoading, sessionResolved, visibleError, couponCode, couponQuote, couponError, couponLoading, applyCoupon, removeCoupon, addItem, changeQuantity, removeItem, removePendingGuestItem, clearCart, refresh]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

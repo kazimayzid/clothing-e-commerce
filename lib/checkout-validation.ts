@@ -14,6 +14,7 @@ const checkoutAddressSchema = z.object({
 
 export const checkoutRequestSchema = z.object({
   idempotencyKey: z.uuid(),
+  couponCode: z.string().trim().min(3).max(32).regex(/^[A-Za-z0-9][A-Za-z0-9_-]*$/).transform((value) => value.toUpperCase()).optional(),
   contactName: z.string().trim().min(1).max(200),
   contactEmail: z.email().max(320),
   contactPhone: z.string().trim().min(3).max(40),

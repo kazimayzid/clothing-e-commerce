@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireSuperAdminApi } from "@/lib/admin-access";
 import { appendAdminAuditLog } from "@/lib/admin-audit";
 import { canPromoteToSuperAdmin } from "@/lib/admin-module-policy";
+import { canPromoteCouponManagerToSuperAdmin } from "@/lib/coupon-assignment-policy";
 
 export async function POST(
   request: Request,
@@ -25,9 +26,10 @@ export async function POST(
           name: true,
           email: true,
           isActive: true,
+          isProtectedSuperAdmin: true,
           roles: {
             where: { role: { scope: "ADMIN", isSuperAdmin: true } },
-            select: { role: { select: { id: true, name: true, slug: true, isSuperAdmin: true } } },
+            select: { role: { select: { id: true, name: true, slug: true, isSuperAdmin: true, permissions: { where: { permission: { resource: "coupons", action: "manage" } }, select: { permissionId: true } } } } },
           },
         },
       });
@@ -50,7 +52,7 @@ export async function POST(
           isActive: true,
           isProtectedSuperAdmin: true,
           roles: {
-            select: { role: { select: { id: true, name: true, slug: true, scope: true, isSuperAdmin: true } } },
+            select: { role: { select: { id: true, name: true, slug: true, scope: true, isSuperAdmin: true, permissions: { where: { permission: { resource: "coupons", action: "manage" } }, select: { permissionId: true } } } } },
           },
         },
       });
@@ -65,6 +67,9 @@ export async function POST(
         hasSuperAdminRole: targetHasSuperAdmin,
       });
       if (!eligible) throw new Error(targetHasSuperAdmin ? "ALREADY_SUPER_ADMIN" : "TARGET_NOT_ELIGIBLE");
+      if (!canPromoteCouponManagerToSuperAdmin({ actorIsProtectedSuperAdmin: actor.isProtectedSuperAdmin, targetHasCouponManageRole: target.roles.some(({ role }) => role.permissions.length > 0) })) {
+        throw new Error("COUPON_MANAGER_PROMOTION_REQUIRES_PROTECTED");
+      }
 
       await tx.userRole.create({ data: { userId: target.id, roleId: specialRole.id } });
       await appendAdminAuditLog(tx, {
@@ -120,6 +125,9 @@ export async function POST(
     }
     if (code === "TARGET_NOT_ELIGIBLE") {
       return NextResponse.json({ error: "Only active, email-verified Admin or Staff accounts can be promoted." }, { status: 409 });
+    }
+    if (code === "COUPON_MANAGER_PROMOTION_REQUIRES_PROTECTED") {
+      return NextResponse.json({ error: "Only the Protected Super Admin can promote an account that already has a role with coupons:manage." }, { status: 403 });
     }
     if (code === "SUPER_ADMIN_ROLE_NOT_UNIQUE") {
       return NextResponse.json({ error: "The special Super Admin role is missing or ambiguous; promotion was not applied." }, { status: 409 });

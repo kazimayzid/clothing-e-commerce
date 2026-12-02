@@ -9,6 +9,7 @@ import { createGuestOrderToken, GUEST_ORDER_PROOF_TTL_MS, hashGuestOrderToken } 
 import { withSerializableRetry } from "@/lib/serializable-retry";
 import { checkoutIdempotencyKey, checkoutRequestHash, isCheckoutRequestReplay } from "@/lib/checkout-idempotency";
 import type { CheckoutRequest } from "@/lib/checkout-validation";
+import { redeemCouponInTransaction } from "@/lib/coupon-service";
 
 const MAX_UNIT_PRICE = new Prisma.Decimal("99999999.99");
 const MAX_ORDER_AMOUNT = new Prisma.Decimal("9999999999.99");
@@ -16,13 +17,13 @@ const MAX_ORDER_AMOUNT = new Prisma.Decimal("9999999999.99");
 function canonicalCheckout(input: CheckoutRequest, lines: { variantId: string; quantity: number }[], email: string) {
   return JSON.stringify({
     contactName: input.contactName.trim(), contactEmail: email.trim().toLowerCase(), contactPhone: input.contactPhone.trim(),
-    shipping: input.shipping, lines: [...lines].sort((a, b) => a.variantId.localeCompare(b.variantId)),
+    shipping: input.shipping, couponCode: input.couponCode ?? null, lines: [...lines].sort((a, b) => a.variantId.localeCompare(b.variantId)),
   });
 }
 
 export async function createCustomerOrder(input: CheckoutRequest, userId: string | null, guestSessionCookieToken: string | null) {
   const config = getCheckoutConfig(process.env);
-  if (!config) throw new CartServiceError(503, "CHECKOUT_NOT_CONFIGURED", "Checkout shipping and tax settings are not configured yet.");
+  if (!config) throw new CartServiceError(503, "CHECKOUT_NOT_CONFIGURED", "Checkout shipping settings are not configured yet.");
   const rawGuestSessionToken = guestSessionCookieToken;
   let createdOrderNumber = "";
   let guestAccessProof: string | null = null;
@@ -70,7 +71,7 @@ export async function createCustomerOrder(input: CheckoutRequest, userId: string
 
     const variants = await tx.productVariant.findMany({
       where: { id: { in: lines.map((line) => line.variantId) }, isActive: true, stockQuantity: { gt: 0 }, product: { status: "PUBLISHED", archivedAt: null } },
-      select: { id: true, name: true, sku: true, size: true, colorName: true, stockQuantity: true, priceOverride: true, product: { select: { id: true, title: true, slug: true, price: true, currency: true, images: { where: { deletedAt: null, variantId: null }, orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1, select: { id: true, secureUrl: true } } } }, images: { where: { deletedAt: null }, orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1, select: { id: true, secureUrl: true } } },
+      select: { id: true, name: true, sku: true, size: true, colorName: true, stockQuantity: true, priceOverride: true, product: { select: { id: true, title: true, slug: true, categoryId: true, price: true, currency: true, images: { where: { deletedAt: null, variantId: null }, orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1, select: { id: true, secureUrl: true } } } }, images: { where: { deletedAt: null }, orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1, select: { id: true, secureUrl: true } } },
     });
     if (variants.length !== lines.length) throw new CartServiceError(409, "VARIANT_UNAVAILABLE", "One or more selected product options are unavailable.");
     const lineByVariant = new Map(lines.map((line) => [line.variantId, line]));
@@ -79,8 +80,7 @@ export async function createCustomerOrder(input: CheckoutRequest, userId: string
     const currency = [...currencies][0];
     if (!currency || !/^[A-Z]{3}$/.test(currency)) throw new CartServiceError(409, "INVALID_CURRENCY", "The selected products have an invalid currency configuration.");
 
-    const shippingAmount = new Prisma.Decimal(config.shippingAmount).toDecimalPlaces(2);
-    const taxRate = new Prisma.Decimal(config.taxRatePercent).dividedBy(100);
+    const configuredShippingAmount = new Prisma.Decimal(config.shippingAmount).toDecimalPlaces(2);
     const lineSnapshots = variants.map((variant) => {
       const line = lineByVariant.get(variant.id)!;
       if (line.quantity > 100 || variant.stockQuantity < line.quantity) throw new CartServiceError(409, "INSUFFICIENT_STOCK", `${variant.product.title} has insufficient stock for the requested quantity.`);
@@ -91,8 +91,21 @@ export async function createCustomerOrder(input: CheckoutRequest, userId: string
       return { variant, quantity: line.quantity, unitPrice, lineTotal, image };
     });
     const subtotal = lineSnapshots.reduce((total, line) => total.add(line.lineTotal), new Prisma.Decimal(0)).toDecimalPlaces(2);
-    const taxAmount = subtotal.mul(taxRate).toDecimalPlaces(2, Prisma.Decimal.ROUND_HALF_UP);
-    const total = subtotal.add(shippingAmount).add(taxAmount).toDecimalPlaces(2);
+    const coupon = input.couponCode ? await redeemCouponInTransaction(tx, {
+      code: input.couponCode,
+      userId,
+      guestSessionId,
+      currency,
+      shippingAmount: configuredShippingAmount,
+      lines: lineSnapshots.map(({ variant, quantity, unitPrice }) => ({ productId: variant.product.id, categoryId: variant.product.categoryId, quantity, unitPrice })),
+    }) : null;
+    const shippingAmount = coupon?.shippingAmount ?? configuredShippingAmount;
+    const couponDiscountAmount = coupon?.discountAmount ?? new Prisma.Decimal(0);
+    const productDiscountAmount = coupon?.productDiscountAmount ?? new Prisma.Decimal(0);
+    // Tax is not part of the current checkout release; keep the legacy order column at zero.
+    const taxAmount = new Prisma.Decimal(0);
+    const total = subtotal.sub(productDiscountAmount).add(shippingAmount).toDecimalPlaces(2);
+    if (productDiscountAmount.greaterThan(subtotal) || total.isNegative()) throw new CartServiceError(409, "INVALID_COUPON_TOTAL", "The coupon would create an invalid order total.");
     if (total.greaterThan(MAX_ORDER_AMOUNT)) throw new CartServiceError(400, "ORDER_TOTAL_LIMIT", "This order total exceeds the supported maximum.");
 
     for (const line of lineSnapshots) {
@@ -125,7 +138,12 @@ export async function createCustomerOrder(input: CheckoutRequest, userId: string
         currency,
         itemsSubtotal: subtotal,
         itemDiscountTotal: new Prisma.Decimal(0),
-        orderDiscountAmount: new Prisma.Decimal(0),
+        orderDiscountAmount: couponDiscountAmount,
+        couponId: coupon?.coupon.id ?? null,
+        couponCode: coupon?.code ?? null,
+        couponDiscountType: coupon?.discountType ?? null,
+        couponEligibleSubtotal: coupon?.eligibleSubtotal ?? new Prisma.Decimal(0),
+        couponDiscountAmount,
         shippingAmount,
         taxAmount,
         total,
@@ -136,6 +154,7 @@ export async function createCustomerOrder(input: CheckoutRequest, userId: string
       },
       select: { id: true, orderNumber: true },
     });
+    if (coupon) await tx.couponRedemption.create({ data: { couponId: coupon.coupon.id, orderId: createdOrder.id, customerId: userId, guestSessionId: userId ? null : guestSessionId, couponCode: coupon.code, discountType: coupon.discountType, discountAmount: couponDiscountAmount, eligibleSubtotal: coupon.eligibleSubtotal, currency } });
     if (!userId) {
       const access = createGuestOrderToken();
       guestAccessProof = access.token;

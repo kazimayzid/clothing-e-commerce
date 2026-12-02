@@ -7,6 +7,14 @@ test("only archived products can enter permanent deletion", () => {
   assert.equal(getProductDeleteBlock({ status: "PUBLISHED", archivedAt: null }), "PRODUCT_NOT_ARCHIVED");
   assert.equal(getProductDeleteBlock({ status: "DRAFT", archivedAt: null }), "PRODUCT_NOT_ARCHIVED");
   assert.equal(getProductDeleteBlock({ status: "ARCHIVED", archivedAt: null }), "PRODUCT_NOT_ARCHIVED");
+  assert.equal(getProductDeleteBlock({ status: "ARCHIVED", archivedAt: new Date("2026-01-01"), couponTargetCount: 1 }), "COUPON_TARGETING_RULES");
+  assert.equal(getProductDeleteBlock({ status: "ARCHIVED", archivedAt: new Date("2026-01-01"), couponTargetCount: 0 }), null);
+});
+
+test("coupon target references block permanent product deletion but removing the rule restores eligibility", () => {
+  const archived = { status: "ARCHIVED", archivedAt: new Date("2026-01-01") };
+  assert.equal(getProductDeleteBlock({ ...archived, couponTargetCount: 2 }), "COUPON_TARGETING_RULES");
+  assert.equal(getProductDeleteBlock({ ...archived, couponTargetCount: 0 }), null);
 });
 
 test("eligible product deletion audits first, then removes only product-owned rows", async () => {

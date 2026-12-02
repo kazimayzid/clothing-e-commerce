@@ -28,11 +28,10 @@ Configure these server-side environment variables before enabling checkout and G
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 CHECKOUT_SHIPPING_AMOUNT=
-CHECKOUT_TAX_RATE_PERCENT=
 CRON_SECRET=
 ```
 
-The checkout settings are required and have no code defaults. `CHECKOUT_SHIPPING_AMOUNT` is a non-negative amount with up to two decimal places; `CHECKOUT_TAX_RATE_PERCENT` is a rate from 0 through 100. Tax calculation is currently a single percentage of the item subtotal, so configure this only if that matches the store's approved tax policy. Checkout returns an unavailable response until both settings are valid.
+Checkout requires the server-side `CHECKOUT_SHIPPING_AMOUNT` setting and has no shipping default. It must be a non-negative amount with up to two decimal places. This release does not calculate VAT or tax. Percentage and fixed coupons can still be validated when shipping is unconfigured, but the quote will not show a final total; free-shipping coupons require a configured shipping amount. Checkout remains unavailable until shipping is configured. Historical order tax snapshots are retained and are not recalculated.
 
 For Google OAuth, register the Better Auth callback URL `https://<your-app-origin>/api/auth/callback/google` in Google Cloud Console (use your local origin for development). Keep the client ID and secret server-side. Existing accounts are not silently linked based on matching email; sign in with the verified account first, then use **Link Google account** under Account → Profile Settings. OAuth configuration is read when the server starts.
 
