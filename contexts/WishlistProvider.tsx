@@ -19,7 +19,7 @@ import {
   wishlistMergeResponseSchema,
   wishlistResponseSchema,
 } from "@/lib/wishlist-contract";
-import { canRetryWishlistMergeForAccount } from "@/lib/wishlist-validation";
+import { canRetryWishlistMergeForAccount, deduplicateWishlistItemsById, mergeWishlistDisplayItems } from "@/lib/wishlist-validation";
 
 const EMPTY: WishlistEntry[] = [];
 
@@ -41,12 +41,6 @@ async function getDatabaseWishlist() {
   const parsed = wishlistResponseSchema.safeParse(await parseResponse(response));
   if (!parsed.success) throw new WishlistClientError("The wishlist service returned an invalid response.");
   return parsed.data.wishlist.items;
-}
-
-function combine(serverItems: WishlistEntry[], guestItems: StoredWishlistEntry[]) {
-  const seen = new Set(serverItems.map((item) => item.productId ?? item.id));
-  const residual = guestItems.filter((item) => !seen.has(item.id)).map((item) => ({ ...item, isAvailable: true }));
-  return [...serverItems, ...residual];
 }
 
 export default function WishlistProvider({ children }: { children: ReactNode }) {
@@ -86,6 +80,7 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
       try {
         let databaseItems = await getDatabaseWishlist();
         let mergeErrorMessage: string | null = null;
+        let unavailableProductIds: string[] = [];
         if (!current()) return;
         setResolvedUserId(customerUserId);
         const guest = getWishlistItems();
@@ -103,18 +98,20 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
           // cannot start a second merge for a different customer.
           setWishlistPendingOwner(customerUserId);
           try {
+            const uniqueGuest = deduplicateWishlistItemsById(guest);
             const response = await fetch("/api/v1/wishlist/merge", {
               method: "POST",
               credentials: "same-origin",
               cache: "no-store",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ productIds: guest.map(({ id }) => id) }),
+              body: JSON.stringify({ productIds: uniqueGuest.map(({ id }) => id), expectedUserId: customerUserId }),
             });
             const body = await parseResponse(response);
             const parsed = wishlistMergeResponseSchema.safeParse(body);
             if (!parsed.success) throw new WishlistClientError("The wishlist merge service returned an invalid response.");
             if (!current()) return;
             databaseItems = parsed.data.wishlist.items;
+            unavailableProductIds = parsed.data.unavailableProductIds;
             const completed = new Set(parsed.data.mergedProductIds);
             const remaining = guest.filter(({ id }) => !completed.has(id));
             saveWishlistItems(remaining);
@@ -130,8 +127,8 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
             toast.error("Your guest wishlist could not be merged. The saved items are still on this device.");
           }
         }
-        if (!getWishlistPendingOwner()) setItems(combine(databaseItems, getWishlistItems()));
-        else setItems(combine(databaseItems, getWishlistPendingOwner() === customerUserId ? getWishlistItems() : []));
+        if (!getWishlistPendingOwner()) setItems(mergeWishlistDisplayItems(databaseItems, getWishlistItems(), unavailableProductIds));
+        else setItems(mergeWishlistDisplayItems(databaseItems, getWishlistPendingOwner() === customerUserId ? getWishlistItems() : [], unavailableProductIds));
         setSource("database");
         setError(mergeErrorMessage);
       } catch (cause) {
@@ -160,9 +157,48 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
   }, [source]);
 
   const refresh = useCallback(async () => {
-    if (source === "database") setItems(combine(await getDatabaseWishlist(), pendingGuestItems));
+    if ((source === "database" || source === "error") && userId && resolvedUserId === userId && !sessionState.isPending) {
+      let databaseItems = await getDatabaseWishlist();
+      let unavailableProductIds: string[] = [];
+      const guest = getWishlistItems();
+      const pendingOwner = getWishlistPendingOwner();
+
+      if (guest.length && canRetryWishlistMergeForAccount(pendingOwner, userId)) {
+        setWishlistPendingOwner(userId);
+        try {
+          const uniqueGuest = deduplicateWishlistItemsById(guest);
+          const response = await fetch("/api/v1/wishlist/merge", {
+            method: "POST",
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ productIds: uniqueGuest.map(({ id }) => id), expectedUserId: userId }),
+          });
+          const body = await parseResponse(response);
+          const parsed = wishlistMergeResponseSchema.safeParse(body);
+          if (!parsed.success) throw new WishlistClientError("The wishlist merge service returned an invalid response.");
+          databaseItems = parsed.data.wishlist.items;
+          unavailableProductIds = parsed.data.unavailableProductIds;
+          const mergedIds = new Set(parsed.data.mergedProductIds);
+          const remaining = guest.filter(({ id }) => !mergedIds.has(id));
+          saveWishlistItems(remaining);
+          setWishlistPendingOwner(remaining.length ? userId : null);
+          setPendingGuestItems(remaining);
+        } catch (cause) {
+          setWishlistPendingOwner(userId);
+          setError(cause instanceof Error ? cause.message : "Your guest wishlist could not be synced. Retry to keep transferring it.");
+          throw cause;
+        }
+      }
+
+      const ownerAfterMerge = getWishlistPendingOwner();
+      const guestForCurrentUser = !ownerAfterMerge || ownerAfterMerge === userId ? getWishlistItems() : [];
+      setItems(mergeWishlistDisplayItems(databaseItems, guestForCurrentUser, unavailableProductIds));
+      setSource("database");
+      setError(unavailableProductIds.length ? `${unavailableProductIds.length} saved product(s) are unavailable and remain on this device.` : null);
+    }
     else if (source === "guest") setItems(getWishlistItems().map((item) => ({ ...item, isAvailable: true })));
-  }, [pendingGuestItems, source]);
+  }, [resolvedUserId, sessionState.isPending, source, userId]);
 
   const removeItem = useCallback(async (productId: string) => {
     if (source === "loading" || resolvedUserId !== userId || sessionState.isPending) throw new Error("Your wishlist is still loading.");
@@ -170,7 +206,7 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
       const response = await fetch(`/api/v1/wishlist/${encodeURIComponent(productId)}`, { method: "DELETE", credentials: "same-origin", cache: "no-store" });
       const parsed = wishlistResponseSchema.safeParse(await parseResponse(response));
       if (!parsed.success) throw new Error("The wishlist service returned an invalid response.");
-      setItems(combine(parsed.data.wishlist.items, pendingGuestItems));
+      setItems(mergeWishlistDisplayItems(parsed.data.wishlist.items, pendingGuestItems));
       return;
     }
     if (source !== "guest") throw new Error(error ?? "Your wishlist is unavailable.");
@@ -192,7 +228,7 @@ export default function WishlistProvider({ children }: { children: ReactNode }) 
       });
       const parsed = wishlistResponseSchema.safeParse(await parseResponse(response));
       if (!parsed.success) throw new Error("The wishlist service returned an invalid response.");
-      setItems(combine(parsed.data.wishlist.items, pendingGuestItems));
+      setItems(mergeWishlistDisplayItems(parsed.data.wishlist.items, pendingGuestItems));
       return true;
     }
     if (source !== "guest") throw new Error(error ?? "Your wishlist is unavailable.");

@@ -17,7 +17,7 @@ async function unblockCustomer(request: Request, { params }: Context) {
   });
   if (!customer) return NextResponse.json({ error: "Customer not found." }, { status: 404 });
   const profileBefore = customer.customerProfile;
-  if (profileBefore?.status !== "BLOCKED") return NextResponse.json({ error: "This customer is not blocked." }, { status: 409 });
+  if (profileBefore?.status !== "BLOCKED") return NextResponse.json({ error: profileBefore?.status === "DELETED" ? "Deleted customer accounts cannot be reactivated." : "This customer is not blocked." }, { status: 409 });
 
   const changed = await prisma.$transaction(async (tx) => {
     const stillCustomerOnly = await tx.user.findFirst({ where: { id, ...customerOnlyWhere }, select: { id: true } });

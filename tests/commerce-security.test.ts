@@ -3,9 +3,10 @@ import test from "node:test";
 import { getCheckoutConfig } from "../lib/checkout-config";
 import { getGoogleAccountLinkingOptions, getGoogleOAuthConfig, hasPartialGoogleOAuthConfig } from "../lib/google-oauth-config";
 import { acquireOAuthRequest, getCustomerOAuthErrorMessage, getCustomerOAuthFailure, getGoogleAuthorizationUrl } from "../lib/google-oauth-flow";
+import { canDeleteCustomerAccount, createCustomerTombstoneIdentity } from "../lib/customer-deletion-policy";
 import { checkoutRequestSchema } from "../lib/checkout-validation";
 import { canRecoverGuestOrderAccess, createGuestOrderToken, hashGuestOrderToken, isGuestOrderProofFormatValid, isGuestOrderProofUsable, isGuestOrderViewUsable } from "../lib/guest-order-access";
-import { addWishlistItemSchema, canRetryWishlistMergeForAccount, mergeWishlistSchema } from "../lib/wishlist-validation";
+import { addWishlistItemSchema, canRetryWishlistMergeForAccount, deduplicateWishlistItemsById, mergeWishlistDisplayItems, mergeWishlistSchema } from "../lib/wishlist-validation";
 import { evaluateRateLimit, getClientIpForRateLimit, GUEST_RATE_LIMIT_POLICIES, guestRateLimitKeyHash } from "../lib/guest-order-rate-limit-policy";
 import { withSerializableRetry } from "../lib/serializable-retry";
 import { checkoutIdempotencyKey, checkoutRequestHash, isCheckoutRequestReplay } from "../lib/checkout-idempotency";
@@ -49,9 +50,27 @@ test("Google OAuth eligibility rejects Admin, inactive, blocked, and non-custome
   assert.equal(getCustomerOAuthFailure({ ...customer, scopes: ["CUSTOMER", "ADMIN"] }), "admin");
   assert.equal(getCustomerOAuthFailure({ ...customer, isActive: false }), "inactive");
   assert.equal(getCustomerOAuthFailure({ ...customer, status: "BLOCKED" }), "blocked");
+  assert.equal(getCustomerOAuthFailure({ ...customer, status: "DELETED", isActive: false, emailVerified: false }), "deleted");
   assert.equal(getCustomerOAuthFailure({ ...customer, customerProfileExists: false }), "provisioning");
   assert.equal(getCustomerOAuthFailure({ ...customer, scopes: [] }), "not_customer");
   assert.equal(getCustomerOAuthFailure({ ...customer, userExists: false }), "not_customer");
+});
+
+test("customer account deletion is restricted to active customer-only non-protected accounts", () => {
+  const eligible = { isActive: true, isProtectedSuperAdmin: false, scopes: ["CUSTOMER"] as const, customerStatus: "ACTIVE" as const };
+  assert.equal(canDeleteCustomerAccount(eligible), true);
+  assert.equal(canDeleteCustomerAccount({ ...eligible, customerStatus: "DELETED" }), false);
+  assert.equal(canDeleteCustomerAccount({ ...eligible, customerStatus: "BLOCKED" }), true);
+  assert.equal(canDeleteCustomerAccount({ ...eligible, scopes: ["CUSTOMER", "ADMIN"] }), false);
+  assert.equal(canDeleteCustomerAccount({ ...eligible, isProtectedSuperAdmin: true }), false);
+  assert.equal(canDeleteCustomerAccount({ ...eligible, isActive: false }), false);
+});
+
+test("account deletion produces a non-reversible anonymized identity", () => {
+  const first = createCustomerTombstoneIdentity("customer-id");
+  assert.deepEqual(first, { name: "Deleted Customer", email: createCustomerTombstoneIdentity("customer-id").email, emailVerified: false, image: null, isActive: false });
+  assert.match(first.email, /^deleted-[a-f0-9]{64}@deleted\.invalid$/);
+  assert.notEqual(first.email, "customer@example.test");
 });
 
 test("Google OAuth callback errors map to safe messages without echoing provider text", () => {
@@ -111,6 +130,31 @@ test("failed wishlist sync remains bound to its originating account across accou
   assert.equal(canRetryWishlistMergeForAccount(null, "customer-a"), true);
   assert.equal(canRetryWishlistMergeForAccount("customer-a", "customer-a"), true);
   assert.equal(canRetryWishlistMergeForAccount("customer-a", "customer-b"), false);
+});
+
+test("wishlist merge keeps existing customer items, avoids duplicates, and marks unavailable guest products", () => {
+  const server = [
+    { id: "existing", productId: "existing", title: "Existing", isAvailable: true },
+    { id: "already-saved", productId: "already-saved", title: "Already saved", isAvailable: true },
+  ];
+  const guest = [
+    { id: "already-saved", title: "Guest duplicate" },
+    { id: "new-item", title: "New item" },
+    { id: "removed-product", title: "Removed product" },
+  ];
+  const displayed = mergeWishlistDisplayItems(server, guest, ["removed-product"]);
+  assert.deepEqual(displayed.map(({ id }) => id), ["existing", "already-saved", "new-item", "removed-product"]);
+  assert.equal(displayed.find(({ id }) => id === "new-item")?.isAvailable, true);
+  assert.equal(displayed.find(({ id }) => id === "removed-product")?.isAvailable, false);
+});
+
+test("guest Wishlist payload deduplicates product identity without changing its merge identity", () => {
+  const guestItems = [
+    { id: "product-a", title: "First copy" },
+    { id: "product-a", title: "Duplicate copy" },
+    { id: "product-b", title: "Another product" },
+  ];
+  assert.deepEqual(deduplicateWishlistItemsById(guestItems), [guestItems[0], guestItems[2]]);
 });
 
 test("guest order rate limits bound proof guessing per order and per client", async () => {
@@ -176,7 +220,8 @@ test("duplicate checkout operation keys resolve to one owner-scoped order identi
 
 test("wishlist validation deduplicates identity and rejects malformed merge input", () => {
   assert.equal(addWishlistItemSchema.safeParse({ productId: "product-1" }).success, true);
-  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["product-1", "product-2"] }).success, true);
-  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["product-1", "product-1"] }).success, false);
-  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["x".repeat(50)] }).success, false);
+  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["product-1", "product-2"], expectedUserId: "customer-a" }).success, true);
+  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["product-1", "product-1"], expectedUserId: "customer-a" }).success, false);
+  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["x".repeat(50)], expectedUserId: "customer-a" }).success, false);
+  assert.equal(mergeWishlistSchema.safeParse({ productIds: ["product-1"] }).success, false);
 });

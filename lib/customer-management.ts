@@ -10,10 +10,13 @@ export const customerOnlyWhere = {
   },
 } satisfies Prisma.UserWhereInput;
 
-export function customerStatusWhere(status: "ACTIVE" | "BLOCKED" | "ALL") {
+export function customerStatusWhere(status: "ACTIVE" | "BLOCKED" | "DELETED" | "ALL") {
   if (status === "ALL") return {} satisfies Prisma.UserWhereInput;
   if (status === "BLOCKED") {
     return { customerProfile: { is: { status: "BLOCKED" } } } satisfies Prisma.UserWhereInput;
+  }
+  if (status === "DELETED") {
+    return { customerProfile: { is: { status: "DELETED" } } } satisfies Prisma.UserWhereInput;
   }
   return {
     OR: [

@@ -38,6 +38,21 @@ export type Account = Prisma.AccountModel
  */
 export type Verification = Prisma.VerificationModel
 /**
+ * Model CustomerAccountDeletionProof
+ * Short-lived, single-use authorization issued only after server-side reauthentication.
+ */
+export type CustomerAccountDeletionProof = Prisma.CustomerAccountDeletionProofModel
+/**
+ * Model CustomerAccountDeletionChallenge
+ * One-use OAuth state and PKCE material bound to the session starting Google reauthentication.
+ */
+export type CustomerAccountDeletionChallenge = Prisma.CustomerAccountDeletionChallengeModel
+/**
+ * Model CustomerAccountDeletionOtpChallenge
+ * Short-lived, HMAC-only verification codes for Google-only customer deletion.
+ */
+export type CustomerAccountDeletionOtpChallenge = Prisma.CustomerAccountDeletionOtpChallengeModel
+/**
  * Model Role
  *
  */

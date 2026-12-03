@@ -22,6 +22,7 @@ const customerOAuthMessages: Record<string, string> = {
   oauth_link_error: "This Google account could not be linked. Sign in with your existing method, then link Google from Account settings.",
   inactive: "This account is inactive. Contact support for help.",
   blocked: "This customer account is blocked. Contact support for help.",
+  deleted: "This customer account was permanently deleted and can no longer be used.",
   admin: "Admin and Staff accounts cannot sign in through customer authentication.",
   not_customer: "This account is not eligible for customer sign-in.",
   session: "Google sign-in could not create a session. Please try again.",
@@ -40,9 +41,10 @@ export function getCustomerOAuthFailure(input: {
   isActive: boolean;
   customerProfileExists: boolean;
   scopes: readonly ("ADMIN" | "CUSTOMER")[];
-  status: "ACTIVE" | "BLOCKED" | null | undefined;
+  status: "ACTIVE" | "BLOCKED" | "DELETED" | null | undefined;
 }) {
   if (!input.userExists) return "not_customer" as const;
+  if (input.status === "DELETED") return "deleted" as const;
   if (!input.emailVerified) return "email_not_verified" as const;
   if (!input.isActive) return "inactive" as const;
   if (input.scopes.includes("ADMIN")) return "admin" as const;

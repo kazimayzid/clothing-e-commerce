@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Jost } from "next/font/google";
 import "./globals.css";
 import SonnerToaster from "@/components/providers/SonnerToaster";
+import CustomerSignOutTransitionProvider from "@/components/providers/CustomerSignOutTransitionProvider";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -37,7 +38,7 @@ export default function RootLayout({
         <SonnerToaster />
 
         <main className="flex-1">
-          {children}
+          <CustomerSignOutTransitionProvider>{children}</CustomerSignOutTransitionProvider>
         </main>
 
       </body>

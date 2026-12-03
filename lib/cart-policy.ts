@@ -3,7 +3,7 @@ export type CartRoleScope = "ADMIN" | "CUSTOMER";
 export function canUseRegisteredCustomerCart(input: {
   isActive: boolean;
   scopes: readonly CartRoleScope[];
-  customerStatus?: "ACTIVE" | "BLOCKED" | null;
+  customerStatus?: "ACTIVE" | "BLOCKED" | "DELETED" | null;
 }) {
   return input.isActive
     && input.scopes.includes("CUSTOMER")

@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       where: {
         id: session.user.id,
         roles: { some: { role: { scope: "CUSTOMER" } }, none: { role: { scope: "ADMIN" } } },
-        customerProfile: { is: { status: "BLOCKED" } },
+        customerProfile: { is: { status: { in: ["BLOCKED", "DELETED"] } } },
       },
       select: { id: true },
     });

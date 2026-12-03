@@ -257,6 +257,7 @@ export default function AdminDashboardShell({
             />
           ) : activeView === "customers" ? (
             <AdminCustomersManagement
+              canReadOrders={isSuperAdmin || permissionKeys.includes("orders:read")}
               canUpdate={isSuperAdmin || permissionKeys.includes("customers:update")}
               canBlock={isSuperAdmin || permissionKeys.includes("customers:block")}
               canManageNotes={isSuperAdmin || permissionKeys.includes("customers:notes")}

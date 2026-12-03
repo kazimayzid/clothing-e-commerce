@@ -167,6 +167,7 @@ test("blocked or inactive customers cannot create sessions, but Admin and dual-s
   assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "ACTIVE", isActive: true }), false);
   assert.equal(shouldRejectCustomerSession({ scopes: ["ADMIN"], status: "BLOCKED", isActive: false }), false);
   assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER", "ADMIN"], status: "BLOCKED", isActive: false }), false);
+  assert.equal(shouldRejectCustomerSession({ scopes: ["CUSTOMER"], status: "DELETED", isActive: false }), true);
 });
 
 test("blocking revokes all target customer sessions and records the count in the audit callback", async () => {

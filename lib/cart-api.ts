@@ -43,6 +43,9 @@ export async function requireCustomerCartAccess(request: Request) {
   if (user.customerProfile?.status === "BLOCKED") {
     return { ok: false, response: cartJson({ error: "This customer account is blocked. Contact support for assistance.", code: "CUSTOMER_BLOCKED" }, 403) } as const;
   }
+  if (user.customerProfile?.status === "DELETED") {
+    return { ok: false, response: cartJson({ error: "This customer account has been permanently deleted.", code: "ACCOUNT_DELETED" }, 403) } as const;
+  }
 
   if (!canUseRegisteredCustomerCart({ isActive: user.isActive, scopes, customerStatus: user.customerProfile?.status })) {
     return { ok: false, response: cartJson({ error: "An active customer account is required to use a registered cart.", code: "CUSTOMER_ACCESS_REQUIRED" }, 403) } as const;

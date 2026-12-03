@@ -32,9 +32,10 @@ async function getCustomers(request: Request) {
   const pageWhere = { AND: [customerScope, customerStatusWhere(filters.status), search, registration] };
   const activeWhere = { AND: [customerScope, customerStatusWhere("ACTIVE")] };
   const blockedWhere = { AND: [customerScope, customerStatusWhere("BLOCKED")] };
+  const deletedWhere = { AND: [customerScope, customerStatusWhere("DELETED")] };
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
 
-  const [users, total, totalCustomers, activeCustomers, blockedCustomers, newCustomers] = await Promise.all([
+  const [users, total, totalCustomers, activeCustomers, blockedCustomers, deletedCustomers, newCustomers] = await Promise.all([
     prisma.user.findMany({
       where: pageWhere,
       orderBy: filters.sort === "name" ? [{ name: filters.direction }, { id: "asc" }] : [{ createdAt: filters.direction }, { id: "asc" }],
@@ -53,7 +54,8 @@ async function getCustomers(request: Request) {
     prisma.user.count({ where: customerScope }),
     prisma.user.count({ where: activeWhere }),
     prisma.user.count({ where: blockedWhere }),
-    prisma.user.count({ where: { AND: [customerScope, { createdAt: { gte: thirtyDaysAgo } }] } }),
+    prisma.user.count({ where: deletedWhere }),
+    prisma.user.count({ where: { AND: [customerScope, customerStatusWhere("ACTIVE"), { createdAt: { gte: thirtyDaysAgo } }] } }),
   ]);
 
   return NextResponse.json({
@@ -67,7 +69,7 @@ async function getCustomers(request: Request) {
       status: user.customerProfile?.status ?? "ACTIVE",
     })),
     pagination: { page: filters.page, pageSize: filters.pageSize, total, totalPages: Math.ceil(total / filters.pageSize) },
-    stats: { total: totalCustomers, active: activeCustomers, blocked: blockedCustomers, newLast30Days: newCustomers },
+    stats: { total: totalCustomers, active: activeCustomers, blocked: blockedCustomers, deleted: deletedCustomers, newLast30Days: newCustomers },
   }, { headers: { "Cache-Control": "private, no-store" } });
 }
 

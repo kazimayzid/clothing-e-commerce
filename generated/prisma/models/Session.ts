@@ -207,6 +207,9 @@ export type SessionWhereInput = {
   userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
   userId?: Prisma.StringFilter<"Session"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofListRelationFilter
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeListRelationFilter
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeListRelationFilter
 }
 
 export type SessionOrderByWithRelationInput = {
@@ -219,6 +222,9 @@ export type SessionOrderByWithRelationInput = {
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofOrderByRelationAggregateInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeOrderByRelationAggregateInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeOrderByRelationAggregateInput
 }
 
 export type SessionWhereUniqueInput = Prisma.AtLeast<{
@@ -234,6 +240,9 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<{
   userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
   userId?: Prisma.StringFilter<"Session"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofListRelationFilter
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeListRelationFilter
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeListRelationFilter
 }, "id" | "token">
 
 export type SessionOrderByWithAggregationInput = {
@@ -273,6 +282,9 @@ export type SessionCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutSessionInput
 }
 
 export type SessionUncheckedCreateInput = {
@@ -284,6 +296,9 @@ export type SessionUncheckedCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   userId: string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type SessionUpdateInput = {
@@ -295,6 +310,9 @@ export type SessionUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutSessionNestedInput
 }
 
 export type SessionUncheckedUpdateInput = {
@@ -306,6 +324,9 @@ export type SessionUncheckedUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type SessionCreateManyInput = {
@@ -383,6 +404,11 @@ export type SessionMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
 }
 
+export type SessionScalarRelationFilter = {
+  is?: Prisma.SessionWhereInput
+  isNot?: Prisma.SessionWhereInput
+}
+
 export type SessionCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.SessionCreateWithoutUserInput, Prisma.SessionUncheckedCreateWithoutUserInput> | Prisma.SessionCreateWithoutUserInput[] | Prisma.SessionUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.SessionCreateOrConnectWithoutUserInput | Prisma.SessionCreateOrConnectWithoutUserInput[]
@@ -425,6 +451,48 @@ export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
 }
 
+export type SessionCreateNestedOneWithoutCustomerDeletionProofsInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionProofsInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionProofsInput
+  connect?: Prisma.SessionWhereUniqueInput
+}
+
+export type SessionUpdateOneRequiredWithoutCustomerDeletionProofsNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionProofsInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionProofsInput
+  upsert?: Prisma.SessionUpsertWithoutCustomerDeletionProofsInput
+  connect?: Prisma.SessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SessionUpdateToOneWithWhereWithoutCustomerDeletionProofsInput, Prisma.SessionUpdateWithoutCustomerDeletionProofsInput>, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionProofsInput>
+}
+
+export type SessionCreateNestedOneWithoutCustomerDeletionChallengesInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionChallengesInput
+  connect?: Prisma.SessionWhereUniqueInput
+}
+
+export type SessionUpdateOneRequiredWithoutCustomerDeletionChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionChallengesInput
+  upsert?: Prisma.SessionUpsertWithoutCustomerDeletionChallengesInput
+  connect?: Prisma.SessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SessionUpdateToOneWithWhereWithoutCustomerDeletionChallengesInput, Prisma.SessionUpdateWithoutCustomerDeletionChallengesInput>, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+}
+
+export type SessionCreateNestedOneWithoutCustomerDeletionOtpChallengesInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionOtpChallengesInput
+  connect?: Prisma.SessionWhereUniqueInput
+}
+
+export type SessionUpdateOneRequiredWithoutCustomerDeletionOtpChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  connectOrCreate?: Prisma.SessionCreateOrConnectWithoutCustomerDeletionOtpChallengesInput
+  upsert?: Prisma.SessionUpsertWithoutCustomerDeletionOtpChallengesInput
+  connect?: Prisma.SessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SessionUpdateToOneWithWhereWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUpdateWithoutCustomerDeletionOtpChallengesInput>, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
+}
+
 export type SessionCreateWithoutUserInput = {
   id: string
   expiresAt: Date | string
@@ -433,6 +501,9 @@ export type SessionCreateWithoutUserInput = {
   updatedAt?: Date | string
   ipAddress?: string | null
   userAgent?: string | null
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutSessionInput
 }
 
 export type SessionUncheckedCreateWithoutUserInput = {
@@ -443,6 +514,9 @@ export type SessionUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   ipAddress?: string | null
   userAgent?: string | null
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type SessionCreateOrConnectWithoutUserInput = {
@@ -485,6 +559,210 @@ export type SessionScalarWhereInput = {
   userId?: Prisma.StringFilter<"Session"> | string
 }
 
+export type SessionCreateWithoutCustomerDeletionProofsInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutSessionInput
+}
+
+export type SessionUncheckedCreateWithoutCustomerDeletionProofsInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  userId: string
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type SessionCreateOrConnectWithoutCustomerDeletionProofsInput = {
+  where: Prisma.SessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionProofsInput>
+}
+
+export type SessionUpsertWithoutCustomerDeletionProofsInput = {
+  update: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionProofsInput>
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionProofsInput>
+  where?: Prisma.SessionWhereInput
+}
+
+export type SessionUpdateToOneWithWhereWithoutCustomerDeletionProofsInput = {
+  where?: Prisma.SessionWhereInput
+  data: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionProofsInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionProofsInput>
+}
+
+export type SessionUpdateWithoutCustomerDeletionProofsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionUncheckedUpdateWithoutCustomerDeletionProofsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionCreateWithoutCustomerDeletionChallengesInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutSessionInput
+}
+
+export type SessionUncheckedCreateWithoutCustomerDeletionChallengesInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  userId: string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type SessionCreateOrConnectWithoutCustomerDeletionChallengesInput = {
+  where: Prisma.SessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionChallengesInput>
+}
+
+export type SessionUpsertWithoutCustomerDeletionChallengesInput = {
+  update: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  where?: Prisma.SessionWhereInput
+}
+
+export type SessionUpdateToOneWithWhereWithoutCustomerDeletionChallengesInput = {
+  where?: Prisma.SessionWhereInput
+  data: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionChallengesInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+}
+
+export type SessionUpdateWithoutCustomerDeletionChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionUncheckedUpdateWithoutCustomerDeletionChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionCreateWithoutCustomerDeletionOtpChallengesInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  user: Prisma.UserCreateNestedOneWithoutSessionsInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutSessionInput
+}
+
+export type SessionUncheckedCreateWithoutCustomerDeletionOtpChallengesInput = {
+  id: string
+  expiresAt: Date | string
+  token: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  userId: string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutSessionInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type SessionCreateOrConnectWithoutCustomerDeletionOtpChallengesInput = {
+  where: Prisma.SessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+}
+
+export type SessionUpsertWithoutCustomerDeletionOtpChallengesInput = {
+  update: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
+  create: Prisma.XOR<Prisma.SessionCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  where?: Prisma.SessionWhereInput
+}
+
+export type SessionUpdateToOneWithWhereWithoutCustomerDeletionOtpChallengesInput = {
+  where?: Prisma.SessionWhereInput
+  data: Prisma.XOR<Prisma.SessionUpdateWithoutCustomerDeletionOtpChallengesInput, Prisma.SessionUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
+}
+
+export type SessionUpdateWithoutCustomerDeletionOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutSessionNestedInput
+}
+
+export type SessionUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  token?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutSessionNestedInput
+}
+
 export type SessionCreateManyUserInput = {
   id: string
   expiresAt: Date | string
@@ -503,6 +781,9 @@ export type SessionUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutSessionNestedInput
 }
 
 export type SessionUncheckedUpdateWithoutUserInput = {
@@ -513,6 +794,9 @@ export type SessionUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutSessionNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type SessionUncheckedUpdateManyWithoutUserInput = {
@@ -526,6 +810,53 @@ export type SessionUncheckedUpdateManyWithoutUserInput = {
 }
 
 
+/**
+ * Count Type SessionCountOutputType
+ */
+
+export type SessionCountOutputType = {
+  customerDeletionProofs: number
+  customerDeletionChallenges: number
+  customerDeletionOtpChallenges: number
+}
+
+export type SessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  customerDeletionProofs?: boolean | SessionCountOutputTypeCountCustomerDeletionProofsArgs
+  customerDeletionChallenges?: boolean | SessionCountOutputTypeCountCustomerDeletionChallengesArgs
+  customerDeletionOtpChallenges?: boolean | SessionCountOutputTypeCountCustomerDeletionOtpChallengesArgs
+}
+
+/**
+ * SessionCountOutputType without action
+ */
+export type SessionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionCountOutputType
+   */
+  select?: Prisma.SessionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SessionCountOutputType without action
+ */
+export type SessionCountOutputTypeCountCustomerDeletionProofsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionProofWhereInput
+}
+
+/**
+ * SessionCountOutputType without action
+ */
+export type SessionCountOutputTypeCountCustomerDeletionChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionChallengeWhereInput
+}
+
+/**
+ * SessionCountOutputType without action
+ */
+export type SessionCountOutputTypeCountCustomerDeletionOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionOtpChallengeWhereInput
+}
+
 
 export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -537,6 +868,10 @@ export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userAgent?: boolean
   userId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  customerDeletionProofs?: boolean | Prisma.Session$customerDeletionProofsArgs<ExtArgs>
+  customerDeletionChallenges?: boolean | Prisma.Session$customerDeletionChallengesArgs<ExtArgs>
+  customerDeletionOtpChallenges?: boolean | Prisma.Session$customerDeletionOtpChallengesArgs<ExtArgs>
+  _count?: boolean | Prisma.SessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
 export type SessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -577,6 +912,10 @@ export type SessionSelectScalar = {
 export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "expiresAt" | "token" | "createdAt" | "updatedAt" | "ipAddress" | "userAgent" | "userId", ExtArgs["result"]["session"]>
 export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  customerDeletionProofs?: boolean | Prisma.Session$customerDeletionProofsArgs<ExtArgs>
+  customerDeletionChallenges?: boolean | Prisma.Session$customerDeletionChallengesArgs<ExtArgs>
+  customerDeletionOtpChallenges?: boolean | Prisma.Session$customerDeletionOtpChallengesArgs<ExtArgs>
+  _count?: boolean | Prisma.SessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -589,6 +928,9 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Session"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    customerDeletionProofs: Prisma.$CustomerAccountDeletionProofPayload<ExtArgs>[]
+    customerDeletionChallenges: Prisma.$CustomerAccountDeletionChallengePayload<ExtArgs>[]
+    customerDeletionOtpChallenges: Prisma.$CustomerAccountDeletionOtpChallengePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -994,6 +1336,9 @@ readonly fields: SessionFieldRefs;
 export interface Prisma__SessionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  customerDeletionProofs<T extends Prisma.Session$customerDeletionProofsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$customerDeletionProofsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerDeletionChallenges<T extends Prisma.Session$customerDeletionChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$customerDeletionChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerDeletionOtpChallenges<T extends Prisma.Session$customerDeletionOtpChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Session$customerDeletionOtpChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionOtpChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1429,6 +1774,78 @@ export type SessionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Sessions to delete.
    */
   limit?: number
+}
+
+/**
+ * Session.customerDeletionProofs
+ */
+export type Session$customerDeletionProofsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionProof
+   */
+  select?: Prisma.CustomerAccountDeletionProofSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionProof
+   */
+  omit?: Prisma.CustomerAccountDeletionProofOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionProofInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionProofWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionProofOrderByWithRelationInput | Prisma.CustomerAccountDeletionProofOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionProofWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionProofScalarFieldEnum | Prisma.CustomerAccountDeletionProofScalarFieldEnum[]
+}
+
+/**
+ * Session.customerDeletionChallenges
+ */
+export type Session$customerDeletionChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionChallenge
+   */
+  select?: Prisma.CustomerAccountDeletionChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionChallenge
+   */
+  omit?: Prisma.CustomerAccountDeletionChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionChallengeInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionChallengeWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionChallengeOrderByWithRelationInput | Prisma.CustomerAccountDeletionChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionChallengeScalarFieldEnum | Prisma.CustomerAccountDeletionChallengeScalarFieldEnum[]
+}
+
+/**
+ * Session.customerDeletionOtpChallenges
+ */
+export type Session$customerDeletionOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionOtpChallenge
+   */
+  select?: Prisma.CustomerAccountDeletionOtpChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionOtpChallenge
+   */
+  omit?: Prisma.CustomerAccountDeletionOtpChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionOtpChallengeInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionOtpChallengeWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionOtpChallengeOrderByWithRelationInput | Prisma.CustomerAccountDeletionOtpChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionOtpChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionOtpChallengeScalarFieldEnum | Prisma.CustomerAccountDeletionOtpChallengeScalarFieldEnum[]
 }
 
 /**

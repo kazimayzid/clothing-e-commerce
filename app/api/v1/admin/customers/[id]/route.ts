@@ -10,6 +10,8 @@ type Context = { params: Promise<{ id: string }> };
 async function getCustomer(_request: Request, { params }: Context) {
   const authorization = await requireAdminApiPermission("customers:read");
   if ("response" in authorization) return authorization.response;
+  const orderAuthorization = await requireAdminApiPermission("orders:read");
+  const canReadOrders = !("response" in orderAuthorization);
   const { id } = await params;
   const customer = await prisma.user.findFirst({
     where: { id, ...customerOnlyWhere },
@@ -19,11 +21,16 @@ async function getCustomer(_request: Request, { params }: Context) {
       email: true,
       emailVerified: true,
       createdAt: true,
-      customerProfile: { select: { phone: true, status: true, blockedAt: true, blockReason: true } },
+      customerProfile: { select: { phone: true, status: true, blockedAt: true, blockReason: true, deletedAt: true } },
       customerAddresses: { orderBy: [{ isDefault: "desc" }, { createdAt: "desc" }] },
     },
   });
   if (!customer) return NextResponse.json({ error: "Customer not found." }, { status: 404 });
+  const orders = canReadOrders ? await prisma.order.findMany({
+    where: { userId: id },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, orderNumber: true, status: true, paymentStatus: true, total: true, currency: true, createdAt: true, contactName: true, contactEmail: true, contactPhone: true, shippingName: true, shippingPhone: true, shippingCountry: true, shippingState: true, shippingCity: true, shippingPostalCode: true, shippingAddressLine1: true, shippingAddressLine2: true, items: { orderBy: { createdAt: "asc" }, select: { id: true, productTitle: true, productSlug: true, productImageUrl: true, sku: true, variantName: true, quantity: true, unitPrice: true, lineTotal: true } } },
+  }) : [];
   const activity = await prisma.adminAuditLog.findMany({
     where: { targetType: "CUSTOMER", targetId: id, success: true },
     orderBy: { createdAt: "desc" },
@@ -41,7 +48,10 @@ async function getCustomer(_request: Request, { params }: Context) {
       status: customer.customerProfile?.status ?? "ACTIVE",
       blockedAt: customer.customerProfile?.blockedAt?.toISOString() ?? null,
       blockReason: customer.customerProfile?.blockReason ?? null,
+      deletedAt: customer.customerProfile?.deletedAt?.toISOString() ?? null,
       addresses: customer.customerAddresses.map((address) => ({ ...address, createdAt: address.createdAt.toISOString(), updatedAt: address.updatedAt.toISOString() })),
+      orders: orders.map((order) => ({ ...order, total: Number(order.total.toFixed(2)), createdAt: order.createdAt.toISOString(), itemCount: order.items.length, items: order.items.map((item) => ({ ...item, unitPrice: Number(item.unitPrice.toFixed(2)), lineTotal: Number(item.lineTotal.toFixed(2)) })) })),
+      ordersVisible: canReadOrders,
       activity: activity.map((entry) => ({ ...entry, createdAt: entry.createdAt.toISOString() })),
     },
   }, { headers: { "Cache-Control": "private, no-store" } });
@@ -58,6 +68,7 @@ async function updateCustomer(request: Request, { params }: Context) {
     select: { id: true, name: true, email: true, customerProfile: { select: { phone: true, status: true } } },
   });
   if (!before) return NextResponse.json({ error: "Customer not found." }, { status: 404 });
+  if (before.customerProfile?.status === "DELETED") return NextResponse.json({ error: "Deleted customer accounts cannot be edited or reactivated." }, { status: 409 });
 
   const name = parsed.data.name;
   const phone = parsed.data.phone === "" ? null : parsed.data.phone;

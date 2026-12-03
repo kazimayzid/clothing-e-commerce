@@ -215,6 +215,9 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofListRelationFilter
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeListRelationFilter
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
   sentAdminInvitations?: Prisma.AdminInvitationListRelationFilter
@@ -250,6 +253,9 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofOrderByRelationAggregateInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeOrderByRelationAggregateInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
   sentAdminInvitations?: Prisma.AdminInvitationOrderByRelationAggregateInput
@@ -288,6 +294,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofListRelationFilter
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeListRelationFilter
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
   sentAdminInvitations?: Prisma.AdminInvitationListRelationFilter
@@ -353,6 +362,9 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -388,6 +400,9 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -423,6 +438,9 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -458,6 +476,9 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -606,6 +627,48 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutAccountsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
+}
+
+export type UserCreateNestedOneWithoutCustomerDeletionProofsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionProofsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionProofsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCustomerDeletionProofsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionProofsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionProofsInput
+  upsert?: Prisma.UserUpsertWithoutCustomerDeletionProofsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCustomerDeletionProofsInput, Prisma.UserUpdateWithoutCustomerDeletionProofsInput>, Prisma.UserUncheckedUpdateWithoutCustomerDeletionProofsInput>
+}
+
+export type UserCreateNestedOneWithoutCustomerDeletionChallengesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCustomerDeletionChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionChallengesInput
+  upsert?: Prisma.UserUpsertWithoutCustomerDeletionChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCustomerDeletionChallengesInput, Prisma.UserUpdateWithoutCustomerDeletionChallengesInput>, Prisma.UserUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+}
+
+export type UserCreateNestedOneWithoutCustomerDeletionOtpChallengesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionOtpChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCustomerDeletionOtpChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomerDeletionOtpChallengesInput
+  upsert?: Prisma.UserUpsertWithoutCustomerDeletionOtpChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUpdateWithoutCustomerDeletionOtpChallengesInput>, Prisma.UserUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
 }
 
 export type UserCreateNestedOneWithoutCustomerProfileInput = {
@@ -926,6 +989,9 @@ export type UserCreateWithoutSessionsInput = {
   isProtectedSuperAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -960,6 +1026,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   isProtectedSuperAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1010,6 +1079,9 @@ export type UserUpdateWithoutSessionsInput = {
   isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1044,6 +1116,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1079,6 +1154,9 @@ export type UserCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
   acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
@@ -1113,6 +1191,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
@@ -1163,6 +1244,9 @@ export type UserUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
@@ -1197,6 +1281,501 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCustomerDeletionProofsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCustomerDeletionProofsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCustomerDeletionProofsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionProofsInput>
+}
+
+export type UserUpsertWithoutCustomerDeletionProofsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionProofsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionProofsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCustomerDeletionProofsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionProofsInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionProofsInput>
+}
+
+export type UserUpdateWithoutCustomerDeletionProofsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCustomerDeletionProofsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCustomerDeletionChallengesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCustomerDeletionChallengesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCustomerDeletionChallengesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionChallengesInput>
+}
+
+export type UserUpsertWithoutCustomerDeletionChallengesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionChallengesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCustomerDeletionChallengesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionChallengesInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionChallengesInput>
+}
+
+export type UserUpdateWithoutCustomerDeletionChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCustomerDeletionChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUncheckedUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserCreateWithoutCustomerDeletionOtpChallengesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutCustomerDeletionOtpChallengesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  isActive?: boolean
+  isProtectedSuperAdmin?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutUserInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUncheckedCreateNestedManyWithoutRemovedByInput
+  createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  stagedProductImages?: Prisma.ProductImageUncheckedCreateNestedManyWithoutUploadedByInput
+  customerProfile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUncheckedCreateNestedManyWithoutBlockedByInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutUserInput
+  customerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdCustomerNotes?: Prisma.CustomerNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  wishlist?: Prisma.WishlistUncheckedCreateNestedOneWithoutUserInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  productImageAssets?: Prisma.ProductImageAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutCustomerInput
+  couponUsage?: Prisma.CouponCustomerUsageUncheckedCreateNestedManyWithoutCustomerInput
+  couponAssignments?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutUserInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutCustomerDeletionOtpChallengesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+}
+
+export type UserUpsertWithoutCustomerDeletionOtpChallengesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedCreateWithoutCustomerDeletionOtpChallengesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCustomerDeletionOtpChallengesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCustomerDeletionOtpChallengesInput, Prisma.UserUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput>
+}
+
+export type UserUpdateWithoutCustomerDeletionOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
+  acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
+  adminAccessRemovals?: Prisma.AdminAccessRemovalUpdateManyWithoutUserNestedInput
+  removedAdminAccesses?: Prisma.AdminAccessRemovalUpdateManyWithoutRemovedByNestedInput
+  createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  stagedProductImages?: Prisma.ProductImageUpdateManyWithoutUploadedByNestedInput
+  customerProfile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  blockedCustomerProfiles?: Prisma.CustomerProfileUpdateManyWithoutBlockedByNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutUserNestedInput
+  customerNotes?: Prisma.CustomerNoteUpdateManyWithoutCustomerNestedInput
+  createdCustomerNotes?: Prisma.CustomerNoteUpdateManyWithoutCreatedByNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  wishlist?: Prisma.WishlistUpdateOneWithoutUserNestedInput
+  cartMergeReceipts?: Prisma.CartMergeReceiptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  productImageAssets?: Prisma.ProductImageAssetUpdateManyWithoutUploadedByNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutCustomerNestedInput
+  couponUsage?: Prisma.CouponCustomerUsageUpdateManyWithoutCustomerNestedInput
+  couponAssignments?: Prisma.CouponAssignmentUpdateManyWithoutUserNestedInput
+  couponAssignmentsCreated?: Prisma.CouponAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCustomerDeletionOtpChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isProtectedSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
@@ -1231,6 +1810,9 @@ export type UserCreateWithoutCustomerProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -1265,6 +1847,9 @@ export type UserUncheckedCreateWithoutCustomerProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1304,6 +1889,9 @@ export type UserCreateWithoutBlockedCustomerProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -1338,6 +1926,9 @@ export type UserUncheckedCreateWithoutBlockedCustomerProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1388,6 +1979,9 @@ export type UserUpdateWithoutCustomerProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1422,6 +2016,9 @@ export type UserUncheckedUpdateWithoutCustomerProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1467,6 +2064,9 @@ export type UserUpdateWithoutBlockedCustomerProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1501,6 +2101,9 @@ export type UserUncheckedUpdateWithoutBlockedCustomerProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1535,6 +2138,9 @@ export type UserCreateWithoutCustomerAddressesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -1569,6 +2175,9 @@ export type UserUncheckedCreateWithoutCustomerAddressesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1619,6 +2228,9 @@ export type UserUpdateWithoutCustomerAddressesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1653,6 +2265,9 @@ export type UserUncheckedUpdateWithoutCustomerAddressesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1687,6 +2302,9 @@ export type UserCreateWithoutCustomerNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -1721,6 +2339,9 @@ export type UserUncheckedCreateWithoutCustomerNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1760,6 +2381,9 @@ export type UserCreateWithoutCreatedCustomerNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -1794,6 +2418,9 @@ export type UserUncheckedCreateWithoutCreatedCustomerNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -1844,6 +2471,9 @@ export type UserUpdateWithoutCustomerNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1878,6 +2508,9 @@ export type UserUncheckedUpdateWithoutCustomerNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1923,6 +2556,9 @@ export type UserUpdateWithoutCreatedCustomerNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -1957,6 +2593,9 @@ export type UserUncheckedUpdateWithoutCreatedCustomerNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -1991,6 +2630,9 @@ export type UserCreateWithoutSentAdminInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
@@ -2025,6 +2667,9 @@ export type UserUncheckedCreateWithoutSentAdminInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
@@ -2064,6 +2709,9 @@ export type UserCreateWithoutAcceptedAdminInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -2098,6 +2746,9 @@ export type UserUncheckedCreateWithoutAcceptedAdminInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -2148,6 +2799,9 @@ export type UserUpdateWithoutSentAdminInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
@@ -2182,6 +2836,9 @@ export type UserUncheckedUpdateWithoutSentAdminInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
@@ -2227,6 +2884,9 @@ export type UserUpdateWithoutAcceptedAdminInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -2261,6 +2921,9 @@ export type UserUncheckedUpdateWithoutAcceptedAdminInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -2295,6 +2958,9 @@ export type UserCreateWithoutAdminAccessRemovalsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -2329,6 +2995,9 @@ export type UserUncheckedCreateWithoutAdminAccessRemovalsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -2368,6 +3037,9 @@ export type UserCreateWithoutRemovedAdminAccessesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -2402,6 +3074,9 @@ export type UserUncheckedCreateWithoutRemovedAdminAccessesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -2452,6 +3127,9 @@ export type UserUpdateWithoutAdminAccessRemovalsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -2486,6 +3164,9 @@ export type UserUncheckedUpdateWithoutAdminAccessRemovalsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -2531,6 +3212,9 @@ export type UserUpdateWithoutRemovedAdminAccessesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -2565,6 +3249,9 @@ export type UserUncheckedUpdateWithoutRemovedAdminAccessesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -2599,6 +3286,9 @@ export type UserCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
   acceptedAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutAcceptedUserInput
@@ -2633,6 +3323,9 @@ export type UserUncheckedCreateWithoutRolesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutAcceptedUserInput
@@ -2683,6 +3376,9 @@ export type UserUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutAcceptedUserNestedInput
@@ -2717,6 +3413,9 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   acceptedAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutAcceptedUserNestedInput
@@ -2751,6 +3450,9 @@ export type UserCreateWithoutCartInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -2785,6 +3487,9 @@ export type UserUncheckedCreateWithoutCartInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -2835,6 +3540,9 @@ export type UserUpdateWithoutCartInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -2869,6 +3577,9 @@ export type UserUncheckedUpdateWithoutCartInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -2903,6 +3614,9 @@ export type UserCreateWithoutCartMergeReceiptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -2937,6 +3651,9 @@ export type UserUncheckedCreateWithoutCartMergeReceiptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -2987,6 +3704,9 @@ export type UserUpdateWithoutCartMergeReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3021,6 +3741,9 @@ export type UserUncheckedUpdateWithoutCartMergeReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3055,6 +3778,9 @@ export type UserCreateWithoutWishlistInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3089,6 +3815,9 @@ export type UserUncheckedCreateWithoutWishlistInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3139,6 +3868,9 @@ export type UserUpdateWithoutWishlistInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3173,6 +3905,9 @@ export type UserUncheckedUpdateWithoutWishlistInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3207,6 +3942,9 @@ export type UserCreateWithoutOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3241,6 +3979,9 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3291,6 +4032,9 @@ export type UserUpdateWithoutOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3325,6 +4069,9 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3359,6 +4106,9 @@ export type UserCreateWithoutCreatedProductsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3393,6 +4143,9 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3443,6 +4196,9 @@ export type UserUpdateWithoutCreatedProductsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3477,6 +4233,9 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3511,6 +4270,9 @@ export type UserCreateWithoutStagedProductImagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3545,6 +4307,9 @@ export type UserUncheckedCreateWithoutStagedProductImagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3595,6 +4360,9 @@ export type UserUpdateWithoutStagedProductImagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3629,6 +4397,9 @@ export type UserUncheckedUpdateWithoutStagedProductImagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3663,6 +4434,9 @@ export type UserCreateWithoutProductImageAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3697,6 +4471,9 @@ export type UserUncheckedCreateWithoutProductImageAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3747,6 +4524,9 @@ export type UserUpdateWithoutProductImageAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3781,6 +4561,9 @@ export type UserUncheckedUpdateWithoutProductImageAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3815,6 +4598,9 @@ export type UserCreateWithoutCouponRedemptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -3849,6 +4635,9 @@ export type UserUncheckedCreateWithoutCouponRedemptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -3899,6 +4688,9 @@ export type UserUpdateWithoutCouponRedemptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -3933,6 +4725,9 @@ export type UserUncheckedUpdateWithoutCouponRedemptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -3967,6 +4762,9 @@ export type UserCreateWithoutCouponUsageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -4001,6 +4799,9 @@ export type UserUncheckedCreateWithoutCouponUsageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -4051,6 +4852,9 @@ export type UserUpdateWithoutCouponUsageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -4085,6 +4889,9 @@ export type UserUncheckedUpdateWithoutCouponUsageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -4119,6 +4926,9 @@ export type UserCreateWithoutCouponAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -4153,6 +4963,9 @@ export type UserUncheckedCreateWithoutCouponAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -4192,6 +5005,9 @@ export type UserCreateWithoutCouponAssignmentsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationCreateNestedManyWithoutInvitedByInput
@@ -4226,6 +5042,9 @@ export type UserUncheckedCreateWithoutCouponAssignmentsCreatedInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedCreateNestedManyWithoutUserInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -4276,6 +5095,9 @@ export type UserUpdateWithoutCouponAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -4310,6 +5132,9 @@ export type UserUncheckedUpdateWithoutCouponAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -4355,6 +5180,9 @@ export type UserUpdateWithoutCouponAssignmentsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUpdateManyWithoutInvitedByNestedInput
@@ -4389,6 +5217,9 @@ export type UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionProofs?: Prisma.CustomerAccountDeletionProofUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionChallenges?: Prisma.CustomerAccountDeletionChallengeUncheckedUpdateManyWithoutUserNestedInput
+  customerDeletionOtpChallenges?: Prisma.CustomerAccountDeletionOtpChallengeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   sentAdminInvitations?: Prisma.AdminInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -4419,6 +5250,9 @@ export type UserUncheckedUpdateWithoutCouponAssignmentsCreatedInput = {
 
 export type UserCountOutputType = {
   sessions: number
+  customerDeletionProofs: number
+  customerDeletionChallenges: number
+  customerDeletionOtpChallenges: number
   accounts: number
   roles: number
   sentAdminInvitations: number
@@ -4442,6 +5276,9 @@ export type UserCountOutputType = {
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  customerDeletionProofs?: boolean | UserCountOutputTypeCountCustomerDeletionProofsArgs
+  customerDeletionChallenges?: boolean | UserCountOutputTypeCountCustomerDeletionChallengesArgs
+  customerDeletionOtpChallenges?: boolean | UserCountOutputTypeCountCustomerDeletionOtpChallengesArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   roles?: boolean | UserCountOutputTypeCountRolesArgs
   sentAdminInvitations?: boolean | UserCountOutputTypeCountSentAdminInvitationsArgs
@@ -4478,6 +5315,27 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCustomerDeletionProofsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionProofWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCustomerDeletionChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionChallengeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCustomerDeletionOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerAccountDeletionOtpChallengeWhereInput
 }
 
 /**
@@ -4625,6 +5483,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  customerDeletionProofs?: boolean | Prisma.User$customerDeletionProofsArgs<ExtArgs>
+  customerDeletionChallenges?: boolean | Prisma.User$customerDeletionChallengesArgs<ExtArgs>
+  customerDeletionOtpChallenges?: boolean | Prisma.User$customerDeletionOtpChallengesArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   sentAdminInvitations?: boolean | Prisma.User$sentAdminInvitationsArgs<ExtArgs>
@@ -4689,6 +5550,9 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "isActive" | "isProtectedSuperAdmin" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  customerDeletionProofs?: boolean | Prisma.User$customerDeletionProofsArgs<ExtArgs>
+  customerDeletionChallenges?: boolean | Prisma.User$customerDeletionChallengesArgs<ExtArgs>
+  customerDeletionOtpChallenges?: boolean | Prisma.User$customerDeletionOtpChallengesArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   sentAdminInvitations?: boolean | Prisma.User$sentAdminInvitationsArgs<ExtArgs>
@@ -4720,6 +5584,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     sessions: Prisma.$SessionPayload<ExtArgs>[]
+    customerDeletionProofs: Prisma.$CustomerAccountDeletionProofPayload<ExtArgs>[]
+    customerDeletionChallenges: Prisma.$CustomerAccountDeletionChallengePayload<ExtArgs>[]
+    customerDeletionOtpChallenges: Prisma.$CustomerAccountDeletionOtpChallengePayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     roles: Prisma.$UserRolePayload<ExtArgs>[]
     sentAdminInvitations: Prisma.$AdminInvitationPayload<ExtArgs>[]
@@ -5148,6 +6015,9 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerDeletionProofs<T extends Prisma.User$customerDeletionProofsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customerDeletionProofsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerDeletionChallenges<T extends Prisma.User$customerDeletionChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customerDeletionChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerDeletionOtpChallenges<T extends Prisma.User$customerDeletionOtpChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customerDeletionOtpChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAccountDeletionOtpChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentAdminInvitations<T extends Prisma.User$sentAdminInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentAdminInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5622,6 +6492,78 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * User.customerDeletionProofs
+ */
+export type User$customerDeletionProofsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionProof
+   */
+  select?: Prisma.CustomerAccountDeletionProofSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionProof
+   */
+  omit?: Prisma.CustomerAccountDeletionProofOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionProofInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionProofWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionProofOrderByWithRelationInput | Prisma.CustomerAccountDeletionProofOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionProofWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionProofScalarFieldEnum | Prisma.CustomerAccountDeletionProofScalarFieldEnum[]
+}
+
+/**
+ * User.customerDeletionChallenges
+ */
+export type User$customerDeletionChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionChallenge
+   */
+  select?: Prisma.CustomerAccountDeletionChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionChallenge
+   */
+  omit?: Prisma.CustomerAccountDeletionChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionChallengeInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionChallengeWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionChallengeOrderByWithRelationInput | Prisma.CustomerAccountDeletionChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionChallengeScalarFieldEnum | Prisma.CustomerAccountDeletionChallengeScalarFieldEnum[]
+}
+
+/**
+ * User.customerDeletionOtpChallenges
+ */
+export type User$customerDeletionOtpChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccountDeletionOtpChallenge
+   */
+  select?: Prisma.CustomerAccountDeletionOtpChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccountDeletionOtpChallenge
+   */
+  omit?: Prisma.CustomerAccountDeletionOtpChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountDeletionOtpChallengeInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountDeletionOtpChallengeWhereInput
+  orderBy?: Prisma.CustomerAccountDeletionOtpChallengeOrderByWithRelationInput | Prisma.CustomerAccountDeletionOtpChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerAccountDeletionOtpChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerAccountDeletionOtpChallengeScalarFieldEnum | Prisma.CustomerAccountDeletionOtpChallengeScalarFieldEnum[]
 }
 
 /**

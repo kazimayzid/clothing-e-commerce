@@ -52,6 +52,16 @@ export function createGuestOrderAccessEmail(input: { to: string; orderNumber: st
   };
 }
 
+export function createCustomerDeletionOtpEmail(input: { to: string; otp: string }): EmailMessage {
+  const { to, otp } = input;
+  return {
+    to,
+    subject: "Verify your LuneCraft account deletion request",
+    html: emailLayout("Account deletion verification", `<p>A verification code was requested to permanently delete your LuneCraft customer account.</p><p style="padding:16px;background:#f5f5f4;font-family:monospace;font-size:28px;letter-spacing:.3em;text-align:center">${escapeHtml(otp)}</p><p>This code expires in five minutes. Do not share it with anyone, including LuneCraft support.</p><p>If you did not request account deletion, ignore this message. Your account will not be deleted unless the code is verified and you complete the final confirmation.</p>`),
+    text: `A verification code was requested to permanently delete your LuneCraft customer account.\n\nCode: ${otp}\n\nThis code expires in five minutes. Do not share it with anyone, including LuneCraft support. If you did not request account deletion, ignore this message. Your account will not be deleted unless the code is verified and you complete the final confirmation.`,
+  };
+}
+
 export function createPasswordResetEmail(input: { user: { name: string; email: string }; url: string }): EmailMessage {
   return {
     to: input.user.email,

@@ -401,6 +401,9 @@ export const ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
+  CustomerAccountDeletionProof: 'CustomerAccountDeletionProof',
+  CustomerAccountDeletionChallenge: 'CustomerAccountDeletionChallenge',
+  CustomerAccountDeletionOtpChallenge: 'CustomerAccountDeletionOtpChallenge',
   Role: 'Role',
   Permission: 'Permission',
   CustomerProfile: 'CustomerProfile',
@@ -448,7 +451,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "role" | "permission" | "customerProfile" | "customerAddress" | "customerNote" | "adminInvitation" | "adminAccessRemoval" | "adminAuditLog" | "adminInvitationRole" | "userRole" | "rolePermission" | "cart" | "cartItem" | "cartMergeReceipt" | "wishlist" | "wishlistItem" | "guestCheckoutSession" | "guestOrderRateLimitBucket" | "order" | "orderItem" | "guestOrderAccess" | "productCategory" | "product" | "productImage" | "productImageAsset" | "productVariant" | "coupon" | "couponProduct" | "couponCategory" | "couponRedemption" | "couponCustomerUsage" | "couponAssignment"
+    modelProps: "user" | "session" | "account" | "verification" | "customerAccountDeletionProof" | "customerAccountDeletionChallenge" | "customerAccountDeletionOtpChallenge" | "role" | "permission" | "customerProfile" | "customerAddress" | "customerNote" | "adminInvitation" | "adminAccessRemoval" | "adminAuditLog" | "adminInvitationRole" | "userRole" | "rolePermission" | "cart" | "cartItem" | "cartMergeReceipt" | "wishlist" | "wishlistItem" | "guestCheckoutSession" | "guestOrderRateLimitBucket" | "order" | "orderItem" | "guestOrderAccess" | "productCategory" | "product" | "productImage" | "productImageAsset" | "productVariant" | "coupon" | "couponProduct" | "couponCategory" | "couponRedemption" | "couponCustomerUsage" | "couponAssignment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -745,6 +748,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.VerificationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.VerificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerAccountDeletionProof: {
+      payload: Prisma.$CustomerAccountDeletionProofPayload<ExtArgs>
+      fields: Prisma.CustomerAccountDeletionProofFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerAccountDeletionProofFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerAccountDeletionProofFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerAccountDeletionProofFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerAccountDeletionProofFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerAccountDeletionProofFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerAccountDeletionProofCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerAccountDeletionProofCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionProofCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerAccountDeletionProofDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        update: {
+          args: Prisma.CustomerAccountDeletionProofUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerAccountDeletionProofDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerAccountDeletionProofUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionProofUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerAccountDeletionProofUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionProofPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerAccountDeletionProofAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerAccountDeletionProof>
+        }
+        groupBy: {
+          args: Prisma.CustomerAccountDeletionProofGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionProofGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerAccountDeletionProofCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionProofCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerAccountDeletionChallenge: {
+      payload: Prisma.$CustomerAccountDeletionChallengePayload<ExtArgs>
+      fields: Prisma.CustomerAccountDeletionChallengeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerAccountDeletionChallengeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerAccountDeletionChallengeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerAccountDeletionChallengeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerAccountDeletionChallengeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        findMany: {
+          args: Prisma.CustomerAccountDeletionChallengeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>[]
+        }
+        create: {
+          args: Prisma.CustomerAccountDeletionChallengeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        createMany: {
+          args: Prisma.CustomerAccountDeletionChallengeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionChallengeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerAccountDeletionChallengeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        update: {
+          args: Prisma.CustomerAccountDeletionChallengeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerAccountDeletionChallengeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerAccountDeletionChallengeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionChallengeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerAccountDeletionChallengeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionChallengePayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerAccountDeletionChallengeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerAccountDeletionChallenge>
+        }
+        groupBy: {
+          args: Prisma.CustomerAccountDeletionChallengeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionChallengeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerAccountDeletionChallengeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionChallengeCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerAccountDeletionOtpChallenge: {
+      payload: Prisma.$CustomerAccountDeletionOtpChallengePayload<ExtArgs>
+      fields: Prisma.CustomerAccountDeletionOtpChallengeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        findMany: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>[]
+        }
+        create: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        createMany: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        update: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAccountDeletionOtpChallengePayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerAccountDeletionOtpChallenge>
+        }
+        groupBy: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionOtpChallengeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerAccountDeletionOtpChallengeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAccountDeletionOtpChallengeCountAggregateOutputType> | number
         }
       }
     }
@@ -3215,6 +3440,50 @@ export const VerificationScalarFieldEnum = {
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+export const CustomerAccountDeletionProofScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerAccountDeletionProofScalarFieldEnum = (typeof CustomerAccountDeletionProofScalarFieldEnum)[keyof typeof CustomerAccountDeletionProofScalarFieldEnum]
+
+
+export const CustomerAccountDeletionChallengeScalarFieldEnum = {
+  id: 'id',
+  stateHash: 'stateHash',
+  nonceHash: 'nonceHash',
+  codeVerifier: 'codeVerifier',
+  googleSubject: 'googleSubject',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerAccountDeletionChallengeScalarFieldEnum = (typeof CustomerAccountDeletionChallengeScalarFieldEnum)[keyof typeof CustomerAccountDeletionChallengeScalarFieldEnum]
+
+
+export const CustomerAccountDeletionOtpChallengeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  emailHash: 'emailHash',
+  codeHash: 'codeHash',
+  status: 'status',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  consumedAt: 'consumedAt',
+  invalidatedAt: 'invalidatedAt'
+} as const
+
+export type CustomerAccountDeletionOtpChallengeScalarFieldEnum = (typeof CustomerAccountDeletionOtpChallengeScalarFieldEnum)[keyof typeof CustomerAccountDeletionOtpChallengeScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -3247,6 +3516,7 @@ export const CustomerProfileScalarFieldEnum = {
   blockedAt: 'blockedAt',
   blockedById: 'blockedById',
   blockReason: 'blockReason',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3820,6 +4090,34 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'CustomerAccountDeletionOtpStatus'
+ */
+export type EnumCustomerAccountDeletionOtpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerAccountDeletionOtpStatus'>
+
+
+
+/**
+ * Reference to a field of type 'CustomerAccountDeletionOtpStatus[]'
+ */
+export type ListEnumCustomerAccountDeletionOtpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerAccountDeletionOtpStatus[]'>
+
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+
+
+
+/**
  * Reference to a field of type 'RoleScope'
  */
 export type EnumRoleScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RoleScope'>
@@ -3900,20 +4198,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
 
 
 
@@ -4211,6 +4495,9 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
+  customerAccountDeletionProof?: Prisma.CustomerAccountDeletionProofOmit
+  customerAccountDeletionChallenge?: Prisma.CustomerAccountDeletionChallengeOmit
+  customerAccountDeletionOtpChallenge?: Prisma.CustomerAccountDeletionOtpChallengeOmit
   role?: Prisma.RoleOmit
   permission?: Prisma.PermissionOmit
   customerProfile?: Prisma.CustomerProfileOmit

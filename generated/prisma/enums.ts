@@ -40,10 +40,21 @@ export type AdminInvitationEmailStatus = (typeof AdminInvitationEmailStatus)[key
 
 export const CustomerStatus = {
   ACTIVE: 'ACTIVE',
-  BLOCKED: 'BLOCKED'
+  BLOCKED: 'BLOCKED',
+  DELETED: 'DELETED'
 } as const
 
 export type CustomerStatus = (typeof CustomerStatus)[keyof typeof CustomerStatus]
+
+
+export const CustomerAccountDeletionOtpStatus = {
+  PENDING_DELIVERY: 'PENDING_DELIVERY',
+  ACTIVE: 'ACTIVE',
+  CONSUMED: 'CONSUMED',
+  INVALIDATED: 'INVALIDATED'
+} as const
+
+export type CustomerAccountDeletionOtpStatus = (typeof CustomerAccountDeletionOtpStatus)[keyof typeof CustomerAccountDeletionOtpStatus]
 
 
 export const CustomerAddressLabel = {

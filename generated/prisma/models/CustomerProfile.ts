@@ -32,6 +32,7 @@ export type CustomerProfileMinAggregateOutputType = {
   blockedAt: Date | null
   blockedById: string | null
   blockReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +45,7 @@ export type CustomerProfileMaxAggregateOutputType = {
   blockedAt: Date | null
   blockedById: string | null
   blockReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,7 @@ export type CustomerProfileCountAggregateOutputType = {
   blockedAt: number
   blockedById: number
   blockReason: number
+  deletedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -70,6 +73,7 @@ export type CustomerProfileMinAggregateInputType = {
   blockedAt?: true
   blockedById?: true
   blockReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +86,7 @@ export type CustomerProfileMaxAggregateInputType = {
   blockedAt?: true
   blockedById?: true
   blockReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +99,7 @@ export type CustomerProfileCountAggregateInputType = {
   blockedAt?: true
   blockedById?: true
   blockReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -179,6 +185,7 @@ export type CustomerProfileGroupByOutputType = {
   blockedAt: Date | null
   blockedById: string | null
   blockReason: string | null
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: CustomerProfileCountAggregateOutputType | null
@@ -212,6 +219,7 @@ export type CustomerProfileWhereInput = {
   blockedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   blockedById?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
   blockReason?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -226,6 +234,7 @@ export type CustomerProfileOrderByWithRelationInput = {
   blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   blockedById?: Prisma.SortOrderInput | Prisma.SortOrder
   blockReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -243,6 +252,7 @@ export type CustomerProfileWhereUniqueInput = Prisma.AtLeast<{
   blockedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   blockedById?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
   blockReason?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -257,6 +267,7 @@ export type CustomerProfileOrderByWithAggregationInput = {
   blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   blockedById?: Prisma.SortOrderInput | Prisma.SortOrder
   blockReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CustomerProfileCountOrderByAggregateInput
@@ -275,6 +286,7 @@ export type CustomerProfileScalarWhereWithAggregatesInput = {
   blockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CustomerProfile"> | Date | string | null
   blockedById?: Prisma.StringNullableWithAggregatesFilter<"CustomerProfile"> | string | null
   blockReason?: Prisma.StringNullableWithAggregatesFilter<"CustomerProfile"> | string | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CustomerProfile"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CustomerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CustomerProfile"> | Date | string
 }
@@ -285,6 +297,7 @@ export type CustomerProfileCreateInput = {
   status?: $Enums.CustomerStatus
   blockedAt?: Date | string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCustomerProfileInput
@@ -299,6 +312,7 @@ export type CustomerProfileUncheckedCreateInput = {
   blockedAt?: Date | string | null
   blockedById?: string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -309,6 +323,7 @@ export type CustomerProfileUpdateInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCustomerProfileNestedInput
@@ -323,6 +338,7 @@ export type CustomerProfileUncheckedUpdateInput = {
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -335,6 +351,7 @@ export type CustomerProfileCreateManyInput = {
   blockedAt?: Date | string | null
   blockedById?: string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -345,6 +362,7 @@ export type CustomerProfileUpdateManyMutationInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -357,6 +375,7 @@ export type CustomerProfileUncheckedUpdateManyInput = {
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -384,6 +403,7 @@ export type CustomerProfileCountOrderByAggregateInput = {
   blockedAt?: Prisma.SortOrder
   blockedById?: Prisma.SortOrder
   blockReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -396,6 +416,7 @@ export type CustomerProfileMaxOrderByAggregateInput = {
   blockedAt?: Prisma.SortOrder
   blockedById?: Prisma.SortOrder
   blockReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -408,6 +429,7 @@ export type CustomerProfileMinOrderByAggregateInput = {
   blockedAt?: Prisma.SortOrder
   blockedById?: Prisma.SortOrder
   blockReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -496,6 +518,7 @@ export type CustomerProfileCreateWithoutUserInput = {
   status?: $Enums.CustomerStatus
   blockedAt?: Date | string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   blockedBy?: Prisma.UserCreateNestedOneWithoutBlockedCustomerProfilesInput
@@ -508,6 +531,7 @@ export type CustomerProfileUncheckedCreateWithoutUserInput = {
   blockedAt?: Date | string | null
   blockedById?: string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -523,6 +547,7 @@ export type CustomerProfileCreateWithoutBlockedByInput = {
   status?: $Enums.CustomerStatus
   blockedAt?: Date | string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCustomerProfileInput
@@ -535,6 +560,7 @@ export type CustomerProfileUncheckedCreateWithoutBlockedByInput = {
   status?: $Enums.CustomerStatus
   blockedAt?: Date | string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -566,6 +592,7 @@ export type CustomerProfileUpdateWithoutUserInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockedBy?: Prisma.UserUpdateOneWithoutBlockedCustomerProfilesNestedInput
@@ -578,6 +605,7 @@ export type CustomerProfileUncheckedUpdateWithoutUserInput = {
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -609,6 +637,7 @@ export type CustomerProfileScalarWhereInput = {
   blockedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   blockedById?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
   blockReason?: Prisma.StringNullableFilter<"CustomerProfile"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"CustomerProfile"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomerProfile"> | Date | string
 }
@@ -620,6 +649,7 @@ export type CustomerProfileCreateManyBlockedByInput = {
   status?: $Enums.CustomerStatus
   blockedAt?: Date | string | null
   blockReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -630,6 +660,7 @@ export type CustomerProfileUpdateWithoutBlockedByInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCustomerProfileNestedInput
@@ -642,6 +673,7 @@ export type CustomerProfileUncheckedUpdateWithoutBlockedByInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -653,6 +685,7 @@ export type CustomerProfileUncheckedUpdateManyWithoutBlockedByInput = {
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
   blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -667,6 +700,7 @@ export type CustomerProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   blockedAt?: boolean
   blockedById?: boolean
   blockReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -681,6 +715,7 @@ export type CustomerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   blockedAt?: boolean
   blockedById?: boolean
   blockReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -695,6 +730,7 @@ export type CustomerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   blockedAt?: boolean
   blockedById?: boolean
   blockReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -709,11 +745,12 @@ export type CustomerProfileSelectScalar = {
   blockedAt?: boolean
   blockedById?: boolean
   blockReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CustomerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "status" | "blockedAt" | "blockedById" | "blockReason" | "createdAt" | "updatedAt", ExtArgs["result"]["customerProfile"]>
+export type CustomerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "status" | "blockedAt" | "blockedById" | "blockReason" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["customerProfile"]>
 export type CustomerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   blockedBy?: boolean | Prisma.CustomerProfile$blockedByArgs<ExtArgs>
@@ -741,6 +778,7 @@ export type $CustomerProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     blockedAt: Date | null
     blockedById: string | null
     blockReason: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["customerProfile"]>
@@ -1175,6 +1213,7 @@ export interface CustomerProfileFieldRefs {
   readonly blockedAt: Prisma.FieldRef<"CustomerProfile", 'DateTime'>
   readonly blockedById: Prisma.FieldRef<"CustomerProfile", 'String'>
   readonly blockReason: Prisma.FieldRef<"CustomerProfile", 'String'>
+  readonly deletedAt: Prisma.FieldRef<"CustomerProfile", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"CustomerProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CustomerProfile", 'DateTime'>
 }

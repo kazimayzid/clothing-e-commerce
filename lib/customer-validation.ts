@@ -4,7 +4,7 @@ export const customerListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
   q: z.string().trim().max(120).default(""),
-  status: z.enum(["ACTIVE", "BLOCKED", "ALL"]).default("ALL"),
+  status: z.enum(["ACTIVE", "BLOCKED", "DELETED", "ALL"]).default("ALL"),
   registeredFrom: z.coerce.date().optional(),
   registeredTo: z.coerce.date().optional(),
   sort: z.enum(["createdAt", "name"]).default("createdAt"),

@@ -55,6 +55,9 @@ export const ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
+  CustomerAccountDeletionProof: 'CustomerAccountDeletionProof',
+  CustomerAccountDeletionChallenge: 'CustomerAccountDeletionChallenge',
+  CustomerAccountDeletionOtpChallenge: 'CustomerAccountDeletionOtpChallenge',
   Role: 'Role',
   Permission: 'Permission',
   CustomerProfile: 'CustomerProfile',
@@ -165,6 +168,50 @@ export const VerificationScalarFieldEnum = {
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+export const CustomerAccountDeletionProofScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerAccountDeletionProofScalarFieldEnum = (typeof CustomerAccountDeletionProofScalarFieldEnum)[keyof typeof CustomerAccountDeletionProofScalarFieldEnum]
+
+
+export const CustomerAccountDeletionChallengeScalarFieldEnum = {
+  id: 'id',
+  stateHash: 'stateHash',
+  nonceHash: 'nonceHash',
+  codeVerifier: 'codeVerifier',
+  googleSubject: 'googleSubject',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerAccountDeletionChallengeScalarFieldEnum = (typeof CustomerAccountDeletionChallengeScalarFieldEnum)[keyof typeof CustomerAccountDeletionChallengeScalarFieldEnum]
+
+
+export const CustomerAccountDeletionOtpChallengeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  emailHash: 'emailHash',
+  codeHash: 'codeHash',
+  status: 'status',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  consumedAt: 'consumedAt',
+  invalidatedAt: 'invalidatedAt'
+} as const
+
+export type CustomerAccountDeletionOtpChallengeScalarFieldEnum = (typeof CustomerAccountDeletionOtpChallengeScalarFieldEnum)[keyof typeof CustomerAccountDeletionOtpChallengeScalarFieldEnum]
+
+
 export const RoleScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -197,6 +244,7 @@ export const CustomerProfileScalarFieldEnum = {
   blockedAt: 'blockedAt',
   blockedById: 'blockedById',
   blockReason: 'blockReason',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

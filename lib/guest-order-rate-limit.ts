@@ -23,11 +23,11 @@ async function incrementDatabaseBucket(keyHash: string, windowMs: number, now: D
   return { hitCount: rows[0].hit_count, expiresAt: rows[0].window_expires_at };
 }
 
-export async function enforceGuestOrderRateLimit(request: Request, operation: GuestRateLimitOperation, orderNumber?: string) {
+export async function enforceGuestOrderRateLimit(request: Request, operation: GuestRateLimitOperation, orderNumber?: string, userId?: string) {
   const ip = getClientIpForRateLimit(request);
   if (!ip) return { allowed: false, unavailable: true, retryAfterSeconds: 0 } as const;
   try {
-    const result = await evaluateRateLimit({ operation, ip, orderNumber, increment: incrementDatabaseBucket });
+    const result = await evaluateRateLimit({ operation, ip, orderNumber, userId, increment: incrementDatabaseBucket });
     return { ...result, unavailable: false } as const;
   } catch {
     console.error("Guest order rate-limit storage is unavailable.");
