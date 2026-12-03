@@ -253,7 +253,7 @@ export default function SignUpPage() {
 
         <div className="mt-5 space-y-3">
           <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-neutral-400"><span className="h-px flex-1 bg-neutral-200" />or<span className="h-px flex-1 bg-neutral-200" /></div>
-          <GoogleSignInButton callbackURL="/auth/google/complete?source=signup" errorCallbackURL="/auth/google/error?source=signup" onError={setError} />
+          <GoogleSignInButton mode="sign-up" callbackURL="/auth/google/complete?source=signup" errorCallbackURL="/auth/google/error?source=signup" onError={setError} />
         </div>
 
         {/* Sign-in link */}

@@ -15,6 +15,13 @@ export function acquireOAuthRequest(lock: { current: boolean }) {
 }
 
 const customerOAuthMessages: Record<string, string> = {
+  signup_disabled: "No active customer account is linked to this Google identity. Please create an account from Sign up.",
+  google_customer_sign_in_not_allowed: "No active customer account is linked to this Google identity. Please create an account from Sign up or use your existing sign-in method.",
+  google_signup_intent_required: "Start Google registration from the Sign up page and try again.",
+  google_signup_intent_invalid: "Your Google registration attempt expired or was already used. Start again from the Sign up page.",
+  google_oauth_flow_mismatch: "The Google authentication flow did not match this page. Start again from Sign in or Sign up.",
+  google_account_link_not_allowed: "This Google account could not be linked. Sign in first, then link Google from Account settings.",
+  google_identity_invalid: "Google could not verify this account. Please try again.",
   access_denied: "Google sign-in was cancelled. You can try again or use email and password.",
   user_cancelled: "Google sign-in was cancelled. You can try again or use email and password.",
   email_not_verified: "Verify your Google email address before continuing.",

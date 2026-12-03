@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { acquireOAuthRequest, getCustomerOAuthErrorMessage, getGoogleAuthorizationUrl } from "@/lib/google-oauth-flow";
 
-export default function GoogleSignInButton({ callbackURL, errorCallbackURL, onError }: { callbackURL: string; errorCallbackURL: string; onError: (message: string) => void }) {
+export default function GoogleSignInButton({ callbackURL, errorCallbackURL, mode, onError }: { callbackURL: string; errorCallbackURL: string; mode: "sign-in" | "sign-up"; onError: (message: string) => void }) {
   const [configured, setConfigured] = useState(false);
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -33,19 +33,38 @@ export default function GoogleSignInButton({ callbackURL, errorCallbackURL, onEr
     setBusy(true);
     onError("");
     try {
-      const result = await authClient.signIn.social({ provider: "google", callbackURL, newUserCallbackURL: callbackURL, errorCallbackURL });
+      const intentResponse = await fetch("/api/auth/google-signup-intent", {
+        method: mode === "sign-up" ? "POST" : "DELETE",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!intentResponse.ok) {
+        const payload = await intentResponse.json().catch(() => null) as { error?: string } | null;
+        throw new Error(payload?.error || "Google registration could not be prepared. Please try again.");
+      }
+
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL,
+        newUserCallbackURL: callbackURL,
+        errorCallbackURL,
+        ...(mode === "sign-up" ? { requestSignUp: true } : {}),
+      });
       if (result.error) {
+        if (mode === "sign-up") void fetch("/api/auth/google-signup-intent", { method: "DELETE", credentials: "same-origin", cache: "no-store" });
         onError(getCustomerOAuthErrorMessage(result.error.code) ?? "Google sign-in could not be started. Please try again.");
         return;
       }
       const authorizationUrl = getGoogleAuthorizationUrl(result.data?.url);
       if (!authorizationUrl) {
+        if (mode === "sign-up") void fetch("/api/auth/google-signup-intent", { method: "DELETE", credentials: "same-origin", cache: "no-store" });
         onError("Google sign-in could not be started. Please try again or use email and password.");
         return;
       }
       window.location.assign(authorizationUrl);
-    } catch {
-      onError("Google sign-in could not be started. Please try again.");
+    } catch (error) {
+      if (mode === "sign-up") void fetch("/api/auth/google-signup-intent", { method: "DELETE", credentials: "same-origin", cache: "no-store" });
+      onError(error instanceof Error ? error.message : "Google sign-in could not be started. Please try again.");
     } finally {
       requestLock.current = false;
       setBusy(false);

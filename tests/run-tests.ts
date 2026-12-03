@@ -17,5 +17,6 @@ import "./cart-management.test";
 import "./cart-checkout-structure.test";
 import "./coupon-management.test";
 import "./commerce-security.test";
+import "./google-oauth-registration.test";
 import "./storefront-listing-state.test";
 import "./price-range.test";
