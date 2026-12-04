@@ -1,5 +1,20 @@
 export type CartRoleScope = "ADMIN" | "CUSTOMER";
 
+export function canProceedToCheckout(input: {
+  itemCount: number;
+  currencyCount: number;
+  hasUnavailableItems: boolean;
+  isLoading: boolean;
+  couponCode: string | null;
+  couponQuoteValid: boolean;
+}) {
+  return input.itemCount > 0
+    && input.currencyCount === 1
+    && !input.hasUnavailableItems
+    && !input.isLoading
+    && (!input.couponCode || input.couponQuoteValid);
+}
+
 export function canUseRegisteredCustomerCart(input: {
   isActive: boolean;
   scopes: readonly CartRoleScope[];

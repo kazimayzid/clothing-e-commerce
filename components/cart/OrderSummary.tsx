@@ -5,6 +5,7 @@ import { ArrowRight, Lock } from "lucide-react";
 import type { CartItem } from "@/types/cart";
 import { useCart } from "@/contexts/cartContext";
 import CouponApplication from "@/components/checkout/CouponApplication";
+import { canProceedToCheckout } from "@/lib/cart-policy";
 
 export default function OrderSummary({ items }: { items: CartItem[] }) {
   const cart = useCart();
@@ -14,7 +15,14 @@ export default function OrderSummary({ items }: { items: CartItem[] }) {
   const subtotalLabel = currencies.length > 1 ? "Mixed currencies" : new Intl.NumberFormat("en-GB", { style: "currency", currency }).format(subtotal);
   const hasUnavailableItems = items.some((item) => !item.variantId || item.isAvailable === false);
   const quote = cart.couponQuote?.valid ? cart.couponQuote : null;
-  const canCheckout = items.length > 0 && currencies.length === 1 && !hasUnavailableItems && !cart.isLoading && (!cart.couponCode || Boolean(quote)) && (quote?.summary.total !== null);
+  const canCheckout = canProceedToCheckout({
+    itemCount: items.length,
+    currencyCount: currencies.length,
+    hasUnavailableItems,
+    isLoading: cart.isLoading,
+    couponCode: cart.couponCode,
+    couponQuoteValid: Boolean(quote),
+  });
   const format = (amount: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: quote?.summary.currency ?? currency }).format(amount);
 
   return <section className="relative w-full lg:w-5/12 xl:w-1/3">
