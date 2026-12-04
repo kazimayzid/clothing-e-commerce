@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { MouseEventHandler } from "react";
 
 type LogoProps = {
   size?: number;
@@ -8,6 +9,7 @@ type LogoProps = {
   textSize?: string;
   className?: string;
   showText?: boolean;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
 export default function Logo({
@@ -18,9 +20,10 @@ export default function Logo({
   textSize = "text-lg",
   className = "",
   showText = true,
+  onClick,
 }: LogoProps) {
   return (
-    <Link href={"/"} className={`inline-flex items-center gap-2 ${className}`}>
+    <Link href="/" onClick={onClick} className={`inline-flex items-center gap-2 ${className}`}>
       <svg
         width={size}
         height={size}

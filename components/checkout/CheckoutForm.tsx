@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useCart } from "@/contexts/cartContext";
 import { authClient } from "@/lib/auth-client";
 import CouponApplication from "@/components/checkout/CouponApplication";
+import PriceBreakdown from "@/components/cart/PriceBreakdown";
 
 type AddressValues = { name: string; phone: string; country: string; city: string; postalCode: string; addressLine1: string; addressLine2: string; state: string };
 type SavedAddress = Omit<AddressValues, "name"> & { id: string; label: string; fullName: string; isDefault: boolean };
@@ -46,12 +47,8 @@ function CheckoutFormFields({ config, user }: { config: CheckoutConfig; user: { 
   const currencies = [...new Set(items.map((item) => (item.currency ?? "").trim().toUpperCase()).filter(Boolean))];
   const currency = currencies[0] ?? "GBP";
   const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
-  const shippingAmount = config ? Number(config.shippingAmount) : 0;
-  const total = subtotal + shippingAmount;
   const couponQuote = cart.couponQuote?.valid ? cart.couponQuote : null;
-  const displayedSubtotal = couponQuote?.summary.subtotal ?? subtotal;
-  const displayedShipping = couponQuote?.summary.shippingAmount ?? shippingAmount;
-  const displayedTotal = couponQuote?.summary.total ?? total;
+  const configuredShippingAmount = config ? Number(config.shippingAmount) : null;
   const signedIn = Boolean(user);
   const unavailable = items.some((item) => !item.variantId || item.isAvailable === false);
 
@@ -166,8 +163,7 @@ function CheckoutFormFields({ config, user }: { config: CheckoutConfig; user: { 
       <h2 className="font-serif text-2xl text-neutral-900">Order summary</h2>
       <CouponApplication />
       {items.length > 0 && <div className="mt-5 flex max-h-[42vh] flex-col gap-4 overflow-y-auto border-y border-neutral-200 py-5">{items.map((item) => <div key={item.id} className="flex gap-3"><div className="relative size-16 shrink-0 overflow-hidden rounded bg-neutral-100"><Image src={item.imageSrc} alt={item.title} fill sizes="64px" className="object-cover" /></div><div className="min-w-0 flex-1"><p className="truncate text-xs font-medium text-neutral-900">{item.title}</p><p className="mt-1 text-[10px] text-neutral-500">{item.variant} · Qty {item.quantity}</p></div><span className="shrink-0 text-xs font-medium text-neutral-900">{formatMoney(item.price * item.quantity, item.currency ?? currency)}</span></div>)}</div>}
-      <div className="mt-5 flex flex-col gap-3 text-xs text-neutral-600"><div className="flex justify-between gap-3"><span>Subtotal</span><span>{currencies.length > 1 ? "Mixed currencies" : formatMoney(displayedSubtotal, currency)}</span></div>{couponQuote?.discountType === "FREE_SHIPPING" && couponQuote.summary.shippingAmount !== null && couponQuote.summary.shippingDiscount !== null && <div className="flex justify-between gap-3"><span>Shipping before coupon</span><span>{formatMoney(couponQuote.summary.shippingAmount + couponQuote.summary.shippingDiscount, couponQuote.summary.currency)}</span></div>}{couponQuote && couponQuote.summary.discountAmount > 0 && <div className="flex justify-between gap-3 text-emerald-800"><span>{couponQuote.discountType === "FREE_SHIPPING" ? "Shipping waived" : `Coupon · ${couponQuote.code}`}</span><span>−{formatMoney(couponQuote.summary.discountAmount, couponQuote.summary.currency)}</span></div>}<div className="flex justify-between gap-3"><span>{couponQuote?.discountType === "FREE_SHIPPING" ? "Shipping after coupon" : "Shipping"}</span><span>{config ? formatMoney(displayedShipping, currency) : "Calculated at checkout"}</span></div></div>
-      <div className="mt-5 flex items-baseline justify-between gap-3 border-t border-neutral-200 pt-5"><span className="text-xs font-bold uppercase tracking-widest text-neutral-900">Total</span><span className="font-serif text-2xl font-bold text-neutral-900">{config && currencies.length <= 1 ? formatMoney(displayedTotal, currency) : "—"}</span></div>
+      <div className="mt-5"><PriceBreakdown itemSubtotal={subtotal} currency={currency} configuredShippingAmount={configuredShippingAmount} quote={couponQuote} mixedCurrencies={currencies.length > 1} /></div>
       {signedIn && savedAddresses.length === 0 && !addressError && <p className="mt-4 flex items-center gap-1.5 text-[10px] text-neutral-500"><MapPin className="size-3.5" />Add or manage saved addresses in your account.</p>}
     </aside>
   </main>;

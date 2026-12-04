@@ -13,7 +13,7 @@ export default function LoadingScreen({
       <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full border border-black/[0.04]" />
 
       <div className="relative flex w-full max-w-sm flex-col items-center px-6">
-        <div className="animate-pulse text-3xl font-semibold tracking-[0.35em]">
+        <div className="motion-safe:animate-pulse motion-reduce:animate-none text-3xl font-semibold tracking-[0.35em]">
           BRAND
         </div>
 

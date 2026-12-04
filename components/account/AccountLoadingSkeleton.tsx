@@ -1,6 +1,6 @@
 export default function AccountLoadingSkeleton() {
   return (
-    <div aria-label="Loading account page" aria-busy="true" className="animate-pulse space-y-6">
+    <div role="status" aria-label="Loading account page" aria-busy="true" className="motion-safe:animate-pulse motion-reduce:animate-none space-y-6">
       <div className="border-b border-stone-200 pb-7">
         <div className="h-2 w-28 bg-stone-200" />
         <div className="mt-4 h-9 w-56 max-w-full bg-stone-200" />

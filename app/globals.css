@@ -13,6 +13,13 @@
   animation: route-loading 1.5s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .route-loading-bar {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
 .price-range-thumb {
   pointer-events: none;
 }

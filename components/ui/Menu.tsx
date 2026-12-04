@@ -48,7 +48,7 @@ function DesktopNavItem({ item, pathname, isOpen, onOpen, onToggle, onNavigate }
 
   return <li className="relative" onMouseEnter={onOpen} onMouseLeave={() => isOpen && onNavigate()} onFocusCapture={onOpen}>
     <div className="flex items-center">
-      <Link href={item.href ?? "#"} onClick={(event) => { if (hasChildren) { event.preventDefault(); onToggle(); } else onNavigate(); }} className={`relative py-1 text-xs font-semibold tracking-[0.12em] uppercase transition-colors duration-200 hover:text-black ${isActive ? "text-black" : "text-neutral-500"}`}>
+      <Link data-page-loading-ignore={hasChildren ? "true" : undefined} href={item.href ?? "#"} onClick={(event) => { if (hasChildren) { event.preventDefault(); onToggle(); } else onNavigate(); }} className={`relative py-1 text-xs font-semibold tracking-[0.12em] uppercase transition-colors duration-200 hover:text-black ${isActive ? "text-black" : "text-neutral-500"}`}>
         {item.label}{isActive && <span className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-black" />}
       </Link>
       {hasChildren && <button type="button" onClick={onToggle} aria-label={`Toggle ${item.label} menu`} aria-haspopup="true" aria-expanded={isOpen} aria-controls={menuId} className="ml-1 cursor-pointer p-1">

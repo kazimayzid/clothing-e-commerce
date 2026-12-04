@@ -3,17 +3,14 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { beginCustomerSignOut } from "../lib/customer-signout-transition";
 
-test("account navigation exposes an independent pending indicator for desktop and mobile links", async () => {
+test("account navigation keeps stable desktop and mobile links while route feedback stays in the content area", async () => {
   const navigation = await readFile(new URL("../components/account/AccountNavigation.tsx", import.meta.url), "utf8");
+  const accountLayout = await readFile(new URL("../app/(account)/layout.tsx", import.meta.url), "utf8");
   assert.match(navigation, /function AccountNavigationLink\(/);
   assert.match(navigation, /links\.map\(\(\{ href, label, icon: Icon \}\)/);
   assert.match(navigation, /links\.map\(\(\{ href, label \}\)/);
-  assert.match(navigation, /const \{ pending \} = useLinkStatus\(\)/);
-  assert.match(navigation, /pending && <LoaderCircle className="size-3\.5 animate-spin/);
-  assert.match(navigation, /flex size-4 shrink-0 items-center justify-center/);
-  assert.match(navigation, /has-\[\[aria-busy=true\]\]:border-\[#a88238\]/);
-  assert.match(navigation, /active \|\| pendingRef\.current/);
-  assert.match(navigation, /if \(pendingRef\.current\) event\.preventDefault\(\)/);
+  assert.doesNotMatch(navigation, /useLinkStatus|LoaderCircle|aria-busy|pendingRef/);
+  assert.match(accountLayout, /<NavigationLoadingBoundary>\{children\}<\/NavigationLoadingBoundary>/);
 });
 
 test("customer sign-out starts immediately and navigates home without waiting for the request", async () => {

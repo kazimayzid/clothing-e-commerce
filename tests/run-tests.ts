@@ -15,6 +15,8 @@ import "./customer-account-navigation.test";
 import "./customer-wishlist-merge.test";
 import "./cart-management.test";
 import "./cart-checkout-structure.test";
+import "./storefront-loading.test";
+import "./no-nested-anchor.test";
 import "./coupon-management.test";
 import "./commerce-security.test";
 import "./google-oauth-registration.test";

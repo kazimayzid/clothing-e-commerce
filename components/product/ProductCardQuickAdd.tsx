@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { MouseEvent } from "react";
 import { toast } from "sonner";
 import { useCart } from "@/contexts/cartContext";
 import { getVariantCartLineId } from "@/lib/product-selection";
-import ProductCardNavigationFeedback from "@/components/product/ProductCardNavigationFeedback";
 import { Check } from "lucide-react";
 
 export type ProductCardVariant = {
@@ -23,15 +21,9 @@ export type ProductCardVariant = {
 export default function ProductCardQuickAdd({
   product,
   selectedColorName,
-  navigationPending = false,
-  onProductNavigate,
-  onNavigationSettled,
 }: {
   product: { id: string; slug: string; title: string; price: string; currency?: string; imageSrc: string; variants: ProductCardVariant[] };
   selectedColorName?: string;
-  navigationPending?: boolean;
-  onProductNavigate?: (event: MouseEvent<HTMLAnchorElement>) => void;
-  onNavigationSettled?: () => void;
 }) {
   const purchasable = product.variants.filter((variant) => variant.isAvailable);
   const [busy, setBusy] = useState(false);
@@ -88,16 +80,9 @@ export default function ProductCardQuickAdd({
     <div className="mt-3">
       {needsProductOptions ? <Link
         href={productHref}
-        onClick={onProductNavigate}
-        aria-busy={navigationPending || undefined}
         className="flex h-9 w-full items-center justify-center rounded border border-neutral-300 px-3 text-xs font-semibold text-neutral-800 transition hover:border-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {hasColorVariants && !selectedColorKey ? "Choose a color" : "Choose options"}
-        <ProductCardNavigationFeedback
-          active={navigationPending}
-          onSettled={onNavigationSettled ?? (() => undefined)}
-          showOverlay={false}
-        />
       </Link> : <button
         type="button"
         onClick={() => void addSelectedVariant()}

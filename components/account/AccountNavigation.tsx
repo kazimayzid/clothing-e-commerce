@@ -1,9 +1,8 @@
 "use client";
 
-import Link, { useLinkStatus } from "next/link";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, LoaderCircle, MapPin, PackageCheck, Settings2, UserRound } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { Heart, MapPin, PackageCheck, Settings2, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const links = [
@@ -67,57 +66,16 @@ function AccountNavigationLink({
   icon?: LucideIcon;
   mobile?: boolean;
 }) {
-  const pendingRef = useRef(false);
-
-  useEffect(() => {
-    if (active) pendingRef.current = false;
-  }, [active]);
-
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      onClick={(event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (active || pendingRef.current) {
-          if (pendingRef.current) event.preventDefault();
-          return;
-        }
-        pendingRef.current = true;
-      }}
       className={mobile
-        ? `flex min-h-12 shrink-0 items-center border-b-2 text-xs transition-colors ${active ? "border-[#a88238] font-medium text-stone-950" : "border-transparent text-stone-500 hover:text-stone-900 has-[[aria-busy=true]]:border-[#a88238] has-[[aria-busy=true]]:font-medium has-[[aria-busy=true]]:text-stone-950"}`
-        : `flex min-h-11 items-center gap-3 border-l-2 px-3 text-[13px] transition-colors ${active ? "border-[#a88238] bg-[#f5f2ec] font-medium text-stone-950" : "border-transparent text-stone-600 hover:bg-stone-50 hover:text-stone-950 has-[[aria-busy=true]]:border-[#a88238] has-[[aria-busy=true]]:bg-[#f5f2ec] has-[[aria-busy=true]]:font-medium has-[[aria-busy=true]]:text-stone-950"}`}
+        ? `flex min-h-12 shrink-0 items-center border-b-2 text-xs transition-colors ${active ? "border-[#a88238] font-medium text-stone-950" : "border-transparent text-stone-500 hover:text-stone-900"}`
+        : `flex min-h-11 items-center gap-3 border-l-2 px-3 text-[13px] transition-colors ${active ? "border-[#a88238] bg-[#f5f2ec] font-medium text-stone-950" : "border-transparent text-stone-600 hover:bg-stone-50 hover:text-stone-950"}`}
     >
       {Icon && !mobile && <Icon className={`size-4 ${active ? "text-[#8e6b2f]" : "text-stone-400"}`} strokeWidth={1.7} />}
       <span>{label}</span>
-      <PendingIndicator
-        label={label}
-        mobile={mobile}
-        pendingRef={pendingRef}
-      />
     </Link>
-  );
-}
-
-function PendingIndicator({
-  label,
-  mobile,
-  pendingRef,
-}: {
-  label: string;
-  mobile: boolean;
-  pendingRef: { current: boolean };
-}) {
-  const { pending } = useLinkStatus();
-
-  useEffect(() => {
-    pendingRef.current = pending;
-  }, [pending, pendingRef]);
-
-  return (
-    <span className={`flex size-4 shrink-0 items-center justify-center ${mobile ? "ml-1" : "ml-auto"}`} aria-busy={pending || undefined} aria-hidden={!pending}>
-      {pending && <LoaderCircle className="size-3.5 animate-spin text-stone-400" aria-label={`Loading ${label}`} role="status" />}
-    </span>
   );
 }

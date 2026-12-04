@@ -135,12 +135,7 @@ export default function LoginPage({
       >
         {/* Brand / Header */}
         <div className="mb-8 flex flex-col items-center text-center">
-          <Link
-            href="/"
-            className="mb-2 text-2xl font-bold tracking-luxury text-neutral-900"
-          >
-            <Logo/>
-          </Link>
+          <Logo className="mb-2 text-2xl font-bold tracking-luxury text-neutral-900" />
 
           <h1 className="text-xl font-bold text-neutral-900">
             {heading}

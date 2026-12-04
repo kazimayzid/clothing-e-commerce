@@ -222,13 +222,7 @@ export default function MobileMenu({ actions, items }: { actions?: ReactNode; it
         {/* Header */}
 
         <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-5">
-          <Link
-            href="/"
-            onClick={closeMenu}
-            className="text-xl font-bold tracking-tight"
-          >
-            <Logo />
-          </Link>
+          <Logo onClick={closeMenu} className="text-xl font-bold tracking-tight" />
 
           <button
             type="button"
